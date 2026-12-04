@@ -1107,12 +1107,15 @@ h1, h2, h3, h4, h5, h6 {
 .lab-equation .katex { color: var(--accent-saffron); font-size: 1.1em; }
 .lab-note { font-size: 0.9rem; color: #B8BFB4; line-height: 1.65; flex: 1; }
 
+#laboratorio .section-header {
+  margin-bottom: 1.85rem;
+}
 .canvas-controls {
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
   justify-content: center;
-  margin-top: 1.75rem;
+  margin: 0 0 1.75rem;
 }
 .btn-canvas {
   background: rgba(255, 255, 255, 0.05);
