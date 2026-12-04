@@ -361,7 +361,7 @@
 /* --------------------------------------------------------------------------
    5. PROGRAMA — MÓDULOS NUMERADOS (sobre lousa)
    -------------------------------------------------------------------------- */
-.cp-modules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+.cp-modules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; align-items: start; }
 .cp-module {
   position: relative;
   display: grid;
@@ -997,7 +997,7 @@
 }
 .cp-canon-item small { display: block; margin-top: 0.22rem; font-size: 0.8rem; color: #A8B0A4; }
 
-@media (max-width: 1024px) { .cp-canon { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 880px) { .cp-canon { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 680px)  { .cp-canon { grid-template-columns: 1fr; } .cp-verbs { grid-template-columns: 1fr; } .cp-origins li { grid-template-columns: 1fr; gap: 0.2rem; } }
 
 /* --------------------------------------------------------------------------
@@ -1161,7 +1161,25 @@
        um último aperto para não estourar a largura.
    -------------------------------------------------------------------------- */
 
-@media (max-width: 1024px) {
+@media (min-width: 881px) and (max-width: 1220px) {
+  .cp-hero { padding-top: calc(var(--nav-h) + 44px); padding-bottom: 52px; }
+  .cp-hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 2rem; }
+  .cp-wordmark { font-size: clamp(2.4rem, 4.8vw, 3.8rem); }
+  .cp-hero-sub { font-size: clamp(0.92rem, 1.45vw, 1.15rem); margin-bottom: 1rem; }
+  .cp-lede { font-size: 0.98rem; margin-bottom: 1.3rem; }
+  .cp-who { gap: 1.15rem; }
+  .cp-who-card { padding: 1.45rem 1.3rem; }
+  .cp-flow { gap: 1.1rem; }
+  .cp-flow-card { padding: 1.3rem; }
+  .cp-dial { gap: 1.4rem; padding: 1.5rem; }
+  .cp-deliver { grid-template-columns: repeat(5, 1fr); gap: 0.85rem; }
+  .cp-deliver-item { padding: 1.2rem 0.85rem; }
+  .cp-how { gap: 1rem; }
+  .cp-how-item { padding: 1.3rem 1.1rem; }
+  .cp-enroll { padding: 64px 0; }
+}
+
+@media (max-width: 880px) {
   /* Hero passa a coluna única e a ficha técnica centraliza sob o texto */
   .cp-hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .cp-ficha { max-width: 540px; margin-inline: auto; }
@@ -1176,6 +1194,7 @@
   .cp-dial { grid-template-columns: 1fr; }
   .cp-siblings { grid-template-columns: 1fr; }
   .cp-how { grid-template-columns: repeat(2, 1fr); }
+  .cp-canon { grid-template-columns: repeat(2, 1fr); }
 
   /* Faltavam cobertura mobile por completo */
   .cp-deliver { grid-template-columns: repeat(3, 1fr); }

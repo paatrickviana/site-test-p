@@ -279,7 +279,7 @@ h1, h2, h3, h4, h5, h6 {
 .nav-links a.active { opacity: 1; color: var(--accent-gold); }
 
 /* Sublinhado estático só quando não há indicador animado (mobile/sem JS) */
-.nav-links a.active::after {
+.nav-links > li > a.active::after {
   content: '';
   position: absolute;
   bottom: -2px;
@@ -288,7 +288,78 @@ h1, h2, h3, h4, h5, h6 {
   height: 2px;
   background: var(--accent-gold);
 }
-.u-js .nav-links a.active::after { display: none; }
+.u-js .nav-links > li > a.active::after { display: none; }
+
+/* Dropdowns da navegação ("Presencial" e "Online") */
+.nav-item--drop { position: relative; }
+.nav-drop-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+.nav-drop-caret {
+  font-size: 0.65em;
+  opacity: 0.78;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+.nav-item--drop.is-open .nav-drop-caret { transform: rotate(180deg); opacity: 1; }
+.nav-item--drop.is-open > .nav-drop-toggle { opacity: 1; color: var(--accent-gold); }
+
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  min-width: 245px;
+  list-style: none;
+  padding: 0.45rem;
+  background: rgba(250, 247, 240, 0.985);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-top: 2px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  box-shadow: 0 22px 48px -18px rgba(28, 30, 27, 0.28);
+  z-index: 1050;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s var(--ease-soda), transform 0.22s var(--ease-soda), visibility 0.22s;
+}
+.nav-item--drop.is-open .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.nav-dropdown li { width: 100%; }
+.nav-dropdown a {
+  display: block;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-main);
+  opacity: 0.9;
+  white-space: nowrap;
+  transition: background var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast);
+}
+.nav-dropdown a:hover,
+.nav-dropdown a:focus-visible,
+.nav-dropdown a.is-current {
+  background: rgba(205, 156, 32, 0.14);
+  color: #8A6614;
+  opacity: 1;
+}
+.nav-dropdown a.nav-drop-all {
+  color: #8A6614;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(205, 156, 32, 0.22);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  margin-bottom: 0.25rem;
+  padding-bottom: 0.65rem;
+}
 
 .nav-actions { display: flex; align-items: center; gap: 1rem; flex-shrink: 0; }
 
@@ -1328,28 +1399,87 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ==========================================================================
    RESPONSIVO
+   --------------------------------------------------------------------------
+   Faixa de tablet deitado (881px–1200px): preserva o layout multi-coluna do
+   desktop (heroi em 2 colunas, blocos divididos lado a lado, 3 cursos online,
+   4 retratos no acervo), mas ajusta a escala tipografica (html font-size) e
+   os respiros verticais para que nada fique gigante nem cortado numa tela de
+   10–11 polegadas em paisagem.
    ========================================================================== */
-@media (max-width: 1180px) {
-  .nav-links { gap: 1.1rem; }
+@media (min-width: 881px) and (max-width: 1220px) {
+  html { font-size: 14px; }
+  :root { --nav-h: 72px; }
+  .container { padding: 0 1.25rem; }
+
+  /* Barra superior compacta para caber todos os itens sem corte */
+  .nav-container { gap: 0.8rem; }
+  .brand-logo { gap: 0.65rem; }
+  .brand-logo img { width: 42px; height: 42px; }
+  .brand-text h1 { font-size: 1.05rem; letter-spacing: 0.1em; }
+  .brand-text span { font-size: 0.56rem; letter-spacing: 0.2em; }
+  .nav-links { gap: 0.85rem; }
   .nav-links a { font-size: 0.82rem; }
-  .presencial-grid { grid-template-columns: 1fr 1fr; }
-  .flyer-col { grid-column: 1 / -1; position: static; max-width: 420px; margin: 0 auto; }
-  .acervo-grid { grid-template-columns: repeat(2, 1fr); }
+  .btn-contact-header { padding: 0.52rem 0.95rem; font-size: 0.78rem; }
+
+  /* Tipografia e respiros proporcionais ao tablet deitado */
+  .hero { padding-top: calc(var(--nav-h) + 38px); padding-bottom: 56px; }
+  .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 2.2rem; }
+  .hero-title { font-size: clamp(2rem, 3.3vw, 2.8rem); margin-bottom: 1rem; }
+  .hero-lede { font-size: clamp(0.98rem, 1.35vw, 1.16rem); margin-bottom: 0.9rem; }
+  .hero-description { font-size: 0.98rem; margin-bottom: 1.4rem; }
+  .hero-metrics { margin-top: 2.2rem; gap: 0.9rem; }
+  .hero-metric { padding: 1.1rem 0.85rem; }
+  .hero-metric b { font-size: 1.8rem; }
+
+  .page-hero { padding-top: calc(var(--nav-h) + 42px); padding-bottom: 44px; }
+  .page-hero--photo { padding-top: calc(var(--nav-h) + 52px); padding-bottom: 56px; }
+  .page-hero h1 { font-size: clamp(1.85rem, 3vw, 2.45rem); }
+  .page-hero p { font-size: 1rem; }
+
+  .section-pad { padding: 64px 0; }
+  .section-pad-sm { padding: 48px 0; }
+  .content-section { padding: 52px 0; }
+  .section-header { margin-bottom: 2.4rem; }
+  .section-title { font-size: clamp(1.65rem, 2.5vw, 2.15rem); }
+  .content-block { padding: 2rem 2.1rem; }
+  .content-block h2 { font-size: clamp(1.4rem, 2.1vw, 1.75rem); }
+  .content-block p { font-size: 0.98rem; line-height: 1.72; }
+  .soda-card { padding: 1.85rem; }
+
+  /* Grades mantidas em multi-coluna como no desktop */
+  .split-block { grid-template-columns: 1fr 290px; gap: 2rem; }
+  .split-block--left { grid-template-columns: 290px 1fr; }
+  .presencial-grid { grid-template-columns: 1fr 1fr 0.72fr; gap: 1.35rem; }
+  .online-cards-grid { grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+  .course-body { padding: 1.4rem 1.25rem; }
+  .acervo-grid { grid-template-columns: repeat(4, 1fr); gap: 1.15rem; }
+  .lab-grid { grid-template-columns: 1fr 290px; gap: 1.4rem; }
+  .canvas-container { min-height: 360px; }
+  .footer-grid { grid-template-columns: 1.7fr 1fr 1.4fr; gap: 2.2rem; }
 }
 
-@media (max-width: 1024px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
-  .hero-metrics { grid-template-columns: repeat(2, 1fr); }
-  .lab-grid { grid-template-columns: 1fr; }
-  .canvas-container { min-height: 380px; }
-  .online-cards-grid { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
-  .split-block, .split-block--left { grid-template-columns: 1fr; }
-  .split-block-media { position: static; max-width: 420px; margin: 0 auto; }
-  .contact-grid { grid-template-columns: 1fr; }
+@media (min-width: 881px) and (max-width: 1000px) {
+  .btn-contact-header span { display: none; }
+  .btn-contact-header { padding: 0.55rem 0.8rem; }
+  .presencial-grid { grid-template-columns: 1fr 1fr; }
+  .flyer-col { grid-column: 1 / -1; position: static; max-width: 380px; margin: 0 auto; }
 }
 
 @media (max-width: 880px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+  .lab-grid { grid-template-columns: 1fr; }
+  .canvas-container { min-height: 360px; }
+  .online-cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .acervo-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .split-block, .split-block--left { grid-template-columns: 1fr; }
+  .split-block-media { position: static; max-width: 420px; margin: 0 auto; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .presencial-grid { grid-template-columns: 1fr; }
+  .flyer-col { grid-column: auto; position: static; max-width: 380px; margin: 0 auto; }
+  .press-grid { grid-template-columns: 1fr; }
+
   /* .navbar .nav-links (0,2,0) e nao so .nav-links (0,1,0): o unlumen.css
      declara .nav-links{position:relative} para ancorar o indicador de
      navegacao e, como ele carrega DEPOIS desta folha, empatava em
@@ -1369,20 +1499,49 @@ h1, h2, h3, h4, h5, h6 {
     flex-direction: column;
     align-items: flex-start;
     padding: 1.75rem 1.5rem 2.25rem;
-    gap: 1.25rem;
+    gap: 1.1rem;
     border-bottom: 1px solid var(--glass-border);
     box-shadow: 0 20px 40px rgba(51, 53, 51, 0.12);
     transform: translateY(-130%);
     transition: transform var(--transition-normal);
   }
   .navbar .nav-links.active { transform: translateY(0); }
+  .navbar .nav-links > li { width: 100%; }
   .nav-links a { font-size: 1rem; }
+  .navbar .nav-drop-toggle { width: 100%; justify-content: space-between; }
+  .navbar .nav-dropdown {
+    position: static;
+    transform: none;
+    min-width: 0;
+    width: 100%;
+    margin: 0.35rem 0 0.2rem;
+    padding: 0.35rem 0 0.35rem 0.85rem;
+    background: rgba(205, 156, 32, 0.06);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 0;
+    border-left: 2px solid var(--accent-gold);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    box-shadow: none;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .navbar .nav-item--drop.is-open .nav-dropdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    transform: none;
+  }
+  .navbar .nav-dropdown a {
+    white-space: normal;
+    font-size: 0.94rem;
+    padding: 0.5rem 0.7rem;
+  }
   .nav-toggle { display: block; }
   .btn-contact-header span { display: none; }
   .btn-contact-header { padding: 0.65rem 0.95rem; }
-  .presencial-grid { grid-template-columns: 1fr; }
-  .flyer-col { max-width: 380px; }
-  .press-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 680px) {

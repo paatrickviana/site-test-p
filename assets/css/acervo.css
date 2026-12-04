@@ -1185,6 +1185,10 @@
 /* --------------------------------------------------------------------------
    9. CELULAR
    -------------------------------------------------------------------------- */
+@media (min-width: 881px) and (max-width: 1220px) {
+  .alas { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+  .materia-cabeca h1 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
+}
 @media (max-width: 1024px) {
   .parede { grid-template-columns: repeat(auto-fill, minmax(216px, 1fr)); gap: 2rem 1.4rem; }
 }

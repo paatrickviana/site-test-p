@@ -106,7 +106,7 @@
     ind.className = 'u-nav-ind';
     list.appendChild(ind);
 
-    var active = list.querySelector('a.active');
+    var active = list.querySelector(':scope > li > a.active');
 
     function moveTo(link, show) {
       if (!link) return;
@@ -122,7 +122,7 @@
       else ind.style.opacity = '0';
     }
 
-    list.querySelectorAll('a').forEach(function (a) {
+    list.querySelectorAll(':scope > li > a').forEach(function (a) {
       a.addEventListener('mouseenter', function () { moveTo(a, true); });
       a.addEventListener('focus', function () { moveTo(a, true); });
     });
@@ -247,15 +247,30 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
     box.setAttribute('aria-label', 'Visualizador de imagens do acervo');
+    /* Os botoes ficam DEPOIS do palco no DOM e recebem z-index alto no CSS,
+       garantindo que nunca fiquem atras da imagem ou da legenda em telas
+       pequenas. No celular o layout vira tres faixas (fechar no topo,
+       imagem no centro, navegacao embaixo) sem nenhuma sobreposicao. */
     box.innerHTML =
-      '<button class="u-lightbox-close" aria-label="Fechar"><i class="fas fa-times"></i></button>' +
-      '<button class="u-lightbox-nav u-prev" aria-label="Imagem anterior"><i class="fas fa-chevron-left"></i></button>' +
-      '<button class="u-lightbox-nav u-next" aria-label="Próxima imagem"><i class="fas fa-chevron-right"></i></button>' +
-      '<div class="u-lightbox-inner"><img alt=""><div class="u-lightbox-cap"></div></div>';
+      '<div class="u-lightbox-stage">' +
+        '<div class="u-lightbox-inner"><img alt=""><div class="u-lightbox-cap"></div></div>' +
+      '</div>' +
+      '<button type="button" class="u-lightbox-close" aria-label="Fechar"><i class="fas fa-times" aria-hidden="true"></i></button>' +
+      '<div class="u-lightbox-controls">' +
+        '<button type="button" class="u-lightbox-nav u-prev" aria-label="Imagem anterior"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>' +
+        '<span class="u-lightbox-counter" aria-live="polite"></span>' +
+        '<button type="button" class="u-lightbox-nav u-next" aria-label="Próxima imagem"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>' +
+      '</div>';
     document.body.appendChild(box);
 
+    var stageEl = box.querySelector('.u-lightbox-stage');
     var imgEl = box.querySelector('img');
     var capEl = box.querySelector('.u-lightbox-cap');
+    var closeBtn = box.querySelector('.u-lightbox-close');
+    var controlsEl = box.querySelector('.u-lightbox-controls');
+    var prevBtn = box.querySelector('.u-prev');
+    var nextBtn = box.querySelector('.u-next');
+    var counterEl = box.querySelector('.u-lightbox-counter');
     var idx = 0, lastFocus = null;
 
     function srcOf(t) {
@@ -267,7 +282,7 @@
        aparecer ao avancar com as setas: seria confuso ver algo que o filtro
        acabou de tirar da parede. */
     function naParede(t) {
-      return !t.hasAttribute('hidden') && t.offsetParent !== null;
+      return !t.hasAttribute('hidden') && !t.closest('[hidden]') && t.offsetParent !== null;
     }
 
     function show(i) {
@@ -279,10 +294,12 @@
       var desc = t.getAttribute('data-desc') || '';
       var visiveis = triggers.filter(naParede);
       var pos = visiveis.indexOf(t);
-      var conta = (visiveis.length > 1 && pos >= 0)
-        ? '<i class="u-lightbox-pos">' + (pos + 1) + ' de ' + visiveis.length + '</i>'
-        : '';
+      var temVarias = visiveis.length > 1;
+      var textoPos = (temVarias && pos >= 0) ? ((pos + 1) + ' de ' + visiveis.length) : '';
+      var conta = textoPos ? '<i class="u-lightbox-pos">' + textoPos + '</i>' : '';
       capEl.innerHTML = (title ? '<b>' + title + '</b>' : '') + desc + conta;
+      if (counterEl) counterEl.textContent = textoPos;
+      if (controlsEl) controlsEl.hidden = !temVarias;
     }
 
     /* Anda para o lado parando so no que esta visivel. */
@@ -300,13 +317,16 @@
       show(i);
       box.classList.add('u-open');
       document.body.style.overflow = 'hidden';
-      box.querySelector('.u-lightbox-close').focus();
+      closeBtn.focus();
     }
 
     function close() {
       box.classList.remove('u-open');
       document.body.style.overflow = '';
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      if (lastFocus && lastFocus.focus) {
+        try { lastFocus.focus({ preventScroll: true }); }
+        catch (err) { lastFocus.focus(); }
+      }
     }
 
     triggers.forEach(function (t, i) {
@@ -319,10 +339,29 @@
       });
     });
 
-    box.querySelector('.u-lightbox-close').addEventListener('click', close);
-    box.querySelector('.u-prev').addEventListener('click', function () { anda(-1); });
-    box.querySelector('.u-next').addEventListener('click', function () { anda(1); });
-    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    closeBtn.addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    prevBtn.addEventListener('click', function (e) { e.stopPropagation(); anda(-1); });
+    nextBtn.addEventListener('click', function (e) { e.stopPropagation(); anda(1); });
+    box.addEventListener('click', function (e) {
+      if (e.target === box || e.target === stageEl) close();
+    });
+
+    /* Gesto de arrastar para os lados no celular para trocar de imagem. */
+    var touchStart = null;
+    stageEl.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+    stageEl.addEventListener('touchend', function (e) {
+      if (!touchStart || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchStart.x;
+      var dy = e.changedTouches[0].clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        anda(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
     document.addEventListener('keydown', function (e) {
       if (!box.classList.contains('u-open')) return;
       if (e.key === 'Escape') close();
@@ -852,7 +891,7 @@
   }
 
   /* ------------------------------------------------------------------
-     13. NAVBAR (scroll + menu mobile)
+     13. NAVBAR (scroll + menu mobile + dropdowns Presencial / Online)
      ------------------------------------------------------------------ */
   function initNavbar() {
     var navbar = document.querySelector('.navbar');
@@ -871,11 +910,51 @@
       onScroll();
     }
 
+    var dropItems = links ? Array.prototype.slice.call(links.querySelectorAll('.nav-item--drop')) : [];
+
+    function closeDrops(except) {
+      dropItems.forEach(function (item) {
+        if (item === except) return;
+        item.classList.remove('is-open');
+        var btn = item.querySelector('.nav-drop-toggle');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    dropItems.forEach(function (item) {
+      var btn = item.querySelector('.nav-drop-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var willOpen = !item.classList.contains('is-open');
+        closeDrops(willOpen ? item : null);
+        item.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    });
+
+    if (dropItems.length) {
+      document.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('.nav-item--drop')) return;
+        closeDrops(null);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var openItem = dropItems.filter(function (it) { return it.classList.contains('is-open'); })[0];
+        if (!openItem) return;
+        closeDrops(null);
+        var btn = openItem.querySelector('.nav-drop-toggle');
+        if (btn) btn.focus();
+      });
+    }
+
     if (toggle && links) {
       toggle.setAttribute('aria-expanded', 'false');
       toggle.addEventListener('click', function () {
         var open = links.classList.toggle('active');
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open) closeDrops(null);
         var icon = toggle.querySelector('i');
         if (icon) {
           icon.classList.toggle('fa-bars', !open);
@@ -883,7 +962,9 @@
         }
       });
       links.querySelectorAll('a').forEach(function (a) {
+        if (a.classList.contains('nav-drop-toggle')) return;
         a.addEventListener('click', function () {
+          closeDrops(null);
           links.classList.remove('active');
           toggle.setAttribute('aria-expanded', 'false');
           var icon = toggle.querySelector('i');
@@ -937,44 +1018,15 @@
   /* ------------------------------------------------------------------
      15. SANFONAS DE CONTEÚDO LONGO
      ------------------------------------------------------------------
-     As ementas e os módulos dos cursos vêm abertos no HTML: sem JavaScript,
-     e para qualquer buscador, a página continua inteira. Numa tela estreita,
-     onde a grade de cartões vira uma coluna só e a seção fica quilométrica,
-     eles se fecham — e o que sobra é a lista de títulos, que é o que
-     interessa a quem está passando o olho.
-
-     Quem abre ou fecha um à mão passa a mandar nele: daí em diante o
-     tamanho da tela não mexe mais naquele módulo.
+     As ementas e os módulos dos cursos começam fechados por padrão tanto no
+     celular quanto no computador, deixando a visão geral enxuta. Na impressão
+     todos se abrem automaticamente para não esconder conteúdo no papel.
      ------------------------------------------------------------------ */
   function initSanfonas() {
     var itens = document.querySelectorAll('details[data-sanfona]');
     if (!itens.length) return;
 
-    var estreito = window.matchMedia('(max-width: 860px)');
-
-    /* O evento `toggle` do <details> chega depois, fora do nosso passo. Por
-       isso não dá para usar uma bandeira ligada e desligada na hora: em vez
-       disso guardamos o estado que nós mesmos pedimos, e só consideramos
-       "mão humana" quando o que chega é diferente dele. */
-    itens.forEach(function (d) {
-      d.addEventListener('toggle', function () {
-        if (d.__auto === d.open) return;
-        d.dataset.sanfonaMao = '1';
-      });
-    });
-
-    function ajusta() {
-      var aberto = !estreito.matches;
-      itens.forEach(function (d) {
-        if (d.dataset.sanfonaMao) return;
-        d.__auto = aberto;
-        d.open = aberto;
-      });
-    }
-
-    ajusta();
-    if (estreito.addEventListener) estreito.addEventListener('change', ajusta);
-    else if (estreito.addListener) estreito.addListener(ajusta);
+    itens.forEach(function (d) { d.open = false; });
 
     /* Na impressão ninguém pode perder conteúdo por estar recolhido. */
     if (window.matchMedia) {
@@ -986,6 +1038,196 @@
     }
     window.addEventListener('beforeprint', function () {
       itens.forEach(function (d) { d.open = true; });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     15b. CARROSSEL MOBILE PARA GRUPOS DE IMAGENS E CARDS
+     ------------------------------------------------------------------
+     No computador as galerias (.parede, .u-bento, .acervo-grid, .u-gallery)
+     e as grades de cards (.alas, .online-cards-grid, .recortes, .cp-*)
+     permanecem expostas em grade. No celular (<= 680px), para a pagina nao
+     ficar excessivamente longa, cada grupo com 2 ou mais itens ganha
+     navegacao horizontal com botoes para esquerda e direita.
+
+     A secao "As turmas que passaram por aqui" ([data-album-fonte]) e
+     excluida de proposito porque ja tem o proprio album interativo.
+     ------------------------------------------------------------------ */
+  function initMobileCarousels() {
+    var imgSelector = '.parede, .u-bento, .acervo-grid, .u-gallery';
+    var cardSelector = '.alas, .online-cards-grid, .recortes, .cp-who, .cp-flow, .cp-quotes, .cp-how, .cp-verbs, .cp-deliver, .cp-ladder, .cp-siblings, .cp-ident';
+    var tracks = document.querySelectorAll(imgSelector + ', ' + cardSelector);
+    if (!tracks.length) return;
+
+    var mqMobile = window.matchMedia ? window.matchMedia('(max-width: 680px)') : null;
+
+    tracks.forEach(function (track) {
+      if (track.hasAttribute('data-album-fonte') ||
+          track.closest('[data-album]') ||
+          track.hasAttribute('data-agenda') ||
+          track.hasAttribute('data-no-carousel') ||
+          track.dataset.mcarInit === '1') {
+        return;
+      }
+
+      var isCardGroup = !!(track.matches && track.matches(cardSelector));
+      var filhos = Array.prototype.slice.call(track.children);
+
+      if (isCardGroup) {
+        if (filhos.length < 2) return;
+      } else {
+        var itensImagem = filhos.filter(function (el) {
+          if (el.querySelector && el.querySelector('.fita')) return false;
+          return (el.hasAttribute && el.hasAttribute('data-lightbox')) ||
+                 !!(el.querySelector && (el.querySelector('[data-lightbox]') || el.querySelector('img')));
+        });
+        if (itensImagem.length < 2) return;
+      }
+
+      track.dataset.mcarInit = '1';
+
+      var wrap = document.createElement('div');
+      wrap.className = 'u-mcar' + (isCardGroup ? ' u-mcar--cards' : '');
+      track.parentNode.insertBefore(wrap, track);
+      wrap.appendChild(track);
+      track.classList.add('u-mcar-track');
+
+      var prevLabel = isCardGroup ? 'Item anterior' : 'Imagem anterior';
+      var nextLabel = isCardGroup ? 'Próximo item' : 'Próxima imagem';
+
+      var bar = document.createElement('div');
+      bar.className = 'u-mcar-bar';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', isCardGroup ? 'Navegação entre os cartões' : 'Navegação entre as imagens');
+      bar.innerHTML =
+        '<button type="button" class="u-mcar-btn u-mcar-prev" aria-label="' + prevLabel + '">' +
+          '<i class="fas fa-chevron-left" aria-hidden="true"></i>' +
+        '</button>' +
+        '<div class="u-mcar-status">' +
+          '<span class="u-mcar-conta" aria-live="polite"></span>' +
+          '<span class="u-mcar-prog" aria-hidden="true"><i></i></span>' +
+        '</div>' +
+        '<button type="button" class="u-mcar-btn u-mcar-next" aria-label="' + nextLabel + '">' +
+          '<i class="fas fa-chevron-right" aria-hidden="true"></i>' +
+        '</button>';
+      wrap.appendChild(bar);
+
+      var btnPrev = bar.querySelector('.u-mcar-prev');
+      var btnNext = bar.querySelector('.u-mcar-next');
+      var contaEl = bar.querySelector('.u-mcar-conta');
+      var progEl = bar.querySelector('.u-mcar-prog i');
+
+      var idx = 0;
+      var isBtnScrolling = false;
+      var btnTimer = null;
+      var scrollTimer = null;
+
+      function slidesVisiveis() {
+        return Array.prototype.filter.call(track.children, function (c) {
+          return !c.hasAttribute('hidden');
+        });
+      }
+
+      function atualizaUI() {
+        var slides = slidesVisiveis();
+        var total = slides.length;
+        wrap.classList.toggle('u-mcar--single', total <= 1);
+        if (total <= 0) {
+          idx = 0;
+          contaEl.textContent = '';
+          progEl.style.width = '0%';
+          btnPrev.disabled = true;
+          btnNext.disabled = true;
+          return;
+        }
+        if (idx >= total) idx = total - 1;
+        if (idx < 0) idx = 0;
+        contaEl.textContent = (idx + 1) + ' de ' + total;
+        progEl.style.width = (((idx + 1) / total) * 100).toFixed(1) + '%';
+        btnPrev.disabled = idx <= 0;
+        btnNext.disabled = idx >= total - 1;
+      }
+
+      function irPara(alvo, instantaneo) {
+        var slides = slidesVisiveis();
+        if (!slides.length) return;
+        idx = Math.max(0, Math.min(slides.length - 1, alvo));
+        atualizaUI();
+        if (mqMobile && !mqMobile.matches) return;
+        var slide = slides[idx];
+        var destino = slide.offsetLeft;
+        isBtnScrolling = true;
+        clearTimeout(btnTimer);
+        btnTimer = setTimeout(function () { isBtnScrolling = false; }, 450);
+        try {
+          track.scrollTo({
+            left: destino,
+            behavior: (instantaneo || reduceMotion) ? 'auto' : 'smooth'
+          });
+        } catch (err) {
+          track.scrollLeft = destino;
+        }
+      }
+
+      function sincronizaDoScroll() {
+        if (isBtnScrolling) return;
+        if (mqMobile && !mqMobile.matches) return;
+        var slides = slidesVisiveis();
+        if (!slides.length) return;
+        var pos = track.scrollLeft;
+        var melhor = 0;
+        var menorDist = Infinity;
+        for (var i = 0; i < slides.length; i++) {
+          var d = Math.abs(slides[i].offsetLeft - pos);
+          if (d < menorDist) {
+            menorDist = d;
+            melhor = i;
+          }
+        }
+        if (melhor !== idx) {
+          idx = melhor;
+          atualizaUI();
+        }
+      }
+
+      btnPrev.addEventListener('click', function () { irPara(idx - 1, false); });
+      btnNext.addEventListener('click', function () { irPara(idx + 1, false); });
+
+      track.addEventListener('scroll', function () {
+        if (isBtnScrolling) return;
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(sincronizaDoScroll, 70);
+      }, { passive: true });
+
+      /* Quando a busca da sala filtra as pecas, volta para a primeira visivel. */
+      function aoFiltrar() {
+        idx = 0;
+        atualizaUI();
+        if (!mqMobile || mqMobile.matches) {
+          track.scrollLeft = 0;
+        }
+      }
+
+      var sala = track.closest('[data-acervo-sala]');
+      if (sala) {
+        sala.addEventListener('acervo:filtrado', aoFiltrar);
+      }
+      if ('MutationObserver' in window) {
+        var mo = new MutationObserver(function () { aoFiltrar(); });
+        mo.observe(track, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
+      }
+
+      if (mqMobile) {
+        var aoTrocarTela = function () {
+          atualizaUI();
+          if (mqMobile.matches) irPara(idx, true);
+          else track.scrollLeft = 0;
+        };
+        if (mqMobile.addEventListener) mqMobile.addEventListener('change', aoTrocarTela);
+        else if (mqMobile.addListener) mqMobile.addListener(aoTrocarTela);
+      }
+
+      atualizaUI();
     });
   }
 
@@ -1009,6 +1251,7 @@
     initMarquee();
     initProgress();
     initParallax();
+    initMobileCarousels();
     initLightbox();
     initMath();
     initHeroBackdrop();

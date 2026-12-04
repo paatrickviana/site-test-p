@@ -54,8 +54,26 @@
         <ul class="nav-links">
           <li><a href="index.html">Início</a></li>
           <li><a href="matematica.html">Matemática Aplicada</a></li>
-          <li><a href="estatistica.html" class="active" aria-current="page">Estatística</a></li>
-          <li><a href="online.html">Online</a></li>
+          <li class="nav-item--drop">
+            <a href="presenciais.html" class="nav-drop-toggle active" aria-current="page" aria-expanded="false" aria-haspopup="true">Presencial <i class="fas fa-chevron-down nav-drop-caret" aria-hidden="true"></i></a>
+            <ul class="nav-dropdown" aria-label="Cursos presenciais">
+              <li><a href="presenciais.html" class="nav-drop-all">Todos os cursos presenciais</a></li>
+              <li><a href="matematica.html">Matemática Aplicada</a></li>
+              <li><a href="estatistica.html" class="is-current" aria-current="page">Inteligência Estatística</a></li>
+              <li><a href="bigdata.html">Big Data de Lousa</a></li>
+              <li><a href="blockchain.html">Blockchain de Lousa</a></li>
+              <li><a href="signomatema.html">SignoMatemA</a></li>
+            </ul>
+          </li>
+          <li class="nav-item--drop">
+            <a href="online.html" class="nav-drop-toggle" aria-expanded="false" aria-haspopup="true">Online <i class="fas fa-chevron-down nav-drop-caret" aria-hidden="true"></i></a>
+            <ul class="nav-dropdown" aria-label="Cursos online">
+              <li><a href="online.html" class="nav-drop-all">Todos os cursos online</a></li>
+              <li><a href="praxis.html">PRAXIS — Matemática Básica</a></li>
+              <li><a href="p-1.html">P(−1) — Cálculo Diferencial</a></li>
+              <li><a href="trigolog.html">Trigolog — Trigonometria e Log</a></li>
+            </ul>
+          </li>
           <li><a href="ricieri.html">Prof. Ricieri</a></li>
           <li><a href="museu.html">Museu</a></li>
           <li><a href="midia.html">Na Mídia</a></li>
@@ -184,7 +202,7 @@
           </p>
         </div>
         <div class="ementa u-stagger">
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">01</span><h3>CÓPULAS E SMOTE</h3></summary>
           <ul>
             <li>Probabilidade de Cópulas</li>
@@ -208,7 +226,7 @@
             <li>f1-Score de Rijsbergen</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">02</span><h3>KERNEL BASIS FUNCTION</h3></summary>
           <ul>
             <li>Multi-Scale Regression</li>
@@ -222,7 +240,7 @@
             <li>Pronto-Socorro (atendimento)</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">03</span><h3>ALGORITMO DIMENSIO</h3></summary>
           <ul>
             <li>Dimensionality Reduction</li>
@@ -236,7 +254,7 @@
             <li>Estufas Agrícolas / Flores</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">04</span><h3>BEST MATCHING UNIT</h3></summary>
           <ul>
             <li>BMU - SOM</li>
@@ -248,7 +266,7 @@
             <li>Estruturação Best</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">05</span><h3>REGRESSÃO ISOTÔNICA</h3></summary>
           <ul>
             <li>Solução em Degraus</li>
@@ -260,7 +278,7 @@
             <li>Correções em Degraus</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">06</span><h3>SPECTRAL - CLUSTERING</h3></summary>
           <ul>
             <li>Recurrent Neural Networks</li>
@@ -273,7 +291,7 @@
             <li>Monitoramento de Motores</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">07</span><h3>MRA</h3></summary>
           <ul>
             <li>Método Responsável de Agrupamento</li>
@@ -286,7 +304,7 @@
             <li>Climatologia Estatística</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">08</span><h3>ELM COM RIDGE</h3></summary>
           <ul>
             <li>Extreme Learning Machine</li>
@@ -297,7 +315,7 @@
             <li>Produção de Milho</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">09</span><h3>FACTORIZATION MACHINE (1)</h3></summary>
           <ul>
             <li>Scalar-Hot Encoding</li>
@@ -310,7 +328,7 @@
             <li>Segurança Cibernética</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">10</span><h3>FACTORIZATION MACHINE (2)</h3></summary>
           <ul>
             <li>One-Hot Encoding</li>
@@ -322,7 +340,7 @@
             <li>Aplicações em Consultorias</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">11</span><h3>KERNEL REGRESSION</h3></summary>
           <ul>
             <li>Bandwidth Method</li>
@@ -335,7 +353,7 @@
             <li>Sensores de Peso / Kernel</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">12</span><h3>RNN</h3></summary>
           <ul>
             <li>Output Layer</li>
@@ -345,7 +363,7 @@
             <li>Aplicação na Agricultura</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">13</span><h3>MEAN SHIFT CLUSTERING</h3></summary>
           <ul>
             <li>Pesos de Gauss</li>
@@ -356,7 +374,7 @@
             <li>Inteligência Mean Shift</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">14</span><h3>RANDOM MATRIX THEORY</h3></summary>
           <ul>
             <li>Removendo Variáveis</li>

@@ -48,6 +48,9 @@
       }
       escreveConta(mostradas);
       if (vazio) vazio.classList.toggle('is-on', mostradas === 0);
+      try {
+        sala.dispatchEvent(new CustomEvent('acervo:filtrado', { bubbles: true }));
+      } catch (err) { /* navegadores sem CustomEvent */ }
     }
 
     var espera = null;

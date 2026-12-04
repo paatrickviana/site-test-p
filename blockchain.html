@@ -55,8 +55,26 @@
         <ul class="nav-links">
           <li><a href="index.html">Início</a></li>
           <li><a href="matematica.html">Matemática Aplicada</a></li>
-          <li><a href="estatistica.html">Estatística</a></li>
-          <li><a href="online.html">Online</a></li>
+          <li class="nav-item--drop">
+            <a href="presenciais.html" class="nav-drop-toggle active" aria-current="page" aria-expanded="false" aria-haspopup="true">Presencial <i class="fas fa-chevron-down nav-drop-caret" aria-hidden="true"></i></a>
+            <ul class="nav-dropdown" aria-label="Cursos presenciais">
+              <li><a href="presenciais.html" class="nav-drop-all">Todos os cursos presenciais</a></li>
+              <li><a href="matematica.html">Matemática Aplicada</a></li>
+              <li><a href="estatistica.html">Inteligência Estatística</a></li>
+              <li><a href="bigdata.html">Big Data de Lousa</a></li>
+              <li><a href="blockchain.html" class="is-current" aria-current="page">Blockchain de Lousa</a></li>
+              <li><a href="signomatema.html">SignoMatemA</a></li>
+            </ul>
+          </li>
+          <li class="nav-item--drop">
+            <a href="online.html" class="nav-drop-toggle" aria-expanded="false" aria-haspopup="true">Online <i class="fas fa-chevron-down nav-drop-caret" aria-hidden="true"></i></a>
+            <ul class="nav-dropdown" aria-label="Cursos online">
+              <li><a href="online.html" class="nav-drop-all">Todos os cursos online</a></li>
+              <li><a href="praxis.html">PRAXIS — Matemática Básica</a></li>
+              <li><a href="p-1.html">P(−1) — Cálculo Diferencial</a></li>
+              <li><a href="trigolog.html">Trigolog — Trigonometria e Log</a></li>
+            </ul>
+          </li>
           <li><a href="ricieri.html">Prof. Ricieri</a></li>
           <li><a href="museu.html">Museu</a></li>
           <li><a href="midia.html">Na Mídia</a></li>
@@ -171,7 +189,7 @@
           </p>
         </div>
         <div class="ementa u-stagger">
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">01</span><h3>Immutable Data</h3></summary>
           <ul>
             <li>Data Peer-to-Peer</li>
@@ -182,7 +200,7 @@
             <li>Soma Boosting</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">02</span><h3>Número de Desarranjos</h3></summary>
           <ul>
             <li>Subfatorial</li>
@@ -197,7 +215,7 @@
             <li>Árvore Hashiada</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">03</span><h3>Duplo Fatorial</h3></summary>
           <ul>
             <li>Função Integral Alfa</li>
@@ -209,7 +227,7 @@
             <li>Fundamentação do NONCE</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">04</span><h3>Hash-HEX</h3></summary>
           <ul>
             <li>Quintessência de Bases</li>
@@ -223,13 +241,13 @@
             <li>Wallets</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">05</span><h3>Árvore Merkle</h3></summary>
           <ul>
 
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">06</span><h3>Aritmética Modular</h3></summary>
           <ul>
             <li>Digital Signature</li>
@@ -243,7 +261,7 @@
             <li>De Subtractio Proprietate</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">07</span><h3>Document Blocks</h3></summary>
           <ul>
             <li>Operador Divisivo mod 11</li>
@@ -255,7 +273,7 @@
             <li>Rolling Hash, hiperfatorial</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">08</span><h3>Coprimos</h3></summary>
           <ul>
             <li>Função Totiente</li>
@@ -269,7 +287,7 @@
             <li>Inversos Modulares</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">09</span><h3>Criptografia RSA</h3></summary>
           <ul>
             <li>Modular Congruence</li>
@@ -277,7 +295,7 @@
             <li>Limitações do RSA</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">10</span><h3>Função Divisor</h3></summary>
           <ul>
             <li>Teorema Particional</li>
@@ -290,7 +308,7 @@
             <li>Fatoração de Shor</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">11</span><h3>Primalidades</h3></summary>
           <ul>
             <li>Diagonal de Euler</li>
@@ -303,7 +321,7 @@
             <li>Polinômios Ciclotônicos</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">12</span><h3>Criptografia ECDH</h3></summary>
           <ul>
             <li>Curva Elíptica</li>
@@ -319,7 +337,7 @@
             <li>Protocolo Bitcoin</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">13</span><h3>Blum–Blum–Shub</h3></summary>
           <ul>
             <li>Pseudo Random Numbers</li>
@@ -328,7 +346,7 @@
             <li>Valores Pseudoaleatórios</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">14</span><h3>Fundamentos do SHA-256</h3></summary>
           <ul>
             <li>Hash Bijetora</li>
@@ -343,7 +361,7 @@
             <li>Frações das Raízes Quadradas</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">15</span><h3>Elementos do SHA-256</h3></summary>
           <ul>
             <li>Working Variables - W</li>
@@ -357,7 +375,7 @@
             <li>Seep Function Operation</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">16</span><h3>Função Esponja</h3></summary>
           <ul>
             <li>Fase: Hello Museu</li>
@@ -369,7 +387,7 @@
             <li>Constantes de Esmagamento</li>
           </ul>
         </details>
-        <details class="ementa-modulo u-reveal" data-sanfona open>
+        <details class="ementa-modulo u-reveal" data-sanfona>
           <summary><span class="ementa-n">17</span><h3>Rotina Blockchain</h3></summary>
           <ul>
             <li>Mineração Manual</li>
