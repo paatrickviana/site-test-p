@@ -1238,7 +1238,10 @@
    19. RESPONSIVO
    -------------------------------------------------------------------------- */
 @media (min-width: 881px) and (max-width: 1220px) {
-  .u-bento { grid-auto-rows: 138px; gap: 0.9rem; }
+  .u-bento {
+    grid-auto-rows: 138px;
+    gap: 0.9rem;
+  }
 }
 
 @media (max-width: 880px) {
@@ -1413,7 +1416,7 @@
 }
 
 @media (max-width: 680px) {
-  .u-mcar>.u-mcar-track {
+  .u-mcar:not(.u-mcar--always)>.u-mcar-track {
     position: relative;
     display: flex;
     flex-wrap: nowrap;
@@ -1430,11 +1433,11 @@
     grid-auto-rows: auto;
   }
 
-  .u-mcar>.u-mcar-track::-webkit-scrollbar {
+  .u-mcar:not(.u-mcar--always)>.u-mcar-track::-webkit-scrollbar {
     display: none;
   }
 
-  .u-mcar>.u-mcar-track>* {
+  .u-mcar:not(.u-mcar--always)>.u-mcar-track>* {
     flex: 0 0 100%;
     width: 100%;
     min-width: 100%;
@@ -1445,13 +1448,13 @@
     grid-row: auto;
   }
 
-  .u-mcar>.u-mcar-track>*[hidden] {
+  .u-mcar:not(.u-mcar--always)>.u-mcar-track>*[hidden] {
     display: none;
   }
 
   /* Itens fora da viewport inicial do carrossel nao podem ficar invisiveis
      esperando o IntersectionObserver do reveal. */
-  .u-js .u-mcar>.u-mcar-track>.u-reveal {
+  .u-js .u-mcar:not(.u-mcar--always)>.u-mcar-track>.u-reveal {
     opacity: 1;
     --u-ty: 0px;
     --u-tx: 0px;
@@ -1462,19 +1465,19 @@
 
   /* Limita a altura das fotos no carrossel para imagem, legenda e setas
      caberem confortavelmente juntas na tela do celular. */
-  .u-mcar>.parede.u-mcar-track>.peca {
+  .u-mcar:not(.u-mcar--always)>.parede.u-mcar-track>.peca {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  .u-mcar>.parede.u-mcar-track .peca-moldura {
+  .u-mcar:not(.u-mcar--always)>.parede.u-mcar-track .peca-moldura {
     width: fit-content;
     max-width: 100%;
     margin: 0 auto;
   }
 
-  .u-mcar>.parede.u-mcar-track .peca-tela>img {
+  .u-mcar:not(.u-mcar--always)>.parede.u-mcar-track .peca-tela>img {
     width: auto;
     max-width: 100%;
     max-height: 52vh;
@@ -1483,7 +1486,7 @@
     object-fit: contain;
   }
 
-  .u-mcar>.parede.u-mcar-track .peca-etiqueta {
+  .u-mcar:not(.u-mcar--always)>.parede.u-mcar-track .peca-etiqueta {
     width: 100%;
     max-width: 100%;
     margin-top: 0.85rem;
@@ -1519,14 +1522,16 @@
 
   /* Carrossel de cards (cursos presenciais, online, alas, reportagens, etc.):
      alinha alturas e reserva folga para bordas e sombras nao cortarem. */
-  .u-mcar--cards > .u-mcar-track {
+  .u-mcar--cards>.u-mcar-track {
     align-items: stretch;
     padding: 0.45rem 2px 0.85rem;
   }
-  .u-mcar--cards > .u-mcar-track > * {
+
+  .u-mcar--cards>.u-mcar-track>* {
     height: auto;
   }
-  .u-mcar--cards > .cp-ladder.u-mcar-track > .cp-step {
+
+  .u-mcar--cards>.cp-ladder.u-mcar-track>.cp-step {
     min-height: 150px;
     justify-content: flex-start;
   }
@@ -1638,6 +1643,309 @@
 }
 
 /* --------------------------------------------------------------------------
+   19c. CARROSSEL SEMPRE ATIVO EM FORMATO DE CARD (.u-mcar--always)
+   Usado em "O museu, sala por sala" (museu.html): funciona tanto no desktop
+   quanto no tablet e no celular. No desktop/tablet mostra o card ativo em
+   destaque no centro e os cards anterior e proximo meio borrados nas laterais,
+   com navegacao circular infinita.
+   -------------------------------------------------------------------------- */
+.u-mcar--always .u-mcar-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1.15rem;
+}
+
+.u-mcar--always.u-mcar--single .u-mcar-bar {
+  display: none;
+}
+
+.u-mcar--always .u-mcar-btn {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(205, 156, 32, 0.45);
+  background: var(--bg-card, #FAF7F0);
+  color: #9E7611;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 8px 20px -12px rgba(28, 30, 27, 0.45);
+  transition: background 0.2s var(--u-ease), color 0.2s var(--u-ease), transform 0.2s var(--u-ease), opacity 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-mcar--always .u-mcar-btn:hover:not(:disabled) {
+    background: var(--accent-gold);
+    color: #11140F;
+    border-color: var(--accent-gold);
+    transform: translateY(-2px);
+  }
+}
+
+.u-mcar--always .u-mcar-btn:active:not(:disabled) {
+  background: var(--accent-gold);
+  color: #11140F;
+  border-color: var(--accent-gold);
+}
+
+.u-mcar--always .u-mcar-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+  box-shadow: none;
+}
+
+.u-mcar--always .u-mcar-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 10ch;
+}
+
+.u-mcar--always .u-mcar-conta {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8A6614;
+  font-variant-numeric: tabular-nums;
+}
+
+.u-mcar--always .u-mcar-prog {
+  display: block;
+  width: 112px;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(205, 156, 32, 0.22);
+  overflow: hidden;
+}
+
+.u-mcar--always .u-mcar-prog i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: var(--accent-gold);
+  transition: width 0.25s var(--u-ease);
+}
+
+/* Palco coverflow: substitui a grade .parede em todas as larguras */
+.u-mcar.u-mcar--always>.u-mcar-track {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: 460px;
+  padding: 1.4rem 0;
+  gap: 0;
+  grid-template-columns: none;
+  scroll-snap-type: none;
+}
+
+/* Cada slide vira um card de museu uniforme */
+.u-mcar.u-mcar--always>.u-mcar-track>.peca,
+.u-js .u-mcar.u-mcar--always>.u-mcar-track>.peca.u-reveal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(460px, 46%);
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--grad-marble-card, #FAF7F0);
+  border: 1px solid var(--glass-border, rgba(205, 156, 32, 0.28));
+  border-top: 3px solid var(--accent-gold);
+  border-radius: var(--radius-md, 16px);
+  overflow: hidden;
+  box-shadow: 0 24px 54px -22px rgba(28, 30, 27, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.76);
+  filter: blur(5px);
+  z-index: 1;
+  transition: transform 0.55s var(--u-ease), opacity 0.45s var(--u-ease), filter 0.45s var(--u-ease), box-shadow 0.45s var(--u-ease);
+  transition-delay: 0ms;
+  will-change: transform, opacity, filter;
+}
+
+.u-mcar.u-mcar--always>.u-mcar-track>.peca.is-active,
+.u-js .u-mcar.u-mcar--always>.u-mcar-track>.peca.u-reveal.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+  filter: blur(0);
+  z-index: 5;
+  box-shadow: 0 32px 68px -26px rgba(28, 30, 27, 0.55), 0 0 0 1px rgba(205, 156, 32, 0.35);
+}
+
+.u-mcar.u-mcar--always>.u-mcar-track>.peca.is-prev,
+.u-js .u-mcar.u-mcar--always>.u-mcar-track>.peca.u-reveal.is-prev {
+  opacity: 0.62;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate(-122%, -50%) scale(0.84);
+  filter: blur(3px);
+  z-index: 2;
+}
+
+.u-mcar.u-mcar--always>.u-mcar-track>.peca.is-next,
+.u-js .u-mcar.u-mcar--always>.u-mcar-track>.peca.u-reveal.is-next {
+  opacity: 0.62;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate(22%, -50%) scale(0.84);
+  filter: blur(3px);
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-mcar.u-mcar--always>.u-mcar-track>.peca.is-prev:hover,
+  .u-mcar.u-mcar--always>.u-mcar-track>.peca.is-next:hover {
+    opacity: 0.84;
+    filter: blur(1.4px);
+  }
+}
+
+.u-mcar.u-mcar--always>.u-mcar-track>.peca.is-far-prev,
+.u-js .u-mcar.u-mcar--always>.u-mcar-track>.peca.u-reveal.is-far-prev {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-180%, -50%) scale(0.72);
+  filter: blur(6px);
+  z-index: 1;
+}
+
+.u-mcar.u-mcar--always>.u-mcar-track>.peca.is-far-next,
+.u-js .u-mcar.u-mcar--always>.u-mcar-track>.peca.u-reveal.is-far-next {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(80%, -50%) scale(0.72);
+  filter: blur(6px);
+  z-index: 1;
+}
+
+/* Visual interno do card (foto 4:3 sem corte + legenda integrada no rodape) */
+.u-mcar.u-mcar--always>.u-mcar-track .peca-moldura {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  background: #141916;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.u-mcar.u-mcar--always>.u-mcar-track .peca-moldura::after {
+  display: none;
+}
+
+.u-mcar.u-mcar--always>.u-mcar-track .peca-moldura:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.u-mcar.u-mcar--always>.u-mcar-track .peca:not(.is-active) .peca-moldura {
+  cursor: pointer;
+}
+
+.u-mcar.u-mcar--always>.u-mcar-track .peca:not(.is-active) .u-zoomable::after {
+  opacity: 0;
+}
+
+.u-mcar.u-mcar--always>.u-mcar-track .peca-tela {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse 80% 70% at 50% 45%, #202722 0%, #111512 100%);
+  overflow: hidden;
+}
+
+.u-mcar.u-mcar--always>.u-mcar-track .peca-tela>img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  display: block;
+}
+
+.u-mcar.u-mcar--always>.u-mcar-track .peca-etiqueta {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 1rem 1.2rem 1.15rem;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgba(205, 156, 32, 0.22);
+  border-radius: 0;
+  box-shadow: none;
+  text-align: center;
+}
+
+.u-mcar.u-mcar--always>.u-mcar-track .peca-nome {
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 880px) {
+  .u-mcar.u-mcar--always>.u-mcar-track {
+    min-height: 410px;
+  }
+
+  .u-mcar.u-mcar--always>.u-mcar-track>.peca,
+  .u-js .u-mcar.u-mcar--always>.u-mcar-track>.peca.u-reveal {
+    width: min(410px, 64%);
+  }
+
+  .u-mcar.u-mcar--always>.u-mcar-track>.peca.is-prev,
+  .u-js .u-mcar.u-mcar--always>.u-mcar-track>.peca.u-reveal.is-prev {
+    transform: translate(-112%, -50%) scale(0.84);
+  }
+
+  .u-mcar.u-mcar--always>.u-mcar-track>.peca.is-next,
+  .u-js .u-mcar.u-mcar--always>.u-mcar-track>.peca.u-reveal.is-next {
+    transform: translate(12%, -50%) scale(0.84);
+  }
+}
+
+@media (max-width: 680px) {
+  .u-mcar.u-mcar--always>.u-mcar-track {
+    min-height: 360px;
+    padding: 0.65rem 0;
+  }
+
+  .u-mcar.u-mcar--always>.u-mcar-track>.peca,
+  .u-js .u-mcar.u-mcar--always>.u-mcar-track>.peca.u-reveal {
+    width: calc(100% - 8px);
+    max-width: 420px;
+  }
+
+  /* No celular exibe um card nitido inteiro por vez, com transicao lateral */
+  .u-mcar.u-mcar--always>.u-mcar-track>.peca.is-prev,
+  .u-js .u-mcar.u-mcar--always>.u-mcar-track>.peca.u-reveal.is-prev {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-155%, -50%) scale(0.92);
+    filter: blur(0);
+  }
+
+  .u-mcar.u-mcar--always>.u-mcar-track>.peca.is-next,
+  .u-js .u-mcar.u-mcar--always>.u-mcar-track>.peca.u-reveal.is-next {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(55%, -50%) scale(0.92);
+    filter: blur(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
    20. ACESSIBILIDADE — RESPEITA "REDUZIR MOVIMENTO"
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -1648,6 +1956,15 @@
     --u-sc: 1 !important;
     clip-path: none !important;
     transition: none !important;
+  }
+
+  .u-js .u-mcar.u-mcar--always>.u-mcar-track>.peca.u-reveal:not(.is-active):not(.is-prev):not(.is-next) {
+    opacity: 0 !important;
+  }
+
+  .u-js .u-mcar.u-mcar--always>.u-mcar-track>.peca.u-reveal.is-prev,
+  .u-js .u-mcar.u-mcar--always>.u-mcar-track>.peca.u-reveal.is-next {
+    opacity: 0.62 !important;
   }
 
   .u-marquee-track {

@@ -1042,13 +1042,18 @@
   }
 
   /* ------------------------------------------------------------------
-     15b. CARROSSEL MOBILE PARA GRUPOS DE IMAGENS E CARDS
+     15b. CARROSSEL PARA GRUPOS DE IMAGENS E CARDS
      ------------------------------------------------------------------
      No computador as galerias (.parede, .u-bento, .acervo-grid, .u-gallery)
      e as grades de cards (.alas, .online-cards-grid, .recortes, .cp-*)
-     permanecem expostas em grade. No celular (<= 680px), para a pagina nao
-     ficar excessivamente longa, cada grupo com 2 ou mais itens ganha
-     navegacao horizontal com botoes para esquerda e direita.
+     permanecem expostas em grade — exceto as marcadas com
+     data-carousel="always" (como "O museu, sala por sala"), que ficam em
+     carrossel tambem no desktop/tablet, mostrando o slide anterior e o
+     proximo meio borrados nas laterais.
+
+     No celular (<= 680px), todos os grupos com 2 ou mais itens viram
+     carrossel com botoes esquerda/direita. Em todos os carrosseis a
+     navegacao e circular: passar do ultimo volta ao primeiro (e vice-versa).
 
      A secao "As turmas que passaram por aqui" ([data-album-fonte]) e
      excluida de proposito porque ja tem o proprio album interativo.
@@ -1070,10 +1075,11 @@
         return;
       }
 
+      var always = track.getAttribute('data-carousel') === 'always';
       var isCardGroup = !!(track.matches && track.matches(cardSelector));
       var filhos = Array.prototype.slice.call(track.children);
 
-      if (isCardGroup) {
+      if (isCardGroup || always) {
         if (filhos.length < 2) return;
       } else {
         var itensImagem = filhos.filter(function (el) {
@@ -1087,7 +1093,9 @@
       track.dataset.mcarInit = '1';
 
       var wrap = document.createElement('div');
-      wrap.className = 'u-mcar' + (isCardGroup ? ' u-mcar--cards' : '');
+      wrap.className = 'u-mcar' +
+        (isCardGroup ? ' u-mcar--cards' : '') +
+        (always ? ' u-mcar--always' : '');
       track.parentNode.insertBefore(wrap, track);
       wrap.appendChild(track);
       track.classList.add('u-mcar-track');
@@ -1128,6 +1136,30 @@
         });
       }
 
+      function posicionaPalco(slides) {
+        if (!always) return;
+        var total = slides.length;
+        for (var i = 0; i < total; i++) {
+          var s = slides[i];
+          var diff = i - idx;
+          if (diff > total / 2) diff -= total;
+          if (diff < -total / 2) diff += total;
+          s.classList.toggle('is-active', diff === 0);
+          s.classList.toggle('is-prev', diff === -1);
+          s.classList.toggle('is-next', diff === 1);
+          s.classList.toggle('is-far-prev', diff < -1);
+          s.classList.toggle('is-far-next', diff > 1);
+        }
+        /* Ajusta a altura do palco para abranger o card ativo sem cortes. */
+        var ativo = slides[idx];
+        if (ativo) {
+          var h = ativo.offsetHeight;
+          if (h > 120) {
+            track.style.minHeight = (h + 44) + 'px';
+          }
+        }
+      }
+
       function atualizaUI() {
         var slides = slidesVisiveis();
         var total = slides.length;
@@ -1140,19 +1172,22 @@
           btnNext.disabled = true;
           return;
         }
-        if (idx >= total) idx = total - 1;
-        if (idx < 0) idx = 0;
+        idx = ((idx % total) + total) % total;
         contaEl.textContent = (idx + 1) + ' de ' + total;
         progEl.style.width = (((idx + 1) / total) * 100).toFixed(1) + '%';
-        btnPrev.disabled = idx <= 0;
-        btnNext.disabled = idx >= total - 1;
+        /* Navegacao circular: sempre habilitado quando ha 2 ou mais slides. */
+        btnPrev.disabled = total <= 1;
+        btnNext.disabled = total <= 1;
+        posicionaPalco(slides);
       }
 
       function irPara(alvo, instantaneo) {
         var slides = slidesVisiveis();
         if (!slides.length) return;
-        idx = Math.max(0, Math.min(slides.length - 1, alvo));
+        var total = slides.length;
+        idx = ((alvo % total) + total) % total;
         atualizaUI();
+        if (always) return;
         if (mqMobile && !mqMobile.matches) return;
         var slide = slides[idx];
         var destino = slide.offsetLeft;
@@ -1170,7 +1205,7 @@
       }
 
       function sincronizaDoScroll() {
-        if (isBtnScrolling) return;
+        if (always || isBtnScrolling) return;
         if (mqMobile && !mqMobile.matches) return;
         var slides = slidesVisiveis();
         if (!slides.length) return;
@@ -1193,17 +1228,60 @@
       btnPrev.addEventListener('click', function () { irPara(idx - 1, false); });
       btnNext.addEventListener('click', function () { irPara(idx + 1, false); });
 
-      track.addEventListener('scroll', function () {
-        if (isBtnScrolling) return;
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(sincronizaDoScroll, 70);
-      }, { passive: true });
+      if (always) {
+        /* Clicar no card borrado da esquerda ou direita traz ele ao centro
+           em vez de disparar o lightbox por engano. */
+        track.addEventListener('click', function (e) {
+          var alvo = e.target;
+          if (!alvo || !alvo.closest) return;
+          var slide = alvo.closest('.u-mcar-track > *');
+          if (!slide || slide.parentNode !== track) return;
+          if (slide.classList.contains('is-prev')) {
+            e.preventDefault();
+            e.stopPropagation();
+            irPara(idx - 1, false);
+          } else if (slide.classList.contains('is-next')) {
+            e.preventDefault();
+            e.stopPropagation();
+            irPara(idx + 1, false);
+          }
+        }, true);
+
+        /* Gesto de arrastar com o dedo (swipe) no carrossel sempre ativo. */
+        var touchIni = null;
+        track.addEventListener('touchstart', function (e) {
+          if (e.touches.length !== 1) return;
+          touchIni = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }, { passive: true });
+        track.addEventListener('touchend', function (e) {
+          if (!touchIni || !e.changedTouches.length) return;
+          var dx = e.changedTouches[0].clientX - touchIni.x;
+          var dy = e.changedTouches[0].clientY - touchIni.y;
+          touchIni = null;
+          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            irPara(dx < 0 ? idx + 1 : idx - 1, false);
+          }
+        }, { passive: true });
+
+        window.addEventListener('resize', function () {
+          posicionaPalco(slidesVisiveis());
+        });
+        window.addEventListener('load', function () {
+          posicionaPalco(slidesVisiveis());
+        });
+      } else {
+        track.addEventListener('scroll', function () {
+          if (isBtnScrolling) return;
+          clearTimeout(scrollTimer);
+          scrollTimer = setTimeout(sincronizaDoScroll, 70);
+        }, { passive: true });
+      }
 
       /* Quando a busca da sala filtra as pecas, volta para a primeira visivel. */
       function aoFiltrar() {
         idx = 0;
         atualizaUI();
-        if (!mqMobile || mqMobile.matches) {
+        if (!always && (!mqMobile || mqMobile.matches)) {
           track.scrollLeft = 0;
         }
       }
@@ -1220,6 +1298,7 @@
       if (mqMobile) {
         var aoTrocarTela = function () {
           atualizaUI();
+          if (always) return;
           if (mqMobile.matches) irPara(idx, true);
           else track.scrollLeft = 0;
         };
