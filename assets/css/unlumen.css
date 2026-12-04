@@ -713,6 +713,17 @@
   margin-bottom: 0.25rem;
   font-size: 1.05rem;
 }
+.u-lightbox-pos {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(232, 200, 119, 0.75);
+}
 .u-lightbox-close,
 .u-lightbox-nav {
   position: absolute;
@@ -802,8 +813,44 @@
   .u-bento-w2, .u-bento-w3, .u-bento-w4 { grid-column: span 1; }
   .u-bento-h2, .u-bento-h3 { grid-row: span 1; }
   .u-metric .u-count { font-size: 2rem; }
-  .u-lightbox-nav.u-prev { left: 1vmin; }
-  .u-lightbox-nav.u-next { right: 1vmin; }
+  /* No celular as setas saiam de cima da foto, encostadas na borda da
+     tela: um circulo escuro sobre a imagem escura, a centimetros do gesto
+     de "voltar" do navegador. Aqui elas descem para uma barra embaixo da
+     legenda, lado a lado, maiores e contra o fundo preto - onde o polegar
+     alcanca e o olho acha. */
+  .u-lightbox { padding: 3vmin; }
+  .u-lightbox-inner { padding-bottom: 86px; gap: 0.7rem; }
+  .u-lightbox img { max-height: 56vh; border-width: 5px; }
+  .u-lightbox-cap { font-size: 0.86rem; }
+
+  .u-lightbox-nav {
+    width: 60px;
+    height: 60px;
+    font-size: 1.25rem;
+    background: rgba(18, 20, 17, 0.96);
+    border-color: rgba(232, 200, 119, 0.7);
+    box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.9);
+  }
+  /* As duas classes sao precisas aqui: a regra de cima, com .u-prev e
+     .u-next, e mais forte que uma so classe, e continuaria mandando a seta
+     para o meio da foto. */
+  .u-lightbox-nav.u-prev,
+  .u-lightbox-nav.u-next {
+    top: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    transform: none;
+  }
+  .u-lightbox-nav.u-prev { left: 50%; right: auto; margin-left: -82px; }
+  .u-lightbox-nav.u-next { right: 50%; left: auto; margin-right: -82px; }
+  .u-lightbox-nav:active { background: var(--accent-gold); color: var(--bg-night); }
+
+  .u-lightbox-close {
+    width: 52px;
+    height: 52px;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: 10px;
+    background: rgba(18, 20, 17, 0.96);
+  }
 }
 
 /* --------------------------------------------------------------------------

@@ -990,6 +990,19 @@
   color: var(--text-main);
 }
 
+/* A descricao da peca, escrita embaixo do titulo como a legenda datilografada
+   de um album antigo. E a informacao que a parede sempre teve e que o album
+   precisava carregar junto. */
+.album-cap small {
+  display: block;
+  max-width: 36ch;
+  margin: 0.45rem auto 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.66rem, 1.02vw, 0.76rem);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
 /* ---- a lombada ---- */
 .album-lombada {
   position: absolute;
@@ -1140,7 +1153,7 @@
    -------------------------------------------------------------------------- */
 .album--uma .album-miolo {
   grid-template-columns: 1fr;
-  aspect-ratio: 0.84;
+  aspect-ratio: 0.8;
 }
 .album--uma .album-encaixe--esq { display: none; }
 .album--uma .album-folha { left: 0; }
@@ -1160,6 +1173,7 @@
   .album-rosto-sub { font-size: clamp(1rem, 4.2vw, 1.2rem); }
   .album-cap span { font-size: clamp(0.95rem, 4vw, 1.1rem); }
   .album-cap b { font-size: 0.6rem; }
+  .album-cap small { font-size: clamp(0.72rem, 3.1vw, 0.82rem); max-width: 30ch; }
 }
 
 /* Quem pediu menos movimento ao sistema continua folheando, mas sem a

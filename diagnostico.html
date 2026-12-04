@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Diagn&oacute;stico &middot; Prandiano</title>
+<!--
+  ==========================================================================
+  PRANDIANO - PAGINA DE DIAGNOSTICO
+  --------------------------------------------------------------------------
+  Nao faz parte do site: nenhuma pagina aponta para ela. Serve para
+  descobrir, no aparelho de verdade, por que uma animacao nao acontece.
+
+  Ela nao depende de nada do site - nem CSS, nem JavaScript, nem fonte de
+  fora. Assim, se algo aqui falhar, a culpa e do aparelho ou do navegador, e
+  nao de um arquivo que nao carregou.
+
+  Quando nao precisar mais, e so apagar este arquivo.
+  ==========================================================================
+-->
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 16px 60px;
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #F4EFE3;
+    color: #1C1E1B;
+  }
+  h1 { font-size: 1.3rem; margin: 0 0 0.3rem; }
+  h2 {
+    font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #9E7611; margin: 2rem 0 0.7rem;
+  }
+  p.lede { margin: 0 0 1.5rem; color: #5A5D57; font-size: 0.92rem; }
+
+  .cartao {
+    background: #FFF;
+    border: 1px solid rgba(205, 156, 32, 0.3);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .cartao b { display: block; font-size: 0.95rem; }
+  .cartao small { display: block; color: #5A5D57; font-size: 0.8rem; margin-top: 3px; }
+  .selo {
+    float: right; margin-left: 10px;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 4px 9px; border-radius: 99px;
+  }
+  .ok  { background: #DCEFD9; color: #1F5D2E; }
+  .mau { background: #F8DCDC; color: #8A2020; }
+  .nd  { background: #EAE4D4; color: #6A6252; }
+
+  /* ---- teste 1: animacao de CSS ---- */
+  .pista { height: 34px; background: #EFE8D8; border-radius: 99px; overflow: hidden; }
+  .bolinha {
+    width: 34px; height: 34px; border-radius: 50%; background: #CD9C20;
+    animation: anda 1.8s ease-in-out infinite alternate;
+  }
+  @keyframes anda { from { transform: translateX(0); } to { transform: translateX(calc(100vw - 100px)); } }
+
+  /* ---- teste 2: a mesma mecanica do album ---- */
+  .palco { perspective: 1400px; height: 170px; display: flex; justify-content: center; }
+  .livro { position: relative; width: 240px; height: 170px; background: #2E2419; padding: 6px; }
+  .pag { position: absolute; top: 6px; bottom: 6px; left: 6px; right: 6px;
+         background: #F3EDDD; display: grid; place-content: center;
+         font-size: 0.8rem; color: #5A5D57; }
+  .folha { position: absolute; top: 6px; bottom: 6px; left: 50%; right: 6px;
+           transform-style: preserve-3d; transform-origin: left center; }
+  .lado { position: absolute; inset: 0; background: #EDE3CD;
+          backface-visibility: hidden; -webkit-backface-visibility: hidden;
+          display: grid; place-content: center; font-size: 0.78rem; color: #9E7611; }
+  .verso { transform: rotateY(180deg); background: #E4D9BE; }
+
+  code { font-size: 0.78rem; background: #EFE8D8; padding: 1px 5px; border-radius: 4px; }
+  .nota { font-size: 0.85rem; color: #5A5D57; margin-top: 0.6rem; }
+</style>
+</head>
+<body>
+
+<h1>Diagn&oacute;stico do Prandiano</h1>
+<p class="lede">Abra esta p&aacute;gina no celular em que as anima&ccedil;&otilde;es n&atilde;o funcionam e
+tire um print da tela inteira.</p>
+
+<h2>1. O interruptor mais prov&aacute;vel</h2>
+<div id="movimento" class="cartao"></div>
+<p class="nota">Se aqui disser <b>REDUZIR MOVIMENTO LIGADO</b>, a causa &eacute; essa, e n&atilde;o o site:
+o pr&oacute;prio aparelho est&aacute; pedindo a todos os sites que n&atilde;o animem nada.
+No iPhone: <code>Ajustes &rsaquo; Acessibilidade &rsaquo; Movimento &rsaquo; Reduzir Movimento</code>.
+No Android: <code>Configura&ccedil;&otilde;es &rsaquo; Acessibilidade &rsaquo; Remover anima&ccedil;&otilde;es</code>
+(ou <code>Op&ccedil;&otilde;es do desenvolvedor &rsaquo; Escala de anima&ccedil;&atilde;o</code>, que n&atilde;o pode estar
+em &ldquo;desativada&rdquo;).</p>
+<p class="nota"><b>Cuidado com o modo de economia de bateria.</b> No Android ele
+liga esse mesmo interruptor sozinho, e tudo volta ao normal quando a bateria
+carrega &mdash; o que faz parecer que o site &eacute; que est&aacute; inst&aacute;vel.</p>
+
+<h2>2. A anima&ccedil;&atilde;o acontece?</h2>
+<p class="lede" style="margin-bottom:0.7rem">A bolinha abaixo deve ir e voltar sozinha, sem parar.</p>
+<div class="pista"><div class="bolinha"></div></div>
+<div id="quadros" class="cartao" style="margin-top:10px"></div>
+
+<h2>3. A p&aacute;gina do &aacute;lbum vira?</h2>
+<p class="lede" style="margin-bottom:0.7rem">Esta &eacute; exatamente a mecânica do &aacute;lbum, em miniatura.
+A folha deve girar sozinha, de um lado para o outro.</p>
+<div class="palco">
+  <div class="livro">
+    <div class="pag">p&aacute;gina de baixo</div>
+    <div class="folha" id="folha">
+      <div class="lado">frente</div>
+      <div class="lado verso">verso</div>
+    </div>
+  </div>
+</div>
+<div id="tresd" class="cartao" style="margin-top:10px"></div>
+
+<h2>4. O que o navegador diz</h2>
+<div id="ficha"></div>
+
+<h2>5. O arquivo do &aacute;lbum que o seu celular recebeu</h2>
+<div id="versao" class="cartao">conferindo&hellip;</div>
+
+<h2>6. Erros de JavaScript</h2>
+<div id="erros" class="cartao"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var erros = [];
+  window.addEventListener('error', function (e) {
+    erros.push(e.message + ' (' + (e.filename || '?') + ':' + e.lineno + ')');
+    pintaErros();
+  });
+
+  function cartao(titulo, valor, estado, obs) {
+    var selo = { ok: 'tudo certo', mau: 'atenção', nd: 'não sei' }[estado];
+    return '<div class="cartao"><span class="selo ' + estado + '">' + selo +
+      '</span><b>' + titulo + '</b><small>' + valor +
+      (obs ? '<br>' + obs : '') + '</small></div>';
+  }
+
+  function mq(q) {
+    return !!(window.matchMedia && window.matchMedia(q).matches);
+  }
+
+  /* ---------------- 1. reduzir movimento ---------------- */
+  var reduzido = mq('(prefers-reduced-motion: reduce)');
+  document.getElementById('movimento').outerHTML = cartao(
+    reduzido ? 'REDUZIR MOVIMENTO LIGADO' : 'Reduzir movimento desligado',
+    reduzido
+      ? 'O aparelho está pedindo que nenhum site anime nada. O álbum troca ' +
+        'de página na hora, sem a folha virando — de propósito.'
+      : 'O aparelho não está bloqueando animações.',
+    reduzido ? 'mau' : 'ok');
+
+  /* ---------------- 2. quadros por segundo ---------------- */
+  var n = 0, t0 = null, fps = null;
+  function conta(ts) {
+    if (t0 === null) t0 = ts;
+    n++;
+    if (ts - t0 < 1000) return requestAnimationFrame(conta);
+    fps = Math.round(n * 1000 / (ts - t0));
+    document.getElementById('quadros').outerHTML = cartao(
+      fps + ' quadros por segundo',
+      fps >= 30
+        ? 'O navegador está desenhando normalmente.'
+        : 'Poucos quadros. Pode ser modo de economia de bateria, aba em ' +
+          'segundo plano, ou o aparelho sob carga.',
+      fps >= 30 ? 'ok' : 'mau');
+  }
+  requestAnimationFrame(conta);
+  /* Se em tres segundos nem um segundo de quadros passou, o proprio navegador
+     nao esta desenhando - e isso tambem e uma resposta. */
+  setTimeout(function () {
+    if (fps !== null) return;
+    var el = document.getElementById('quadros');
+    if (!el) return;
+    el.outerHTML = cartao('O navegador nao entregou quadros',
+      'Em tres segundos o navegador desenhou ' + n + ' quadro(s). Isso ' +
+      'acontece com economia de bateria ligada, com a aba em segundo plano, ' +
+      'ou quando o sistema desligou as animacoes.', 'mau');
+  }, 3000);
+
+  /* ---------------- 3. a folha ---------------- */
+  var tem3d = !!(window.CSS && CSS.supports &&
+                 CSS.supports('transform-style', 'preserve-3d'));
+  var folha = document.getElementById('folha');
+  var inicio = null;
+  function gira(ts) {
+    if (inicio === null) inicio = ts;
+    var t = ((ts - inicio) / 2600) % 2;
+    var p = t < 1 ? t : 2 - t;
+    folha.style.transform = 'rotateY(' + (-180 * p).toFixed(1) + 'deg)';
+    requestAnimationFrame(gira);
+  }
+  if (tem3d) requestAnimationFrame(gira);
+  document.getElementById('tresd').outerHTML = cartao(
+    tem3d ? 'Transformações 3D disponíveis' : 'SEM transformações 3D',
+    tem3d
+      ? 'O navegador sabe virar a folha. Se ela está parada aí em cima, o ' +
+        'problema é o item 1 ou o item 2.'
+      : 'Este navegador não suporta a mecânica do álbum. O site mostra a ' +
+        'parede de fotos no lugar dele.',
+    tem3d ? 'ok' : 'mau');
+
+  /* ---------------- 4. ficha do aparelho ---------------- */
+  var linhas = [
+    ['Tela', window.innerWidth + ' x ' + window.innerHeight +
+      ' pontos, densidade ' + (window.devicePixelRatio || 1) + 'x',
+      window.innerWidth <= 680
+        ? 'O álbum mostra uma página por vez neste tamanho.'
+        : 'O álbum mostra as duas páginas abertas neste tamanho.', 'ok'],
+    ['Tipo de toque', mq('(pointer: coarse)') ? 'dedo (tela de toque)' : 'mouse ou caneta',
+      '', 'ok'],
+    ['Eventos de ponteiro', ('PointerEvent' in window) ? 'disponíveis' : 'AUSENTES',
+      ('PointerEvent' in window) ? 'O arrasto para folhear funciona.'
+                                 : 'O arrasto não vai funcionar; os botões sim.',
+      ('PointerEvent' in window) ? 'ok' : 'mau'],
+    ['Endereço', location.protocol + '//' + location.host,
+      location.protocol === 'file:'
+        ? 'Aberto direto da pasta. Os vídeos do YouTube não tocam assim.'
+        : 'Servido normalmente.',
+      location.protocol === 'file:' ? 'mau' : 'ok'],
+    ['Navegador', navigator.userAgent, '', 'nd']
+  ];
+  document.getElementById('ficha').innerHTML = linhas.map(function (l) {
+    return cartao(l[0], l[1], l[3], l[2]);
+  }).join('');
+
+  /* ---------------- 5. qual album.js chegou ---------------- */
+  var alvo = document.getElementById('versao');
+  if (!window.fetch || location.protocol === 'file:') {
+    alvo.outerHTML = cartao('Não dá para conferir daqui',
+      'Esta checagem só funciona com o site servido por http(s).', 'nd');
+  } else {
+    fetch('assets/js/album.js', { cache: 'reload' })
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        var velho = txt.indexOf('three.module') >= 0;
+        var novo = txt.indexOf('album-volta') >= 0;
+        alvo.outerHTML = cartao(
+          velho ? 'VERSÃO ANTIGA (com three.js)'
+                : (novo ? 'Versão atual' : 'Versão intermediária'),
+          velho
+            ? 'O seu celular está usando uma cópia guardada em cache. ' +
+              'Recarregue segurando o botão de atualizar, ou limpe os dados ' +
+              'do site.'
+            : (novo ? 'É a versão mais recente do álbum, sem three.js.'
+                    : 'Sem three.js, mas sem o botão "voltar ao álbum".'),
+          velho ? 'mau' : (novo ? 'ok' : 'nd'),
+          Math.round(txt.length / 1024) + ' KB recebidos');
+      })
+      .catch(function (e) {
+        alvo.outerHTML = cartao('Não consegui ler o album.js',
+          String(e && e.message || e), 'mau');
+      });
+  }
+
+  /* ---------------- 6. erros ---------------- */
+  function pintaErros() {
+    var el = document.getElementById('erros');
+    if (!el) return;
+    el.className = 'cartao';
+    el.innerHTML = '<span class="selo ' + (erros.length ? 'mau' : 'ok') +
+      '">' + (erros.length ? 'atenção' : 'tudo certo') + '</span><b>' +
+      (erros.length ? erros.length + ' erro(s)' : 'Nenhum erro') +
+      '</b><small>' + (erros.join('<br>') || 'Nada quebrou nesta página.') +
+      '</small>';
+  }
+  pintaErros();
+}());
+</script>
+</body>
+</html>

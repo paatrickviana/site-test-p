@@ -88,6 +88,18 @@
       if (!moldura || !img) continue;
       var tombo = pecas[i].querySelector('.peca-tombo');
       var nome = pecas[i].querySelector('.peca-nome');
+
+      /* A descrição da peça é o que a parede guarda de mais valioso: o que a
+         fotografia mostra, de onde veio, o ano quando se sabe. Ela vai para a
+         página do álbum junto com o título — era o que faltava.
+
+         Só o crédito do arquivo, que se repete igual nas dezenove e já está
+         escrito na folha de rosto, fica de fora: dentro do álbum ele vira
+         ruído. Continua inteiro no visualizador de imagens. */
+      var desc = (moldura.getAttribute('data-desc') || '').trim();
+      desc = desc.replace(/\s*[·.]\s*arquivo do Curso Prandiano\.?\s*$/i, '')
+                 .trim();
+
       out.push({
         grande: moldura.getAttribute('data-lightbox'),
         mini: img.getAttribute('src') || img.getAttribute('data-src') || '',
@@ -96,6 +108,7 @@
         alturaPx: img.getAttribute('height') || '360',
         titulo: (moldura.getAttribute('data-title') ||
                  (nome ? nome.textContent : '')).trim(),
+        sobre: desc,
         tombo: tombo ? tombo.textContent.trim() : '',
         gatilho: moldura
       });
@@ -172,6 +185,7 @@
         '<figcaption class="album-cap">' +
           (ft.tombo ? '<b>' + escapa(ft.tombo) + '</b>' : '') +
           '<span>' + escapa(ft.titulo) + '</span>' +
+          (ft.sobre ? '<small>' + escapa(ft.sobre) + '</small>' : '') +
         '</figcaption>' +
         '</figure>';
     }
