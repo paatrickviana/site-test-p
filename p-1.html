@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P(−1) | Curso Online de Exercícios de Cálculo — Prandiano</title>
+  <meta name="description" content="P(−1): curso online de exercícios de Cálculo do Museu Prandiano. Limites, derivadas e integrais em 10 Sectus, com mais de 100 exercícios resolvidos em vídeo aula.">
+  <meta name="theme-color" content="#143529">
+  <meta name="author" content="Prandiano Museu da Matemática">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Prandiano Museu da Matemática">
+  <meta property="og:title" content="P(−1) | Curso Online de Exercícios de Cálculo — Prandiano">
+  <meta property="og:description" content="Revisar e praticar limites, derivadas e integrais com o Prof. Ricieri. Mais de 100 exercícios resolvidos em vídeo aula.">
+  <meta property="og:image" content="assets/img/ricieri-ita-lousa.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/logo-prandiano.jpg">
+  <link rel="apple-touch-icon" href="assets/img/logo-prandiano.jpg">
+
+  <script>document.documentElement.classList.add('u-js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/css/unlumen.css">
+  <link rel="stylesheet" href="assets/css/cursos.css">
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+  <script defer src="assets/js/unlumen.js"></script>
+  <script defer src="assets/js/cursos.js"></script>
+</head>
+<body class="cp cp--p1">
+
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <div class="u-progress" aria-hidden="true"><i></i></div>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Prandiano Museu da Matemática — página inicial">
+        <img src="assets/img/logo-prandiano.jpg" width="262" height="259" alt="Logomarca do Prandiano Museu da Matemática">
+        <div class="brand-text">
+          <h1>PRANDIANO</h1>
+          <span>Museu da Matemática</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="matematica.html">Matemática Aplicada</a></li>
+          <li><a href="estatistica.html">Estatística</a></li>
+          <li><a href="online.html" class="active" aria-current="page">Online</a></li>
+          <li><a href="ricieri.html">Prof. Ricieri</a></li>
+          <li><a href="museu.html">Museu</a></li>
+          <li><a href="midia.html">Na Mídia</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/5511963354224" target="_blank" rel="noopener noreferrer" class="btn-contact-header u-glow">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> <span>Fale Conosco</span>
+        </a>
+        <button class="nav-toggle" aria-label="Abrir menu de navegação">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ================= HERO DO CURSO ================= -->
+    <section class="cp-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Trilha de navegação">
+          <a href="index.html">Início</a>
+          <span aria-hidden="true">/</span>
+          <a href="online.html">Online</a>
+          <span aria-hidden="true">/</span>
+          <span>P(&minus;1)</span>
+        </nav>
+
+        <div class="cp-hero-grid">
+          <div>
+            <span class="greek-subtitle">Curso online · Exercícios de Cálculo</span>
+            <h1 class="cp-wordmark u-reveal"><em>P(&minus;1)</em></h1>
+            <p class="cp-hero-sub u-reveal" style="--u-delay:90ms">Dez Sectus de limite, derivada e integral</p>
+            <p class="cp-lede u-reveal" style="--u-delay:160ms">
+              Domine de uma vez por todas o Cálculo. Um curso inteiro dedicado a
+              <strong>revisar e praticar</strong> limites, derivadas e integrais — com resolução
+              rigorosa, passo a passo, e os documentos originais que inventaram cada conceito.
+            </p>
+
+            <div class="cp-facts u-reveal" style="--u-delay:220ms">
+              <span><i class="fas fa-layer-group" aria-hidden="true"></i> 10 Sectus</span>
+              <span><i class="fas fa-pen-ruler" aria-hidden="true"></i> +100 exercícios resolvidos</span>
+              <span><i class="fas fa-book" aria-hidden="true"></i> Apostila de 250 páginas</span>
+              <span><i class="fas fa-certificate" aria-hidden="true"></i> Certificado</span>
+            </div>
+
+            <div class="cp-hero-actions u-reveal" style="--u-delay:280ms">
+              <a href="https://pay.hotmart.com/D93963548L?off=68so6o6l&amp;checkoutMode=DEFAULT&amp;bid=1727707514047"
+                 target="_blank" rel="noopener noreferrer" class="cp-btn-enroll">
+                <i class="fas fa-graduation-cap" aria-hidden="true"></i> Matricule-se agora
+              </a>
+              <a href="#primeira-aula" class="cp-btn-ghost">
+                <i class="fas fa-play" aria-hidden="true"></i> Assistir à primeira aula
+              </a>
+            </div>
+          </div>
+
+          <aside class="cp-ficha u-reveal" data-reveal="right" aria-label="Ficha técnica do curso P(−1)">
+            <div class="cp-ficha-media">
+              <img src="assets/img/ricieri-ita-lousa.jpg" width="632" height="747" loading="eager" decoding="async"
+                   alt="Prof. Ricieri diante de uma lousa coberta de equações de cálculo">
+              <span class="cp-ficha-eq" data-tex="\int_a^b f(x)\,dx = F(b)-F(a)">∫ₐᵇ f(x)dx = F(b) − F(a)</span>
+            </div>
+            <ul class="cp-ficha-list">
+              <li><i class="fas fa-sitemap" aria-hidden="true"></i><span><b>Estrutura</b> — 10 <em>Sectus</em>, divididos em <em>Fractus</em></span></li>
+              <li><i class="fas fa-door-open" aria-hidden="true"></i><span><b>Pré-requisito</b> — noções de Cálculo</span></li>
+              <li><i class="fas fa-book" aria-hidden="true"></i><span><b>Material</b> — apostila em PDF, 250 páginas</span></li>
+              <li><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i><span><b>Professor</b> — Aguinaldo Prandini Ricieri</span></li>
+              <li><i class="fas fa-calendar-check" aria-hidden="true"></i><span><b>Acesso</b> — 1 ano de plataforma</span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAIXA DE FÓRMULAS ================= -->
+    <div class="cp-strip u-marquee" aria-hidden="true">
+      <div class="u-marquee-track" style="--u-speed:50s">
+        <span class="u-marquee-item"><span data-tex="\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}">lim (f(x+h)−f(x))/h</span></span>
+        <span class="u-marquee-item cp-strip-sep">·</span>
+        <span class="u-marquee-item"><span data-tex="\lim_{x\to 0}\frac{\sin x}{x}=1">lim sen x / x = 1</span></span>
+        <span class="u-marquee-item cp-strip-sep">·</span>
+        <span class="u-marquee-item"><span data-tex="\lim_{n\to\infty}\left(1+\tfrac1n\right)^n=e">lim (1+1/n)ⁿ = e</span></span>
+        <span class="u-marquee-item cp-strip-sep">·</span>
+        <span class="u-marquee-item"><span data-tex="\frac{d}{dx}x^n = nx^{n-1}">d/dx xⁿ = n·xⁿ⁻¹</span></span>
+        <span class="u-marquee-item cp-strip-sep">·</span>
+        <span class="u-marquee-item"><span data-tex="\int_a^b f(x)\,dx = F(b)-F(a)">∫ₐᵇ f = F(b) − F(a)</span></span>
+        <span class="u-marquee-item cp-strip-sep">·</span>
+        <span class="u-marquee-item"><span data-tex="\frac{0}{0},\ \frac{\infty}{\infty}">0/0, ∞/∞</span></span>
+        <span class="u-marquee-item cp-strip-sep">·</span>
+      </div>
+    </div>
+
+    <!-- ================= A PRIMEIRA AULA (VÍDEO) ================= -->
+    <section class="section-pad-sm u-chalk" id="primeira-aula" aria-labelledby="p1-aula1">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Entrada franca</span>
+          <h2 class="section-title u-reveal u-sweep" id="p1-aula1">Assista à primeira aula do curso</h2>
+          <p class="section-desc u-reveal u-narrow" style="--u-delay:120ms">
+            A aula de abertura do P(&minus;1), aberta a quem ainda está decidindo. Veja o método
+            antes de qualquer matrícula.
+          </p>
+        </div>
+
+        <div class="cp-video-wrap u-reveal" data-reveal="scale">
+          <figure class="cp-player" data-yt="S9Eof_KYGlY" data-video-title="Primeira aula do curso P(−1)">
+            <img src="https://i.ytimg.com/vi/S9Eof_KYGlY/maxresdefault.jpg" width="1280" height="720"
+                 loading="lazy" decoding="async"
+                 alt="Capa da primeira aula do curso P(−1), com o Prof. Ricieri">
+            <button type="button" class="cp-player-btn" aria-label="Reproduzir a primeira aula do curso P(−1)">
+              <i class="fas fa-play" aria-hidden="true"></i>
+              <span>Assistir à primeira aula</span>
+            </button>
+            <noscript>
+              <iframe src="https://www.youtube-nocookie.com/embed/S9Eof_KYGlY?rel=0"
+                      title="Primeira aula do curso P(−1)" allowfullscreen
+                      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </noscript>
+          </figure>
+          <p class="cp-video-note">
+            <i class="fas fa-circle-play" aria-hidden="true"></i>
+            O vídeo só é carregado quando você clica — nada do YouTube roda antes disso.
+          </p>
+        </div>
+
+        <div class="u-center u-mt3 u-reveal">
+          <a href="https://pay.hotmart.com/D93963548L?off=68so6o6l&amp;checkoutMode=DEFAULT&amp;bid=1727707514047"
+             target="_blank" rel="noopener noreferrer" class="cp-btn-enroll">
+            <i class="fas fa-graduation-cap" aria-hidden="true"></i> Matricule-se agora
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= O QUE VOCÊ RECEBE ================= -->
+    <section class="content-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Incluso na matrícula</span>
+          <h2 class="section-title">O que você vai aprender e receber</h2>
+        </div>
+        <div class="cp-deliver cp-deliver--light u-stagger">
+          <div class="cp-deliver-item u-reveal">
+            <i class="fas fa-certificate" aria-hidden="true"></i>
+            <b>Certificado</b>
+            <small>De conclusão do curso</small>
+          </div>
+          <div class="cp-deliver-item u-reveal">
+            <i class="fas fa-book-open" aria-hidden="true"></i>
+            <b>Apostila em PDF</b>
+            <small>250 páginas, para imprimir</small>
+          </div>
+          <div class="cp-deliver-item u-reveal">
+            <i class="fas fa-pen-ruler" aria-hidden="true"></i>
+            <b>+100 exercícios</b>
+            <small>Resolvidos em vídeo aula</small>
+          </div>
+          <div class="cp-deliver-item u-reveal">
+            <i class="fas fa-comments" aria-hidden="true"></i>
+            <b>Fórum exclusivo</b>
+            <small>Para os alunos do curso</small>
+          </div>
+          <div class="cp-deliver-item u-reveal">
+            <i class="fas fa-calendar-check" aria-hidden="true"></i>
+            <b>1 ano de acesso</b>
+            <small>Tudo liberado de uma vez</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TOQUE ÚNICO: O TRÍPTICO DO OPERADOR ========== -->
+    <section class="section-pad u-chalk" aria-labelledby="p1-triptico">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Por que P(&minus;1)</span>
+          <h2 class="section-title u-reveal u-sweep" id="p1-triptico">O operador e o seu inverso</h2>
+          <p class="section-desc u-reveal u-narrow" style="--u-delay:120ms">
+            Derivar e integrar são a mesma operação lida em dois sentidos: o expoente &minus;1 é o
+            caminho de volta. Entre os dois está o limite, que torna ambos possíveis. O curso
+            inteiro percorre esses três movimentos.
+          </p>
+        </div>
+
+        <div class="cp-flow u-stagger">
+          <article class="cp-flow-card u-reveal" data-reveal="scale">
+            <h3>Limite</h3>
+            <div class="cp-flow-eq" data-tex="\lim_{x\to a} f(x) = L">lim f(x) = L</div>
+            <svg class="cp-plot" viewBox="0 0 300 180" role="img"
+                 aria-label="Gráfico de uma curva que se aproxima de um ponto aberto: o valor L é atingido por aproximação, não por substituição.">
+              <line class="cp-grid-line" x1="28" y1="40" x2="288" y2="40"></line>
+              <line class="cp-grid-line" x1="28" y1="96" x2="288" y2="96"></line>
+              <line class="cp-grid-line" x1="96" y1="16" x2="96" y2="152"></line>
+              <line class="cp-grid-line" x1="216" y1="16" x2="216" y2="152"></line>
+              <line class="cp-axis" x1="28" y1="152" x2="288" y2="152"></line>
+              <line class="cp-axis" x1="28" y1="16" x2="28" y2="152"></line>
+              <path class="cp-curve" d="M 40,134 C 80,126 112,76 150,62"></path>
+              <path class="cp-curve" d="M 150,62 C 192,50 240,66 280,34"></path>
+              <line class="cp-aux" x1="150" y1="152" x2="150" y2="62"></line>
+              <line class="cp-aux" x1="28" y1="62" x2="150" y2="62"></line>
+              <circle cx="150" cy="62" r="5" fill="#0D241B" stroke="#F6BDB7" stroke-width="2.2"></circle>
+              <text class="cp-label" x="146" y="168">a</text>
+              <text class="cp-label" x="12" y="66">L</text>
+            </svg>
+            <p>
+              Limites laterais, limites trigonométricos, exponenciais e os chamados
+              <em>limites parasitados</em> — com a teoria aplicada, não apenas enunciada.
+            </p>
+          </article>
+
+          <article class="cp-flow-card u-reveal" data-reveal="scale">
+            <h3>Derivada</h3>
+            <div class="cp-flow-eq" data-tex="f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}">f′(x) = lim (f(x+h)−f(x))/h</div>
+            <svg class="cp-plot" viewBox="0 0 300 180" role="img"
+                 aria-label="Gráfico mostrando uma reta secante tracejada que se converte na reta tangente à curva num ponto.">
+              <line class="cp-grid-line" x1="28" y1="40" x2="288" y2="40"></line>
+              <line class="cp-grid-line" x1="28" y1="96" x2="288" y2="96"></line>
+              <line class="cp-grid-line" x1="96" y1="16" x2="96" y2="152"></line>
+              <line class="cp-grid-line" x1="216" y1="16" x2="216" y2="152"></line>
+              <line class="cp-axis" x1="28" y1="152" x2="288" y2="152"></line>
+              <line class="cp-axis" x1="28" y1="16" x2="28" y2="152"></line>
+              <path class="cp-curve" d="M 40,140 C 100,138 150,120 190,86 C 224,56 250,40 280,30"></path>
+              <line class="cp-aux" x1="70" y1="158" x2="250" y2="50"></line>
+              <line class="cp-solid" x1="112" y1="154" x2="262" y2="22"></line>
+              <circle class="cp-dot" cx="110" cy="134" r="4.5"></circle>
+              <circle class="cp-dot" cx="190" cy="86" r="4.5"></circle>
+              <text class="cp-label" x="98" y="128">P</text>
+              <text class="cp-label" x="196" y="80">Q</text>
+            </svg>
+            <p>
+              Da <em>construção</em> das derivadas — com os originais de Fluxions e Differential —
+              à <em>Dérivée Praxis</em>: a prática sistemática da derivação.
+            </p>
+          </article>
+
+          <article class="cp-flow-card u-reveal" data-reveal="scale">
+            <h3>Integral</h3>
+            <div class="cp-flow-eq" data-tex="\int_a^b f(x)\,dx">∫ₐᵇ f(x) dx</div>
+            <svg class="cp-plot" viewBox="0 0 300 180" role="img"
+                 aria-label="Gráfico com retângulos de Riemann preenchendo a área sob uma curva crescente.">
+              <line class="cp-grid-line" x1="28" y1="40" x2="288" y2="40"></line>
+              <line class="cp-grid-line" x1="28" y1="96" x2="288" y2="96"></line>
+              <line class="cp-axis" x1="28" y1="152" x2="288" y2="152"></line>
+              <line class="cp-axis" x1="28" y1="16" x2="28" y2="152"></line>
+              <rect class="cp-bar" x="60"  y="139" width="26" height="13"></rect>
+              <rect class="cp-bar" x="88"  y="136" width="26" height="16"></rect>
+              <rect class="cp-bar" x="116" y="128" width="26" height="24"></rect>
+              <rect class="cp-bar" x="144" y="118" width="26" height="34"></rect>
+              <rect class="cp-bar" x="172" y="100" width="26" height="52"></rect>
+              <rect class="cp-bar" x="200" y="78"  width="26" height="74"></rect>
+              <rect class="cp-bar" x="228" y="52"  width="26" height="100"></rect>
+              <path class="cp-curve" d="M 40,140 C 100,138 150,120 190,86 C 224,56 250,40 280,30"></path>
+              <text class="cp-label" x="56" y="168">a</text>
+              <text class="cp-label" x="250" y="168">b</text>
+            </svg>
+            <p>
+              <em>Functus Integralium Fundamenta</em>, os infinitésimos, o Teorema Fundamental do
+              Cálculo e a <em>Integralium Praxis</em> — a integral como soma que se fecha.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TOQUE ÚNICO: A RESOLUÇÃO PASSO A PASSO ========== -->
+    <section class="section-pad u-chalk" style="padding-top:0;" aria-labelledby="p1-resolucao">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">O método em uma página</span>
+          <h2 class="section-title u-reveal" id="p1-resolucao">Como um exercício é resolvido aqui</h2>
+          <p class="section-desc u-reveal u-narrow" style="--u-delay:120ms">
+            Nenhum passo é pulado e nenhuma indeterminação é escondida. Cada um dos mais de cem
+            exercícios do curso é conduzido assim, em vídeo.
+          </p>
+        </div>
+
+        <div class="u-narrow">
+          <div class="cp-flow-card u-reveal" data-reveal="scale">
+            <h3>Exemplo</h3>
+            <div class="cp-flow-eq" data-tex="\lim_{x\to 2}\frac{x^2-4}{x-2}">lim (x²−4)/(x−2), x→2</div>
+            <ol class="cp-solve">
+              <li>
+                <b>Substituir primeiro — e encarar o que aparece</b>
+                <div class="cp-math" data-tex="\frac{2^2-4}{2-2}=\frac{0}{0}\quad\text{(indeterminação)}">(2²−4)/(2−2) = 0/0 (indeterminação)</div>
+              </li>
+              <li>
+                <b>TRANSFORMAR: fatorar a diferença de quadrados</b>
+                <div class="cp-math" data-tex="x^2-4=(x-2)(x+2)">x² − 4 = (x−2)(x+2)</div>
+              </li>
+              <li>
+                <b>Simplificar — legítimo, porque x tende a 2 mas não é 2</b>
+                <div class="cp-math" data-tex="\frac{(x-2)(x+2)}{x-2}=x+2,\quad x\neq 2">((x−2)(x+2))/(x−2) = x+2, x ≠ 2</div>
+              </li>
+              <li>
+                <b>Agora sim, avaliar</b>
+                <div class="cp-math" data-tex="\lim_{x\to 2}(x+2)=4">lim (x+2) = 4, x→2</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="u-mt4">
+          <h3 class="u-center" style="color:#F6F1E3;margin-bottom:0.5rem;">
+            Os três verbos do limite indeterminado
+          </h3>
+          <p class="u-center u-narrow" style="color:#C4CBC0;font-size:0.95rem;">
+            Diante de uma indeterminação, o curso ensina a conjugar três verbos — e a escolher
+            qual deles a questão pede.
+          </p>
+          <div class="cp-verbs u-stagger">
+            <div class="cp-verb u-reveal">
+              <b>TRANSFORMAR</b>
+              <small>Fatorar, racionalizar, mudar a forma até a indeterminação desaparecer.</small>
+            </div>
+            <div class="cp-verb u-reveal">
+              <b>LOPITAR</b>
+              <small>Aplicar L&rsquo;Hospital — cujo original de 1716 é estudado no curso.</small>
+            </div>
+            <div class="cp-verb u-reveal">
+              <b>GRAFICAR</b>
+              <small>Ler o comportamento no gráfico quando a álgebra não basta.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TOQUE ÚNICO: OS DOCUMENTOS ORIGINAIS ========== -->
+    <section class="section-pad u-chalk u-chalk--night" aria-labelledby="p1-originais">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">A marca da casa</span>
+          <h2 class="section-title u-reveal u-sweep" id="p1-originais">O Cálculo lido nas fontes</h2>
+          <p class="section-desc u-reveal u-narrow" style="--u-delay:120ms">
+            O P(&minus;1) não se apoia só no livro moderno. Ao longo da apostila, o aluno lê os
+            documentos em que cada conceito foi escrito pela primeira vez — e entende por que as
+            notações têm a forma que têm.
+          </p>
+        </div>
+
+        <ol class="cp-origins u-stagger">
+          <li class="u-reveal"><time>1637</time><span><b>René Descartes</b> — <em>La Géométrie</em>: a álgebra encontra a geometria</span></li>
+          <li class="u-reveal"><time>1624</time><span><b>Henry Briggs</b> — as tábuas que tornaram o logaritmo utilizável</span></li>
+          <li class="u-reveal"><time>1666</time><span><b>Isaac Newton</b> — as <em>fluxions</em>, a derivada como taxa de mudança</span></li>
+          <li class="u-reveal"><time>1673</time><span><b>Gottfried Leibniz</b> — o <em>differential</em> e a notação que usamos até hoje</span></li>
+          <li class="u-reveal"><time>1692</time><span><b>Bernard Lamy</b> e, em 1725, <b>Forest de Bélidor</b></span></li>
+          <li class="u-reveal"><time>1698</time><span><b>Edward Wells</b> — a regra dos sinais</span></li>
+          <li class="u-reveal"><time>1716</time><span><b>Marquês de L&rsquo;Hospital</b> — a regra que o curso chama de <em>lopitar</em></span></li>
+          <li class="u-reveal"><time>1755</time><span><b>Leonhard Euler</b>, com Sarrus (1821), Leibniz e Newton</span></li>
+          <li class="u-reveal"><time>1790</time><span><b>José Anastácio da Cunha</b> — o rigor em língua portuguesa</span></li>
+          <li class="u-reveal"><time>1800</time><span><b>François Arbogast</b> e, em 1806, <b>Joseph Lagrange</b></span></li>
+          <li class="u-reveal"><time>1881</time><span><b>Vito Volterra</b> — e, em 1882, o brasileiro <b>Joaquim de Souza</b></span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= O PROGRAMA ================= -->
+    <section class="section-pad u-chalk" id="programa" aria-labelledby="p1-programa">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">250 páginas de apostila</span>
+          <h2 class="section-title u-reveal u-sweep" id="p1-programa">O percurso do curso</h2>
+          <p class="section-desc u-reveal u-narrow" style="--u-delay:120ms">
+            Dez <em>Sectus</em>, cada um composto por <em>Fractus</em> — partes que formam o todo de
+            um conhecimento.
+          </p>
+        </div>
+
+        <div class="cp-modules u-stagger">
+          <article class="cp-module u-reveal">
+            <div class="cp-module-n">01</div>
+            <div>
+              <h3>Os fundadores</h3>
+              <p>A importância de Descartes, Newton e Leibniz, lidos nos originais que abrem a apostila.</p>
+              <div class="cp-module-tags"><span>História</span><span>Originais</span></div>
+            </div>
+          </article>
+          <article class="cp-module u-reveal">
+            <div class="cp-module-n">02</div>
+            <div>
+              <h3>Potestatum Quadractus et Cubus</h3>
+              <p>Potências, produtos notáveis e suas interdependências — a álgebra de que o Cálculo precisa.</p>
+              <div class="cp-module-tags"><span>Potências</span><span>Produtos notáveis</span></div>
+            </div>
+          </article>
+          <article class="cp-module u-reveal">
+            <div class="cp-module-n">03</div>
+            <div>
+              <h3>Equações, logaritmos e trigonometria</h3>
+              <p>Soluções de segundo grau, <em>Proprietas Logarithmorum</em> e <em>Trigonometricarum Mensurae Triangulum</em>.</p>
+              <div class="cp-module-tags"><span>Logaritmo</span><span>Trigonometria</span></div>
+            </div>
+          </article>
+          <article class="cp-module u-reveal">
+            <div class="cp-module-n">04</div>
+            <div>
+              <h3>Limites fundamentais</h3>
+              <p>Trigonométricos, exponenciais e os <em>limites parasitados</em>, com limites laterais e funções.</p>
+              <div class="cp-module-tags"><span>Limites</span><span>Laterais</span></div>
+            </div>
+          </article>
+          <article class="cp-module u-reveal">
+            <div class="cp-module-n">05</div>
+            <div>
+              <h3>Limes Praxis</h3>
+              <p>A prática sistemática de limites, apoiada nos originais de Briggs, Wells e Simon L&rsquo;Huillier.</p>
+              <div class="cp-module-tags"><span>Prática</span><span>47 resolvidos</span></div>
+            </div>
+          </article>
+          <article class="cp-module u-reveal">
+            <div class="cp-module-n">06</div>
+            <div>
+              <h3>Construção das derivadas</h3>
+              <p>De <em>Fluxions</em> e <em>Differential</em> à <em>Dérivée Praxis</em>: a derivada construída e depois exercitada.</p>
+              <div class="cp-module-tags"><span>Derivadas</span><span>12 resolvidos</span></div>
+            </div>
+          </article>
+          <article class="cp-module u-reveal">
+            <div class="cp-module-n">07</div>
+            <div>
+              <h3>Integral e o Teorema Fundamental</h3>
+              <p><em>Functus Integralium Fundamenta</em>, infinitésimos, o TFC e a <em>Integralium Praxis</em>.</p>
+              <div class="cp-module-tags"><span>Integrais</span><span>18 resolvidos</span></div>
+            </div>
+          </article>
+          <article class="cp-module u-reveal">
+            <div class="cp-module-n">08</div>
+            <div>
+              <h3>Limites indeterminados</h3>
+              <p>Conjugando TRANSFORMAR, LOPITAR e GRAFICAR como soluções — com o original de L&rsquo;Hospital.</p>
+              <div class="cp-module-tags"><span>0/0</span><span>∞/∞</span><span>L&rsquo;Hospital</span></div>
+            </div>
+          </article>
+          <article class="cp-module u-reveal">
+            <div class="cp-module-n">09</div>
+            <div>
+              <h3>Máximo e mínimo aplicados</h3>
+              <p>Otimização como solução de problemas reais, com fragmentos de consultorias feitas pelo professor.</p>
+              <div class="cp-module-tags"><span>Otimização</span><span>Consultorias</span></div>
+            </div>
+          </article>
+          <article class="cp-module u-reveal">
+            <div class="cp-module-n">10</div>
+            <div>
+              <h3>Aplicações</h3>
+              <p>Células de energia solar, pirâmides e embalagens, energia potencial elástica e bolhas de sabão, fio de platina como circuito.</p>
+              <div class="cp-module-tags"><span>Energia solar</span><span>Embalagens</span><span>Bolhas de sabão</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="u-center u-mt4 u-reveal">
+          <a href="https://www.prandiano.com.br/_files/ugd/ee058c_5510476471aa46fcb7e89be3dfec46df.pdf"
+             target="_blank" rel="noopener noreferrer" class="cp-ementa">
+            <i class="fas fa-file-pdf" aria-hidden="true"></i> Ver a ementa completa do P(&minus;1) (PDF)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PARA QUEM É ================= -->
+    <section class="content-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Público</span>
+          <h2 class="section-title">E para quem é este curso?</h2>
+        </div>
+        <div class="cp-who u-stagger">
+          <article class="cp-who-card u-reveal">
+            <div class="cp-who-ico"><i class="fas fa-user-graduate" aria-hidden="true"></i></div>
+            <h3>Graduandos de exatas</h3>
+            <p>
+              Alunos de Engenharia, Física, Matemática e Computação que precisam passar no Cálculo
+              — e preferem entender a decorar tabelas de derivadas.
+            </p>
+          </article>
+          <article class="cp-who-card u-reveal">
+            <div class="cp-who-ico"><i class="fas fa-file-signature" aria-hidden="true"></i></div>
+            <h3>Concurseiros</h3>
+            <p>
+              Quem precisa de Cálculo para concurso e quer treinar volume de exercícios com
+              resolução comentada, sem lacunas.
+            </p>
+          </article>
+          <article class="cp-who-card u-reveal">
+            <div class="cp-who-ico"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i></div>
+            <h3>Professores</h3>
+            <p>
+              Docentes que querem repertório histórico e novas formas de apresentar limite,
+              derivada e integral em sala.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEPOIMENTOS ================= -->
+    <section class="section-pad-sm greek-border-top">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Quem já fez o curso</span>
+          <h2 class="section-title">O que dizem os alunos</h2>
+        </div>
+        <div class="cp-quotes u-stagger">
+          <figure class="cp-quote u-reveal">
+            <blockquote>Um dos cursos mais empolgantes que já fiz!</blockquote>
+            <figcaption>Aluno do P(&minus;1)</figcaption>
+          </figure>
+          <figure class="cp-quote u-reveal">
+            <blockquote>Muito mais que lições de matemática, uma viagem pela história.</blockquote>
+            <figcaption>Aluno do P(&minus;1)</figcaption>
+          </figure>
+          <figure class="cp-quote u-reveal">
+            <blockquote>
+              Se o seu intuito é praticar além de entender todos os &ldquo;porquês&rdquo; do
+              cálculo, o P&minus;1 é o curso certo.
+            </blockquote>
+            <figcaption>Aluno do P(&minus;1)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= O PROFESSOR ================= -->
+    <section class="section-pad u-chalk" aria-labelledby="p1-prof">
+      <div class="container">
+        <div class="cp-prof u-reveal">
+          <div class="cp-prof-photo">
+            <img src="assets/img/ricieri-retrato.png" width="600" height="600" loading="lazy" decoding="async"
+                 alt="Retrato do Prof. Aguinaldo Prandini Ricieri">
+          </div>
+          <div class="cp-prof-txt">
+            <span class="greek-subtitle">Quem ensina</span>
+            <h3 id="p1-prof">Prof. Aguinaldo Prandini Ricieri</h3>
+            <p class="cp-prof-role">Bacharel em Física (USP) · Pós-graduado em Engenharia Espacial (ITA)</p>
+            <p>
+              Professor do ITA desde 1982 e curador do Museu de Matemática Prandiano. O
+              P(&minus;1) é uma extensão do célebre <strong>Curso de Matemática Aplicada à
+              Vida</strong>, que o professor ministra há quarenta anos — aqui concentrado na
+              prática do cálculo diferencial e integral.
+            </p>
+            <div class="u-eq-row u-mt2" style="justify-content:flex-start;">
+              <a href="ricieri.html" class="cp-btn-ghost">
+                <i class="fas fa-user" aria-hidden="true"></i> Conhecer o professor
+              </a>
+              <a href="matematica.html" class="cp-btn-ghost">
+                <i class="fas fa-landmark" aria-hidden="true"></i> Ver o curso presencial
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMO FUNCIONA ================= -->
+    <section class="content-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Plataforma</span>
+          <h2 class="section-title">Como o curso funciona</h2>
+        </div>
+        <div class="cp-how u-stagger">
+          <div class="cp-how-item u-reveal">
+            <i class="fas fa-unlock" aria-hidden="true"></i>
+            <h3>Tudo liberado de uma vez</h3>
+            <p>Todas as aulas e exercícios ficam disponíveis automaticamente assim que a matrícula é confirmada.</p>
+          </div>
+          <div class="cp-how-item u-reveal">
+            <i class="fas fa-print" aria-hidden="true"></i>
+            <h3>Imprima a apostila</h3>
+            <p>São 250 páginas em PDF: é nelas que os exercícios são acompanhados e resolvidos.</p>
+          </div>
+          <div class="cp-how-item u-reveal">
+            <i class="fas fa-mobile-screen" aria-hidden="true"></i>
+            <h3>No computador ou no celular</h3>
+            <p>Plataforma 100% online: estude no desktop, no tablet ou no celular, de onde estiver.</p>
+          </div>
+          <div class="cp-how-item u-reveal">
+            <i class="fas fa-calendar-check" aria-hidden="true"></i>
+            <h3>Um ano de acesso</h3>
+            <p>Doze meses de plataforma, com a recomendação de concluir o curso em até dois meses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="content-section greek-border-top">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Dúvidas</span>
+          <h2 class="section-title">Perguntas frequentes</h2>
+        </div>
+        <div class="cp-faq u-reveal">
+          <details>
+            <summary>Para quem é o curso?</summary>
+            <div class="cp-faq-body"><p>
+              Para concurseiros que precisam de Cálculo, professores, graduandos de exatas,
+              entusiastas da matemática e para quem tem dificuldade com limites, derivadas e
+              integrais.
+            </p></div>
+          </details>
+          <details>
+            <summary>Qual é o pré-requisito?</summary>
+            <div class="cp-faq-body"><p>
+              Noções de Cálculo. O P(&minus;1) é um curso de <em>exercícios</em>: ele revisa e
+              pratica. Quem nunca viu o conteúdo da matemática básica deve começar pelo
+              <a href="praxis.html">PRAXIS</a>.
+            </p></div>
+          </details>
+          <details>
+            <summary>Recebo todas as aulas de uma vez?</summary>
+            <div class="cp-faq-body"><p>
+              Sim. Todas as aulas e exercícios ficam disponíveis automaticamente, sem liberação
+              semanal.
+            </p></div>
+          </details>
+          <details>
+            <summary>Vou receber material?</summary>
+            <div class="cp-faq-body"><p>
+              Sim: uma apostila em PDF de 250 páginas, que deverá ser impressa para acompanhar as
+              resoluções.
+            </p></div>
+          </details>
+          <details>
+            <summary>Qual é o período de acesso?</summary>
+            <div class="cp-faq-body"><p>
+              Um ano de acesso à plataforma, com a recomendação de concluir o curso em até dois
+              meses.
+            </p></div>
+          </details>
+          <details>
+            <summary>Como falo com alguém antes de decidir?</summary>
+            <div class="cp-faq-body"><p>
+              Pelo WhatsApp <a href="https://wa.me/5511963354224" target="_blank" rel="noopener noreferrer">(11) 96335-4224</a>
+              ou pelo e-mail <a href="mailto:contato@prandiano.com.br">contato@prandiano.com.br</a>.
+            </p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MATRÍCULA ================= -->
+    <section class="cp-enroll">
+      <div class="container u-center">
+        <span class="greek-subtitle">Matrículas abertas</span>
+        <h2 class="section-title u-reveal u-sweep">Domine o Cálculo praticando</h2>
+        <p class="section-desc u-narrow u-reveal" style="--u-delay:120ms">
+          Dez <em>Sectus</em>, 250 páginas de apostila e mais de cem exercícios resolvidos em
+          vídeo aula — limite, derivada e integral, do original histórico à prova de hoje.
+        </p>
+        <div class="u-eq-row u-mt3 u-reveal" style="--u-delay:180ms">
+          <a href="https://pay.hotmart.com/D93963548L?off=68so6o6l&amp;checkoutMode=DEFAULT&amp;bid=1727707514047"
+             target="_blank" rel="noopener noreferrer" class="cp-btn-enroll">
+            <i class="fas fa-graduation-cap" aria-hidden="true"></i> Matricule-se agora
+          </a>
+          <a href="https://wa.me/5511963354224?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20curso%20online%20P(-1)."
+             target="_blank" rel="noopener noreferrer" class="cp-btn-ghost">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> Tirar uma dúvida
+          </a>
+        </div>
+        <div><span class="cp-guarantee"><i class="fas fa-certificate" aria-hidden="true"></i> Certificado · 1 ano de acesso</span></div>
+      </div>
+    </section>
+
+    <!-- ================= OS OUTROS CURSOS ================= -->
+    <section class="content-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Antes ou depois do P(&minus;1)</span>
+          <h2 class="section-title">Os outros cursos online</h2>
+        </div>
+        <div class="cp-siblings u-stagger">
+          <a href="praxis.html" class="cp-sibling cp-sibling--praxis u-reveal">
+            <span class="cp-sibling-glyph" aria-hidden="true">=</span>
+            <span class="cp-sibling-txt">
+              <b>PRAXIS</b>
+              <small>A base, em 3 Sectios. O começo para quem não tem noções de Cálculo.</small>
+            </span>
+            <i class="fas fa-arrow-right cp-sibling-go" aria-hidden="true"></i>
+          </a>
+          <a href="trigolog.html" class="cp-sibling cp-sibling--trigolog u-reveal">
+            <span class="cp-sibling-glyph" aria-hidden="true">θ</span>
+            <span class="cp-sibling-txt">
+              <b>Trigolog</b>
+              <small>Trigonometria e logaritmo — a ponte que o Cálculo exige o tempo todo.</small>
+            </span>
+            <i class="fas fa-arrow-right cp-sibling-go" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-logo">
+            <img src="assets/img/logo-prandiano.jpg" width="262" height="259" loading="lazy"
+                 alt="Logomarca do Prandiano Museu da Matemática">
+            <h2>PRANDIANO<span>Museu da Matemática</span></h2>
+          </div>
+          <p>
+            Primeiro Museu de Matemática da América Latina. Instituição de ensino e pesquisa em
+            Matemática Aplicada e Estatística, fundada pelo Prof. Aguinaldo Prandini Ricieri.
+          </p>
+          <div class="social-links">
+            <a href="http://www.facebook.com/prandiano" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Facebook do Prandiano">
+              <i class="fab fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.youtube.com/prandianomuseudamatematica" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="YouTube do Prandiano">
+              <i class="fab fa-youtube" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.instagram.com/prandiano/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram do Prandiano">
+              <i class="fab fa-instagram" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <nav class="footer-nav" aria-label="Navegação do rodapé">
+          <h4>Navegação</h4>
+          <ul class="footer-nav-list">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="matematica.html">Matemática Aplicada</a></li>
+            <li><a href="estatistica.html">Estatística</a></li>
+            <li><a href="presenciais.html">Cursos presenciais</a></li>
+            <li><a href="online.html">Cursos Online</a></li>
+            <li><a href="ricieri.html">Prof. Ricieri</a></li>
+            <li><a href="museu.html">O Museu</a></li>
+            <li><a href="acervo.html">O Acervo</a></li>
+            <li><a href="midia.html">Na Mídia</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-contact">
+          <h4>Contato &amp; localização</h4>
+          <div class="contact-detail-item">
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <div>
+              <a href="https://www.google.com.br/maps/place/Prandiano+Museu+da+Matemática/@-23.5806057,-46.6375892,17z/data=!3m1!4b1!4m5!3m4!1s0x94ce5983eaab4b25:0xd0c5beaef1ada09d!8m2!3d-23.5806057!4d-46.6354005" target="_blank" rel="noopener noreferrer">
+                Rua Gaspar Lourenço, 64 — Vila Mariana
+              </a>
+              <br><small>Próximo ao Metrô Ana Rosa · São Paulo (SP)</small>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <div><a href="mailto:contato@prandiano.com.br">contato@prandiano.com.br</a></div>
+          </div>
+          <div class="contact-detail-item">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            <div>
+              <a href="https://wa.me/5511963354224" target="_blank" rel="noopener noreferrer" class="is-gold">(11) 96335-4224</a>
+              <br><small>Agendamento das palestras</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span data-year>2026</span> Prandiano Museu da Matemática. Todos os direitos reservados.</p>
+        <p><span data-tex="\varphi=\frac{1+\sqrt5}{2}\approx 1{,}618">φ = (1+√5)/2 ≈ 1,618</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5511963354224" target="_blank" rel="noopener noreferrer"
+     class="floating-whatsapp" aria-label="Falar pelo WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+  </a>
+
+</body>
+</html>

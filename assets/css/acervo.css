@@ -1,0 +1,1315 @@
+/* ==========================================================================
+   PRANDIANO · SALAS DO ACERVO
+   --------------------------------------------------------------------------
+   Camada visual das paginas de acervo: parede de galeria, pecas penduradas,
+   etiqueta de museu com numero de tombo e navegacao entre salas.
+   Carrega DEPOIS de styles.css e unlumen.css.
+   ========================================================================== */
+
+:root {
+  --sala-parede: #EFE8D8;
+  --sala-parede-2: #E6DDC9;
+  --sala-etiqueta: #FBF8F1;
+  --sala-tombo: #9E7611;
+}
+
+/* --------------------------------------------------------------------------
+   1. CARTELA DE SALA  (o texto de parede que abre cada ambiente)
+   -------------------------------------------------------------------------- */
+.sala-cartela {
+  max-width: 760px;
+  margin: 0 auto 3rem;
+  padding: 2rem 2.2rem;
+  background: var(--sala-etiqueta);
+  border: 1px solid var(--glass-border);
+  border-left: 4px solid var(--accent-gold);
+  border-radius: 2px;
+  box-shadow: 0 18px 40px -26px rgba(51, 53, 51, 0.5);
+}
+.sala-cartela p {
+  color: var(--text-muted);
+  line-height: 1.85;
+  font-size: 1.01rem;
+}
+.sala-cartela p + p { margin-top: 0.9rem; }
+/* A mesma cartela dentro de uma coluna de texto (pagina do Museu): nao se
+   centra sozinha nem tenta ocupar a largura toda da secao. */
+.sala-cartela--solta {
+  max-width: none;
+  margin: 1.6rem 0 1.8rem;
+  padding: 1.5rem 1.7rem;
+}
+.sala-cartela--solta p { font-size: 0.97rem; }
+.sala-cartela-fonte {
+  display: block;
+  margin-top: 1.1rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sala-tombo);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   2. BARRA DA SALA  (contagem + busca dentro do acervo)
+   -------------------------------------------------------------------------- */
+.sala-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+.sala-conta {
+  font-family: var(--font-serif-greek);
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+.sala-conta b {
+  font-size: 1.5rem;
+  color: var(--accent-gold);
+  margin-right: 0.35rem;
+}
+.sala-busca {
+  position: relative;
+  flex: 0 1 320px;
+  min-width: 220px;
+}
+.sala-busca input {
+  width: 100%;
+  padding: 0.7rem 1rem 0.7rem 2.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.93rem;
+  color: var(--text-main);
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.sala-busca input:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px var(--accent-gold-soft);
+}
+.sala-busca i {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent-gold);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+.sala-vazio {
+  display: none;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.02rem;
+}
+.sala-vazio.is-on { display: block; }
+
+/* --------------------------------------------------------------------------
+   3. A PAREDE  (grade das pecas)
+   -------------------------------------------------------------------------- */
+.parede {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+  gap: 2.4rem 1.8rem;
+  align-items: start;
+}
+.parede--largo { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+
+/* --------------------------------------------------------------------------
+   4. A PECA  (moldura + etiqueta, como quadro pendurado)
+   -------------------------------------------------------------------------- */
+.peca { position: relative; }
+.peca[hidden] { display: none; }
+
+.peca-moldura {
+  position: relative;
+  display: block;
+  padding: 11px;
+  /* moldura dourada: claro no alto a esquerda, escuro embaixo a direita */
+  background: linear-gradient(150deg, #F6EBCB 0%, #CDA63F 38%, #9E7611 100%);
+  border-radius: 3px;
+  cursor: zoom-in;
+  /* a sombra curta embaixo faz a peca parecer pendurada na parede */
+  box-shadow: 0 2px 2px rgba(51, 53, 51, 0.1),
+              0 16px 28px -18px rgba(51, 53, 51, 0.55);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+.peca-moldura::after {
+  /* luz de galeria: um brilho diagonal discreto sobre o vidro */
+  content: "";
+  position: absolute;
+  inset: 11px;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.26) 0%,
+                                      rgba(255, 255, 255, 0) 42%);
+  pointer-events: none;
+}
+.peca-moldura:hover,
+.peca-moldura:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: 0 3px 3px rgba(51, 53, 51, 0.12),
+              0 30px 48px -22px rgba(51, 53, 51, 0.6);
+}
+.peca-moldura:focus-visible { outline: 3px solid var(--accent-saffron); outline-offset: 4px; }
+
+/* A tela guarda a proporcao real da peca. Num museu nao se corta um quadro
+   para encaixar na parede: a grade e que se acomoda, como numa pendura de
+   salao. Por isso nada de aspect-ratio fixo nem de object-fit: cover. */
+.peca-tela {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #E8E2D4;
+}
+.peca-tela > img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.8s var(--ease-soda);
+}
+.peca-moldura:hover .peca-tela > img { transform: scale(1.045); }
+
+/* A etiqueta de museu */
+.peca-etiqueta {
+  margin: 0.95rem auto 0;
+  padding: 0.75rem 0.9rem;
+  max-width: 94%;
+  background: var(--sala-etiqueta);
+  border: 1px solid rgba(205, 156, 32, 0.28);
+  border-radius: 2px;
+  text-align: center;
+  box-shadow: 0 8px 18px -14px rgba(51, 53, 51, 0.5);
+}
+.peca-tombo {
+  display: block;
+  font-family: var(--font-serif-greek);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  color: var(--sala-tombo);
+  margin-bottom: 0.35rem;
+}
+.peca-nome {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-main);
+  text-wrap: balance;
+}
+.peca-nota {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Sobre fundo escuro (salas noturnas) */
+.u-chalk .sala-cartela {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(232, 200, 119, 0.22);
+  border-left-color: var(--accent-saffron);
+  box-shadow: none;
+}
+.u-chalk .sala-cartela p { color: #C3C9BF; }
+.u-chalk .sala-conta { color: #B9C0B5; }
+.u-chalk .sala-conta b { color: var(--accent-saffron); }
+.u-chalk .sala-barra { border-bottom-color: rgba(232, 200, 119, 0.22); }
+.u-chalk .sala-busca input {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(232, 200, 119, 0.25);
+  color: #F6F1E3;
+}
+.u-chalk .sala-busca input::placeholder { color: #8E948A; }
+.u-chalk .peca-etiqueta {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(232, 200, 119, 0.22);
+  box-shadow: none;
+}
+.u-chalk .peca-nome { color: #F6F1E3; }
+.u-chalk .peca-nota { color: #AAB1A6; }
+.u-chalk .peca-tombo { color: var(--accent-saffron); }
+.u-chalk .sala-vazio { color: #B9C0B5; }
+
+/* --------------------------------------------------------------------------
+   5. AS ALAS  (cartoes de entrada para cada sala, no saguao)
+   -------------------------------------------------------------------------- */
+.alas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.6rem;
+}
+.ala {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-soda);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+.ala:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soda-hover);
+}
+.ala-capa {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #E8E2D4;
+}
+.ala-capa > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.9s var(--ease-soda);
+}
+.ala:hover .ala-capa > img { transform: scale(1.06); }
+.ala-conta {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  padding: 0.3rem 0.7rem;
+  background: rgba(11, 11, 11, 0.78);
+  color: var(--accent-saffron);
+  font-family: var(--font-serif-greek);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  border-radius: var(--radius-pill);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.ala-corpo { padding: 1.3rem 1.3rem 1.5rem; }
+.ala-corpo h3 {
+  font-family: var(--font-serif-greek);
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+}
+.ala-corpo p {
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+.ala-ir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+.ala:hover .ala-ir i { transform: translateX(4px); }
+.ala-ir i { transition: transform var(--transition-fast); }
+
+/* --------------------------------------------------------------------------
+   6. NAVEGACAO ENTRE SALAS
+   -------------------------------------------------------------------------- */
+.salas-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+.salas-nav a {
+  padding: 0.5rem 1.05rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+.salas-nav a:hover { color: var(--text-main); border-color: var(--accent-gold); }
+.salas-nav a.ativo {
+  background: var(--grad-gold-dark);
+  border-color: transparent;
+  color: #FFF8E6;
+}
+.u-chalk .salas-nav a {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(232, 200, 119, 0.22);
+  color: #C3C9BF;
+}
+.u-chalk .salas-nav a:hover { color: #F6F1E3; border-color: var(--accent-saffron); }
+.u-chalk .salas-nav a.ativo { color: #2A2109; }
+
+/* --------------------------------------------------------------------------
+   7. IMPRENSA  (sala de reportagens)
+   -------------------------------------------------------------------------- */
+.recortes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.6rem;
+}
+.recorte {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-top: 3px solid var(--accent-gold);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-soda);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+.recorte:hover { transform: translateY(-5px); box-shadow: var(--shadow-soda-hover); }
+.recorte-veiculo {
+  padding: 1rem 1.2rem 0;
+  font-family: var(--font-serif-greek);
+  font-size: 1.12rem;
+  color: var(--accent-gold);
+  letter-spacing: 0.04em;
+}
+.recorte-corpo { padding: 0.5rem 1.2rem 1.3rem; flex: 1; display: flex; flex-direction: column; }
+.recorte-corpo h3 {
+  font-size: 1.05rem;
+  line-height: 1.45;
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+  text-wrap: balance;
+}
+.recorte-meta {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.7rem;
+}
+.recorte-isca {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  flex: 1;
+}
+.recorte-ir {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.recorte--video .recorte-veiculo i { margin-right: 0.4rem; }
+
+/* --------------------------------------------------------------------------
+   7b. A REPORTAGEM  (a pagina de uma materia, com cara de jornal/revista)
+   --------------------------------------------------------------------------
+   A ideia e simples: quem abre uma materia do acervo nao esta lendo um texto
+   de site, esta lendo a pagina impressa que o museu guardou. Por isso a
+   materia vira uma folha de papel sobre a parede da galeria, com titulo de
+   banca, capitular, coluna justificada e fio de cabecalho.
+
+   Duas variantes, porque jornal e revista nao se parecem:
+     .materia--jornal   papel de jornal, fio grosso, texto mais compacto;
+     .materia--revista  papel creme, mais ar, capitular maior.
+   -------------------------------------------------------------------------- */
+.materia {
+  --materia-papel: #FBF7EC;
+  --materia-papel-fim: #F3EBD8;
+  --materia-tinta: #1B1D1A;
+  --materia-tinta-fraca: #585B52;
+  --materia-fio: #1B1D1A;
+  --materia-capitular: var(--accent-gold);
+  /* Cormorant Garamond ja e carregada pelo site; e a serifa de texto corrido
+     que mais se aproxima do corpo impresso das revistas. */
+  --font-materia: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(1.8rem, 4.5vw, 3.6rem) clamp(1.3rem, 4.5vw, 3.8rem)
+           clamp(2rem, 4vw, 3.2rem);
+  color: var(--materia-tinta);
+  background-color: var(--materia-papel);
+  background-image:
+    /* trama finissima do papel impresso */
+    repeating-linear-gradient(90deg, rgba(27, 29, 26, 0.022) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #FDFBF4 0%, var(--materia-papel) 40%, var(--materia-papel-fim) 100%);
+  border: 1px solid rgba(158, 118, 17, 0.3);
+  border-radius: 2px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset,
+    0 34px 70px -46px rgba(27, 29, 26, 0.8);
+}
+/* O papel de jornal e mais frio e mais cinza que o da revista. */
+.materia--jornal {
+  --materia-papel: #F6F2E6;
+  --materia-papel-fim: #EAE4D2;
+  --materia-capitular: var(--text-main);
+}
+
+/* ---- cabecalho: o cabeco do jornal ---- */
+.materia-cabeca {
+  padding-bottom: 1.5rem;
+  margin-bottom: 2.1rem;
+  border-bottom: 1px solid rgba(27, 29, 26, 0.18);
+}
+.materia-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1.4rem;
+  margin: 0 0 1.1rem;
+  padding-bottom: 0.6rem;
+  /* o fio duplo e a assinatura visual do cabeco de jornal */
+  border-bottom: 3px double var(--materia-fio);
+}
+.materia-veiculo {
+  font-family: var(--font-serif-greek);
+  font-size: clamp(1rem, 2.4vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--materia-tinta);
+}
+.materia-selo {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sala-tombo);
+}
+.materia-cabeca h1 {
+  /* titulo de materia pede caixa alta e baixa: a Cinzel so tem maiuscula */
+  font-family: var(--font-materia);
+  font-weight: 700;
+  font-size: clamp(2rem, 5.2vw, 3.3rem);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  margin: 0.5rem 0 0.9rem;
+  color: var(--materia-tinta);
+  text-wrap: balance;
+}
+.materia--jornal .materia-cabeca h1 { letter-spacing: -0.022em; }
+.materia-linha-fina {
+  font-family: var(--font-materia);
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--materia-tinta-fraca);
+  margin: 0;
+  text-wrap: pretty;
+}
+.materia-credito {
+  margin-top: 1.1rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--materia-tinta-fraca);
+}
+
+/* ---- o recorte original, encaixado na coluna como numa revista ---- */
+.materia-fac {
+  margin: 0 0 1.5rem;
+  max-width: 300px;
+}
+@media (min-width: 900px) {
+  .materia-fac {
+    float: right;
+    margin: 0.4rem 0 1.4rem 2.2rem;
+    max-width: 290px;
+    shape-outside: margin-box;
+  }
+}
+@media (max-width: 899px) {
+  .materia-fac { margin-left: auto; margin-right: auto; }
+}
+
+/* ---- o texto corrido ---- */
+.materia-corpo {
+  font-family: var(--font-materia);
+  /* a Cormorant tem altura-x baixa: pede corpo maior que o da fonte do site */
+  font-size: 1.24rem;
+  line-height: 1.68;
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+.materia--jornal .materia-corpo { font-size: 1.18rem; line-height: 1.6; }
+.materia-corpo p { margin: 0 0 1.05rem; color: var(--materia-tinta); }
+.materia-corpo em { font-style: italic; color: inherit; }
+
+/* Capitular: a letra que abre a materia, como na pagina impressa. */
+.materia-corpo p.materia-abertura::first-letter {
+  float: left;
+  font-family: var(--font-serif-greek);
+  font-weight: 700;
+  font-size: 3.9em;
+  line-height: 0.8;
+  padding: 0.06em 0.1em 0 0;
+  color: var(--materia-capitular);
+}
+.materia--revista .materia-corpo p.materia-abertura::first-letter { font-size: 4.3em; }
+/* A primeira linha em versalete, do mesmo jeito que as revistas abriam. */
+.materia-corpo p.materia-abertura::first-line {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.035em;
+}
+
+/* As perguntas da entrevista: bloco destacado, nao paragrafo corrido. */
+.materia-corpo p.pergunta {
+  font-family: var(--font-sans);
+  font-size: 0.97rem;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: left;
+  -webkit-hyphens: none;
+  hyphens: none;
+  margin: 2rem 0 0.85rem;
+  padding: 0.1rem 0 0.1rem 1.2rem;
+  border-left: 3px solid var(--accent-gold);
+  color: var(--materia-tinta);
+}
+.materia-corpo p.pergunta + p { margin-top: 0; }
+
+/* O "xxx" que o jornal de 1976 usava para virar de assunto vira o ornamento
+   de pausa que a tipografia chama de dinkus. O "xxx" sai de vista, mas o
+   intervalo que ele marcava fica. */
+.materia-corpo p.materia-pausa {
+  margin: 2.1rem 0;
+  text-align: center;
+  font-size: 0;
+  line-height: 0;
+}
+.materia-corpo p.materia-pausa::before {
+  content: '\273B\2003\273B\2003\273B';
+  font-size: 0.78rem;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  color: var(--accent-gold);
+}
+
+.materia-rodape {
+  clear: both;
+  margin-top: 2.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(27, 29, 26, 0.18);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.75;
+  color: var(--materia-tinta-fraca);
+}
+
+/* Na pagina de uma reportagem o topo so carrega a trilha de navegacao: nao
+   precisa da altura cheia de um hero. E a folha ganha uma parede atras, um
+   tom mais escura que o papel, para parecer pendurada e nao impressa no site. */
+.page-hero--banca {
+  padding-top: calc(var(--nav-h) + 24px);
+  padding-bottom: 0;
+}
+.materia-parede {
+  padding-top: 38px;
+  background: linear-gradient(180deg, var(--sala-parede) 0%, var(--sala-parede-2) 100%);
+}
+
+/* O link para o documento original que o museu guarda. */
+.materia-documento {
+  clear: both;
+  margin: 1.2rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+}
+.materia-documento a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--sala-tombo);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+.materia-documento a:hover { color: var(--accent-gold); }
+
+/* ---- as paginas originais digitalizadas, embaixo da transcricao ---- */
+.materia-paginas {
+  max-width: 860px;
+  margin: 2.6rem auto 0;
+}
+.materia-paginas h2 {
+  font-family: var(--font-serif-greek);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--sala-tombo);
+  margin: 0 0 1.2rem;
+}
+.materia-pe { max-width: 860px; margin: 2.2rem auto 0; }
+
+@media (max-width: 680px) {
+  .materia { padding: 1.5rem 1.2rem 1.8rem; }
+  .materia-corpo,
+  .materia--jornal .materia-corpo { font-size: 1.12rem; line-height: 1.7; }
+  /* numa coluna estreita o justificado abre buracos: melhor alinhar a esquerda */
+  .materia-corpo { text-align: left; }
+  .materia-corpo p.materia-abertura::first-letter { font-size: 3.2em; }
+  .materia-masthead { gap: 0.2rem; }
+}
+
+/* --------------------------------------------------------------------------
+   8. VIDEOS  (fachada que so carrega o player ao clique)
+   -------------------------------------------------------------------------- */
+/* Uma fita sozinha no meio da pagina (nao dentro de uma galeria) nao deve
+   crescer ate a largura inteira da secao. */
+.fita-solo { max-width: 820px; margin: 0 auto; }
+
+.fita {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: #111;
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+}
+.fita > img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.82; transition: opacity var(--transition-normal), transform 0.9s var(--ease-soda); }
+.fita:hover > img { opacity: 1; transform: scale(1.04); }
+.fita-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.fita-play span {
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(11, 11, 11, 0.72);
+  border: 2px solid var(--accent-saffron);
+  color: var(--accent-saffron);
+  font-size: 1.5rem;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: transform var(--transition-normal), background var(--transition-normal);
+}
+.fita:hover .fita-play span { transform: scale(1.1); background: rgba(205, 156, 32, 0.9); color: #1C1E1B; }
+.fita iframe { width: 100%; height: 100%; border: 0; display: block; }
+.fita-legenda {
+  margin-top: 0.8rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+.u-chalk .fita-legenda { color: #AAB1A6; }
+
+/* --------------------------------------------------------------------------
+   8b. PROJECAO  (video do proprio museu, servido pelo servidor dele)
+   --------------------------------------------------------------------------
+   Diferente da .fita, que e uma fachada do YouTube. Aqui o arquivo e do
+   museu: entra com preload="none" e so o quadro de capa e baixado antes do
+   clique. Alguns desses videos foram gravados em pe (9:16), por isso a
+   variante --retrato.
+   -------------------------------------------------------------------------- */
+.projecao { max-width: 900px; margin: 0 auto; }
+.projecao--retrato { max-width: 380px; }
+.projecao figure {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #000;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 30px 62px -36px rgba(20, 24, 20, 0.85);
+}
+.projecao video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+}
+.projecao--retrato video { aspect-ratio: 9 / 16; }
+.projecao-legenda {
+  margin: 0.95rem 0 0;
+  text-align: center;
+  font-size: 0.87rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+.projecao-legenda b { color: var(--text-main); }
+.projecao-legenda i { color: var(--accent-gold); margin-right: 0.35rem; }
+/* Na secao de lousa o fundo e escuro: a legenda precisa clarear junto. */
+.u-chalk .projecao-legenda { color: #AAB1A6; }
+.u-chalk .projecao-legenda b { color: #F6F1E3; }
+.u-chalk .projecao-legenda i { color: var(--accent-saffron); }
+
+/* --------------------------------------------------------------------------
+   8c. O ALBUM  (as fotografias antigas folheadas, em CSS 3D)
+   --------------------------------------------------------------------------
+   As paginas sao HTML de verdade - papel, foto presa por cantinhos, tombo e
+   legenda - e a folha vira com rotateY. Nenhum canvas, nenhum WebGL, nenhuma
+   biblioteca: funciona igual num servidor e aberto direto da pasta.
+
+   Sem JavaScript quem manda e a parede de fotos logo abaixo, que continua no
+   HTML. O album.js so a esconde depois de montar o album.
+
+   Estrutura:
+     .album-palco   corta o que passa da borda e guarda a perspectiva de fora
+     .album-livro   a capa
+     .album-miolo   o interior; e dele que vem a perspectiva da folha
+     .album-encaixe as duas paginas paradas (uma so, no celular)
+     .album-folha   a folha que vira, com .album-lado--frente e --verso
+   -------------------------------------------------------------------------- */
+.album { margin-top: clamp(1.4rem, 3.4vw, 2.4rem); }
+
+.album-palco {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  /* folga para a sombra da capa nao ser cortada */
+  padding: clamp(10px, 2.2vw, 26px);
+  overflow: hidden;
+  cursor: grab;
+  /* no celular o dedo arrasta a folha na horizontal e rola a pagina do site
+     na vertical */
+  touch-action: pan-y;
+}
+.album-palco.is-arrastando { cursor: grabbing; }
+.album-palco:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: -4px;
+  border-radius: var(--radius-md);
+}
+
+/* ---- a capa ---- */
+.album-livro {
+  padding: clamp(7px, 1.3vw, 15px);
+  border-radius: 3px 10px 10px 3px;
+  background:
+    linear-gradient(135deg, #43362A 0%, #2E2419 55%, #241C12 100%);
+  box-shadow:
+    0 30px 54px -30px rgba(26, 20, 8, 0.78),
+    0 1px 0 rgba(255, 255, 255, 0.07) inset;
+}
+
+/* ---- o interior ---- */
+.album-miolo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  aspect-ratio: 1.72;
+  perspective: 5200px;
+  perspective-origin: 50% 46%;
+  background: #1F1810;
+}
+
+/* ---- as paginas paradas ---- */
+.album-encaixe { position: relative; overflow: hidden; }
+
+/* A sombra da dobra, junto a lombada. Fica por cima do papel, nunca no
+   caminho do clique. */
+.album-encaixe::after,
+.album-lado::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(58, 44, 18, 0.3) 0,
+    rgba(58, 44, 18, 0.07) 6%,
+    transparent 17%);
+}
+.album-encaixe--esq::after { transform: scaleX(-1); }
+
+/* O escurecido que a folha levantada joga na dobra: cresce com a virada. */
+.album-encaixe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: calc(var(--sombra, 0) * 0.42);
+  background: linear-gradient(90deg,
+    rgba(30, 22, 8, 0.75) 0, transparent 42%);
+}
+.album-encaixe--esq::before { transform: scaleX(-1); }
+
+/* ---- o papel ---- */
+.album-pag {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.55rem, 1.7vw, 1.05rem);
+  padding: clamp(18px, 7%, 48px);
+  background-color: #F3EDDD;
+  /* a trama do papel, de leve */
+  background-image:
+    radial-gradient(130% 96% at 50% -6%, rgba(255, 255, 255, 0.5), transparent 58%),
+    repeating-linear-gradient(92deg,
+      rgba(146, 122, 74, 0.05) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(3deg,
+      rgba(146, 122, 74, 0.04) 0 3px, transparent 3px 7px);
+  color: var(--text-main);
+}
+.album-pag--branca { background-color: #EEE6D3; }
+
+/* ---- a folha de rosto ---- */
+.album-pag--rosto { background-color: #EDE3CD; }
+.album-rosto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.5rem, 1.5vw, 0.95rem);
+  text-align: center;
+}
+.album-rosto-selo,
+.album-rosto-conta {
+  font-family: var(--font-sans);
+  font-size: clamp(0.56rem, 0.9vw, 0.66rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sala-tombo);
+}
+.album-rosto-nome {
+  font-family: var(--font-materia, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.7rem, 3.6vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.02;
+  color: var(--text-main);
+}
+.album-rosto-regua {
+  width: clamp(38px, 6vw, 62px);
+  height: 1px;
+  background: var(--accent-gold);
+}
+.album-rosto-sub {
+  font-family: var(--font-materia, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(0.92rem, 1.5vw, 1.14rem);
+  font-style: italic;
+  color: var(--text-muted);
+  max-width: 22ch;
+}
+.album-rosto-conta { margin-top: clamp(0.3rem, 1vw, 0.8rem); }
+
+/* ---- a fotografia na pagina ---- */
+.album-quadro {
+  width: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.6rem, 1.7vw, 1.1rem);
+  /* cada foto esta sempre um pouco torta, sempre para o mesmo lado */
+  transform: rotate(var(--giro, 0deg));
+}
+.album-retrato {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: zoom-in;
+}
+.album-retrato img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  /* a borda branca de papel fotografico */
+  padding: clamp(4px, 1.1%, 8px);
+  background: #FDFCF8;
+  box-shadow:
+    0 14px 26px -16px rgba(44, 32, 10, 0.72),
+    0 1px 2px rgba(44, 32, 10, 0.2);
+}
+.album-retrato:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 4px; }
+.album-retrato:hover img { box-shadow: 0 18px 30px -16px rgba(44, 32, 10, 0.8); }
+
+/* Os quatro cantinhos que prendem a foto ao papel. */
+.album-cantos {
+  --c: rgba(78, 60, 30, 0.4);
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, var(--c) 0 47%, transparent 47%) left top / 20px 20px no-repeat,
+    linear-gradient(225deg, var(--c) 0 47%, transparent 47%) right top / 20px 20px no-repeat,
+    linear-gradient(45deg,  var(--c) 0 47%, transparent 47%) left bottom / 20px 20px no-repeat,
+    linear-gradient(315deg, var(--c) 0 47%, transparent 47%) right bottom / 20px 20px no-repeat;
+}
+
+.album-cap { text-align: center; }
+.album-cap b {
+  display: block;
+  margin-bottom: 0.32rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.55rem, 0.86vw, 0.63rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sala-tombo);
+}
+.album-cap span {
+  font-family: var(--font-materia, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(0.9rem, 1.5vw, 1.12rem);
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--text-main);
+}
+
+/* ---- a lombada ---- */
+.album-lombada {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  margin-left: -1.5px;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(32, 24, 10, 0.1), rgba(32, 24, 10, 0.5), rgba(32, 24, 10, 0.1));
+}
+
+/* ---- a folha que vira ---- */
+.album-folha {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  right: 0;
+  z-index: 8;
+  visibility: hidden;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+}
+.album-folha.is-no-ar {
+  visibility: visible;
+  will-change: transform;
+}
+.album-lado {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.album-lado--verso { transform: rotateY(180deg); }
+
+/* Quanto mais de lado a folha esta, menos luz ela pega. */
+.album-lado::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: calc(var(--sombra, 0) * 0.42);
+  background: linear-gradient(90deg,
+    rgba(44, 33, 12, 0.06), rgba(44, 33, 12, 0.58));
+}
+/* A borda viva do papel, visivel so quando a folha esta de pe. */
+.album-lado--frente { box-shadow: 1px 0 0 rgba(255, 255, 255, 0.5) inset; }
+
+/* ---- os controles, embaixo do album ---- */
+.album-controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.9rem, 3vw, 1.8rem);
+  margin-top: 1.2rem;
+}
+.album-btn {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-content: center;
+  font-size: 1rem;
+  color: var(--sala-tombo);
+  background: var(--sala-etiqueta);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.album-btn:hover:not(:disabled) {
+  background: var(--accent-gold);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.album-btn:disabled { opacity: 0.32; cursor: default; }
+
+.album-conta {
+  min-width: 11ch;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sala-tombo);
+}
+
+.album-rodape {
+  margin: 0.9rem 0 0;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+.album-rodape i { color: var(--accent-gold); margin-right: 0.4rem; }
+
+.album-link {
+  margin-top: 0.3rem;
+  font: inherit;
+  color: var(--sala-tombo);
+  font-weight: 700;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  padding: 0 0 2px;
+  cursor: pointer;
+}
+.album-link:hover { color: var(--accent-gold); }
+.album-link:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+/* O caminho de volta, logo acima da parede, quando ela ocupa o lugar do
+   album. Nasce no album.js: sem JavaScript nao ha album para onde voltar. */
+.album-volta { margin: 0 0 clamp(1.4rem, 3vw, 2.2rem); }
+.album-volta[hidden] { display: none; }
+
+/* A parede original continua no documento enquanto o album esta no ar: e
+   dela que o visualizador de imagens tira as fotos em tamanho grande, e e
+   ela que volta quando alguem pede a grade. Fica fora da vista, mas nao
+   fora do documento - por isso nao usamos display:none. */
+.album-fonte-oculta {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Uma pagina por vez
+   --------------------------------------------------------------------------
+   Em tela estreita o album abre uma pagina so: a fotografia fica com o dobro
+   do tamanho, que e o que importa no celular. A lombada passa para a
+   esquerda, e a folha vira por cima dela e sai de cena.
+   -------------------------------------------------------------------------- */
+.album--uma .album-miolo {
+  grid-template-columns: 1fr;
+  aspect-ratio: 0.84;
+}
+.album--uma .album-encaixe--esq { display: none; }
+.album--uma .album-folha { left: 0; }
+.album--uma .album-lombada {
+  left: 0;
+  width: 5px;
+  margin-left: 0;
+  background: linear-gradient(90deg,
+    rgba(32, 24, 10, 0.55), rgba(32, 24, 10, 0.06));
+}
+.album--uma .album-livro { border-radius: 3px 8px 8px 3px; }
+
+@media (max-width: 680px) {
+  .album-btn { width: 44px; height: 44px; }
+  .album-rodape { font-size: 0.78rem; }
+  .album-rosto-nome { font-size: clamp(1.8rem, 9vw, 2.4rem); }
+  .album-rosto-sub { font-size: clamp(1rem, 4.2vw, 1.2rem); }
+  .album-cap span { font-size: clamp(0.95rem, 4vw, 1.1rem); }
+  .album-cap b { font-size: 0.6rem; }
+}
+
+/* Quem pediu menos movimento ao sistema continua folheando, mas sem a
+   animacao da pagina virando: o album troca de pagina direto. */
+@media (prefers-reduced-motion: reduce) {
+  .album-btn { transition: none; }
+}
+
+/* --------------------------------------------------------------------------
+   9. CELULAR
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .parede { grid-template-columns: repeat(auto-fill, minmax(216px, 1fr)); gap: 2rem 1.4rem; }
+}
+@media (max-width: 680px) {
+  .sala-cartela { padding: 1.5rem 1.4rem; margin-bottom: 2.2rem; }
+  .parede { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.6rem 1rem; }
+  .parede--largo { grid-template-columns: 1fr; }
+  .peca-moldura { padding: 8px; }
+  .peca-etiqueta { padding: 0.6rem 0.65rem; max-width: 100%; }
+  .peca-nome { font-size: 0.8rem; }
+  .peca-tombo { font-size: 0.6rem; letter-spacing: 0.16em; }
+  .sala-barra { gap: 0.8rem; }
+  .sala-busca { flex: 1 1 100%; }
+  .recortes { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .parede { grid-template-columns: repeat(2, 1fr); gap: 1.3rem 0.8rem; }
+  .sala-cartela { padding: 1.25rem 1.1rem; }
+}
+
+/* Posicao da peca na legenda da ampliacao ("12 de 39") */
+.u-lightbox-pos {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-serif-greek);
+  font-style: normal;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  color: var(--accent-saffron);
+}
+
+/* ==========================================================================
+   10. CURSOS PRESENCIAIS  (ementa, calendario e preco)
+   --------------------------------------------------------------------------
+   A ementa dos cursos de lousa e longa de proposito: ela e o argumento de
+   venda. Em vez de escondê-la, mostramos tudo em cartoes de modulo, que
+   quebram a lista num ritmo legivel.
+   ========================================================================== */
+.ementa {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.4rem;
+  align-items: start;
+}
+.ementa-modulo {
+  padding: 1.5rem 1.6rem;
+  background: var(--sala-etiqueta);
+  border: 1px solid var(--glass-border);
+  border-top: 3px solid var(--accent-gold);
+  border-radius: 2px;
+  box-shadow: 0 16px 36px -28px rgba(20, 24, 20, 0.6);
+}
+/* Os dois modulos gigantes do Big Data ocupam a largura toda e se abrem em
+   colunas, senao virariam uma coluna de 100 linhas. */
+.ementa-modulo--larga { grid-column: 1 / -1; }
+.ementa-n {
+  display: block;
+  font-family: var(--font-serif-greek);
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  color: var(--sala-tombo);
+}
+.ementa-modulo h3 {
+  margin: 0.3rem 0 0.9rem;
+  font-size: 1.04rem;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+.ementa-modulo ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: none;
+}
+.ementa-modulo li {
+  position: relative;
+  margin-bottom: 0.42rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.ementa-modulo li::before {
+  content: '·';
+  position: absolute;
+  left: -0.9rem;
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+.ementa-colunas { columns: 2; column-gap: 2.2rem; }
+.ementa-colunas li { break-inside: avoid; }
+
+/* Calendario das aulas, montado pelo assets/js/agenda.js. */
+.curso-aulas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.curso-aulas li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.9rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+.curso-aulas li b {
+  min-width: 4.6rem;
+  font-family: var(--font-serif-greek);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--sala-tombo);
+}
+.curso-aulas li span { color: var(--text-main); font-size: 0.97rem; }
+
+.curso-preco {
+  padding: 1.8rem;
+  background: var(--sala-etiqueta);
+  border: 1px solid var(--glass-border);
+  border-left: 4px solid var(--accent-gold);
+  border-radius: 2px;
+  align-self: start;
+}
+/* Sem a Cinzel aqui: ela nao tem caixa baixa e transformaria o "a vista"
+   do preco em "A VISTA". */
+.curso-preco-valor {
+  margin: 0.4rem 0 0.8rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-main);
+}
+.curso-preco-nota,
+.curso-preco-onde {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+.curso-preco-onde { margin-top: 1rem; }
+
+@media (max-width: 760px) {
+  .ementa-colunas { columns: 1; }
+  .ementa { grid-template-columns: 1fr; }
+}

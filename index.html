@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prandiano Museu da Matemática | Cursos Presenciais em SP e Online</title>
+  <meta name="description" content="Primeiro Museu de Matemática da América Latina. Palestras gratuitas e cursos de Matemática Aplicada e Estatística com o Prof. Aguinaldo Prandini Ricieri, na Vila Mariana, São Paulo. Matrículas abertas.">
+  <meta name="theme-color" content="#F2ECDD">
+  <meta name="author" content="Prandiano Museu da Matemática">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Prandiano Museu da Matemática">
+  <meta property="og:title" content="Prandiano Museu da Matemática | Cursos Presenciais e Online">
+  <meta property="og:description" content="Entender a Matemática, aplicá-la à vida e tomar gosto por ela. Palestras gratuitas de apresentação do Curso de Matemática Aplicada à Vida do Prof. Ricieri.">
+  <meta property="og:image" content="assets/img/ricieri-experimento-turbina.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/logo-prandiano.jpg">
+  <link rel="apple-touch-icon" href="assets/img/logo-prandiano.jpg">
+
+  <!-- Marca a página como "com JS" antes do primeiro paint: os reveals só
+       escondem conteúdo quando o JavaScript realmente está disponível. -->
+  <script>document.documentElement.classList.add('u-js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/css/unlumen.css">
+  <link rel="stylesheet" href="assets/css/acervo.css">
+
+  <link rel="preload" as="image" href="assets/img/ricieri-experimento-turbina.jpg">
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+  <script defer src="assets/js/agenda.js"></script>
+  <script defer src="assets/js/unlumen.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["EducationalOrganization", "Museum"],
+    "name": "Prandiano Museu da Matemática",
+    "url": "https://www.prandiano.com.br/",
+    "logo": "https://www.prandiano.com.br/assets/img/logo-prandiano.jpg",
+    "description": "Primeiro Museu de Matemática da América Latina, com cursos de Matemática Aplicada e Estatística ministrados pelo Prof. Aguinaldo Prandini Ricieri.",
+    "founder": { "@type": "Person", "name": "Aguinaldo Prandini Ricieri" },
+    "telephone": "+55-11-96335-4224",
+    "email": "contato@prandiano.com.br",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Gaspar Lourenço, 64 - Vila Mariana",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    },
+    "sameAs": [
+      "http://www.facebook.com/prandiano",
+      "https://www.youtube.com/prandianomuseudamatematica",
+      "https://www.instagram.com/prandiano/"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <div class="u-progress" aria-hidden="true"><i></i></div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Prandiano Museu da Matemática — página inicial">
+        <img src="assets/img/logo-prandiano.jpg" width="262" height="259" alt="Logomarca do Prandiano Museu da Matemática">
+        <div class="brand-text">
+          <h1>PRANDIANO</h1>
+          <span>Museu da Matemática</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active" aria-current="page">Início</a></li>
+          <li><a href="matematica.html">Matemática Aplicada</a></li>
+          <li><a href="estatistica.html">Estatística</a></li>
+          <li><a href="online.html">Online</a></li>
+          <li><a href="ricieri.html">Prof. Ricieri</a></li>
+          <li><a href="museu.html">Museu</a></li>
+          <li><a href="midia.html">Na Mídia</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/5511963354224" target="_blank" rel="noopener noreferrer" class="btn-contact-header u-glow">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> <span>Fale Conosco</span>
+        </a>
+        <button class="nav-toggle" aria-label="Abrir menu de navegação" aria-controls="menu-principal">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero u-graph-bg">
+      <div class="hero-canvas" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge u-reveal">
+            <span class="hero-badge-pulse" aria-hidden="true"></span>
+            MATRÍCULAS ABERTAS · ENTRADA FRANCA NAS PALESTRAS
+          </div>
+
+          <h1 class="hero-title u-reveal u-sweep" data-reveal="up">
+            Matemática<br>
+            <span class="text-gold">Aplicada à Vida</span>
+          </h1>
+
+          <p class="hero-lede u-reveal" style="--u-delay:90ms">
+            Entender a Matemática, aplicá-la à vida e tomar gosto por ela.
+          </p>
+
+          <p class="hero-description u-reveal" style="--u-delay:150ms">
+            Cursos presenciais de <strong>Matemática Aplicada</strong> e <strong>Estatística</strong> no
+            primeiro Museu de Matemática da América Latina, na Vila Mariana (SP), e cursos
+            <strong>online</strong> em uma plataforma que respira matemática — com o Prof. Ricieri.
+          </p>
+
+          <div class="hero-actions u-reveal" style="--u-delay:200ms">
+            <a href="#presencial" class="btn-primary u-glow">
+              <i class="fas fa-graduation-cap" aria-hidden="true"></i> Palestras gratuitas
+            </a>
+            <a href="#online" class="btn-secondary">
+              <i class="fas fa-laptop-code" aria-hidden="true"></i> Cursos online
+            </a>
+          </div>
+
+          <div class="hero-formula-chip u-reveal" style="--u-delay:280ms">
+            <span class="u-formula" data-tex="\frac{d}{dx}\Big[\int_a^x f(t)\,dt\Big] = f(x)">d/dx ∫ₐˣ f(t)dt = f(x)</span>
+            <span>Do teorema fundamental ao chão de fábrica.</span>
+          </div>
+        </div>
+
+        <!-- Colagem com as fotografias originais do museu -->
+        <div class="hero-visual">
+          <div class="hero-collage">
+            <div class="hero-collage-main u-reveal u-tilt" data-reveal="scale" data-tilt="4">
+              <figure class="u-frame">
+                <div class="u-photo u-photo--ar43">
+                  <img src="assets/img/ricieri-experimento-turbina.jpg" width="1400" height="1050"
+                       alt="Prof. Ricieri conduz experimento com turbina incandescente diante de um grupo de alunos no Museu da Matemática Prandiano">
+                </div>
+              </figure>
+              <div class="u-plaque">
+                <strong>Consultoria que virou experimento</strong>
+                <span>Acervo do Museu Prandiano · Vila Mariana, São Paulo</span>
+              </div>
+            </div>
+
+            <div class="hero-collage-side u-reveal" data-reveal="left" style="--u-delay:180ms">
+              <img src="assets/img/ricieri-retrato.png" width="700" height="700"
+                   alt="Retrato do Prof. Aguinaldo Prandini Ricieri">
+              <div>
+                <b>Prof. Ricieri</b>
+                <small>Física (USP) · Eng. Espacial (ITA)</small>
+              </div>
+            </div>
+
+            <div class="hero-collage-seal u-reveal" data-reveal="scale" style="--u-delay:260ms">
+              <img src="assets/img/selo-100-aulas.png" width="500" height="500"
+                   alt="Selo: curso com mais de 100 aulas" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Métricas com contagem progressiva -->
+      <div class="container">
+        <div class="hero-metrics u-stagger">
+          <div class="hero-metric u-reveal">
+            <b><span data-count="40" data-suffix="+">40+</span></b>
+            <small>Anos de ensino</small>
+          </div>
+          <div class="hero-metric u-reveal">
+            <b><span data-count="1" data-suffix="º">1º</span></b>
+            <small>Museu da América Latina</small>
+          </div>
+          <div class="hero-metric hero-metric--word u-reveal">
+            <b>Vários</b>
+            <small>Cursos presenciais em SP</small>
+          </div>
+          <div class="hero-metric u-reveal">
+            <b><span data-count="250" data-suffix="+">250+</span></b>
+            <small>Exercícios nos cursos online</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAIXA DE FÓRMULAS ===================== -->
+    <section class="formula-strip u-chalk u-chalk--navy" aria-label="Conteúdos abordados nos cursos">
+      <div class="u-marquee">
+        <div class="u-marquee-track" style="--u-speed:58s">
+          <span class="u-marquee-item"><span data-tex="\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}">limite</span></span>
+          <span class="u-marquee-item formula-strip-sep">✦</span>
+          <span class="u-marquee-item"><span data-tex="\int_a^b f(x)\,dx">integral</span></span>
+          <span class="u-marquee-item formula-strip-sep">✦</span>
+          <span class="u-marquee-item"><span data-tex="\log_b(xy)=\log_b x+\log_b y">logaritmo</span></span>
+          <span class="u-marquee-item formula-strip-sep">✦</span>
+          <span class="u-marquee-item"><span data-tex="\sin^2\theta+\cos^2\theta=1">trigonometria</span></span>
+          <span class="u-marquee-item formula-strip-sep">✦</span>
+          <span class="u-marquee-item"><span data-tex="\varphi=\frac{1+\sqrt5}{2}">proporção áurea</span></span>
+          <span class="u-marquee-item formula-strip-sep">✦</span>
+          <span class="u-marquee-item"><span data-tex="\vec\nabla\cdot\vec F=\frac{\partial F_x}{\partial x}+\frac{\partial F_y}{\partial y}+\frac{\partial F_z}{\partial z}">vetores</span></span>
+          <span class="u-marquee-item formula-strip-sep">✦</span>
+          <span class="u-marquee-item"><span data-tex="\det(A-\lambda I)=0">matrizes</span></span>
+          <span class="u-marquee-item formula-strip-sep">✦</span>
+          <span class="u-marquee-item"><span data-tex="\sigma=\sqrt{\tfrac{1}{N}\textstyle\sum_i (x_i-\mu)^2}">desvio padrão</span></span>
+          <span class="u-marquee-item formula-strip-sep">✦</span>
+          <span class="u-marquee-item"><span data-tex="y=a\cosh\!\left(\frac{x}{a}\right)">catenária</span></span>
+          <span class="u-marquee-item formula-strip-sep">✦</span>
+          <span class="u-marquee-item"><span data-tex="F_n=F_{n-1}+F_{n-2}">Fibonacci</span></span>
+          <span class="u-marquee-item formula-strip-sep">✦</span>
+          <span class="u-marquee-item"><span data-tex="e^{i\pi}+1=0">identidade de Euler</span></span>
+          <span class="u-marquee-item formula-strip-sep">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAIXA DE DESTAQUE: A PALESTRA ===================== -->
+    <section class="showcase-band" aria-labelledby="band-title">
+      <img class="showcase-band-photo" src="assets/img/palestra-experimento-fogo.jpg"
+           width="1600" height="617" loading="lazy" decoding="async"
+           alt="Dezenas de alunos sentados em círculo assistem ao Prof. Ricieri realizar um experimento com chama durante palestra no Museu da Matemática Prandiano">
+      <div class="showcase-band-caption">
+        <h2 id="band-title" class="u-reveal">A matemática que se vê, se toca e se acende</h2>
+        <p class="u-reveal" style="--u-delay:120ms">
+          Cada consultoria do Prof. Ricieri virou experimento — e cada experimento virou aula.
+          É assim que o abstrato encontra o cotidiano no acervo do Museu.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== PRESENCIAL · PALESTRAS ===================== -->
+    <section id="presencial" class="section-pad greek-border-top">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Em São Paulo · Vila Mariana</span>
+          <h2 class="section-title">Palestra de Matemática Aplicada</h2>
+          <p class="section-desc">
+            Assista <strong>gratuitamente</strong> à palestra de apresentação do Curso de Cálculo do
+            Prof. Ricieri no Museu da Matemática e descubra como aprender logaritmo, função, limite,
+            derivada, integral, vetor, matriz, colônia de formigas e de morcegos, trigonometria,
+            fractais, big data e — o mais importante — <strong>para que serve isso tudo</strong>.
+          </p>
+        </div>
+
+        <div class="presencial-grid">
+          <!-- Informações -->
+          <div class="soda-card soda-card--flex u-reveal u-spot" data-reveal="left">
+            <div>
+              <div class="hero-badge" style="margin-bottom:1rem;">
+                <i class="fas fa-ticket-alt" aria-hidden="true"></i> Entrada franca
+              </div>
+              <h3 style="font-size:1.75rem;margin-bottom:1rem;">Aprenda Matemática: venha reforçar seu conhecimento</h3>
+              <p style="color:var(--text-muted);line-height:1.75;">
+                A palestra é destinada a formados, professores e alunos — e a profissionais
+                interessados na área de consultoria. Sujeito a não haver lugares:
+                o agendamento pelo WhatsApp é obrigatório.
+              </p>
+
+              <div class="audience-tags" aria-label="Público-alvo da palestra">
+                <span>Engenharia</span><span>Física</span><span>Matemática</span>
+                <span>Computação</span><span>Administração</span><span>Tecnologia</span>
+                <span>Biomédicas</span><span>Licenciatura</span><span>Técnico</span>
+                <span>Economia</span><span>Cursinho</span>
+              </div>
+
+              <div class="location-box">
+                <h4><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Local do curso e das palestras</h4>
+                <p style="font-weight:700;color:var(--text-main);">Museu da Matemática Prandiano</p>
+                <p style="font-size:0.95rem;margin-top:0.25rem;">
+                  <a href="https://www.google.com.br/maps/place/Prandiano+Museu+da+Matemática/@-23.5806057,-46.6375892,17z/data=!3m1!4b1!4m5!3m4!1s0x94ce5983eaab4b25:0xd0c5beaef1ada09d!8m2!3d-23.5806057!4d-46.6354005" target="_blank" rel="noopener noreferrer">
+                    Rua Gaspar Lourenço, 64 — Vila Mariana
+                  </a>
+                </p>
+                <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.2rem;">
+                  <i class="fas fa-subway" aria-hidden="true"></i> Próximo ao Metrô Ana Rosa · São Paulo (SP)
+                </p>
+              </div>
+            </div>
+
+            <a href="https://wa.me/5511963354224?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20as%20Palestras%20Gratuitas%20de%20Matem%C3%A1tica%20Aplicada."
+               target="_blank" rel="noopener noreferrer" class="btn-primary btn-wide u-glow">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> Falar com a equipe
+            </a>
+          </div>
+
+          <!-- Datas -->
+          <div class="soda-card u-reveal u-spot" style="--u-delay:120ms">
+            <h3 style="font-size:1.45rem;margin-bottom:0.4rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+              <span>Horários das palestras</span>
+              <i class="far fa-calendar-alt" style="color:var(--accent-gold);" aria-hidden="true"></i>
+            </h3>
+            <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1.5rem;">
+              Escolha uma data e venha. Não deixe para as últimas, pode não ter lugar.
+            </p>
+
+            <!-- As datas sao preenchidas por assets/js/agenda.js. Para troca-las,
+                 edite aquele arquivo: nao ha datas escritas neste HTML. -->
+            <div class="dates-grid" role="radiogroup" aria-label="Datas disponíveis para a palestra gratuita"
+                 data-agenda="palestra-datas"></div>
+            <noscript>
+              <p style="margin-bottom:1.75rem;">
+                Confirme as datas das próximas palestras pelo WhatsApp (11) 96335-4224.
+              </p>
+            </noscript>
+
+            <!-- Texto e link genericos: o agenda.js acrescenta a data escolhida. -->
+            <a id="bookingWhatsappBtn" class="btn-primary btn-wide u-glow"
+               href="https://wa.me/5511963354224?text=Ol%C3%A1!%20Gostaria%20de%20me%20inscrever%20na%20Palestra%20Gratuita%20de%20Matem%C3%A1tica%20Aplicada%20do%20Prof.%20Ricieri."
+               target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> Confirmar inscrição
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <!-- Folheto original -->
+          <div class="flyer-col u-reveal" data-reveal="right" style="--u-delay:220ms">
+            <figure class="u-frame u-frame--mat" data-agenda="palestra-flyer"
+                    data-lightbox="assets/img/flyer-palestra-setembro.jpg"
+                    data-title="Palestra de Matemática Aplicada"
+                    data-desc="Folheto oficial do Curso Prandiano com os horários das palestras de setembro e o mapa de acesso pelo Metrô Ana Rosa.">
+              <img src="assets/img/flyer-palestra-setembro.jpg" width="685" height="1000" loading="lazy" decoding="async"
+                   alt="Folheto oficial da Palestra de Matemática Aplicada do Prof. Aguinaldo Prandini Ricieri, com horários de sábados e domingos de setembro às 8h e mapa do museu próximo ao Metrô Ana Rosa">
+            </figure>
+            <div class="u-plaque">
+              <strong>Folheto oficial</strong>
+              <span>Clique para ampliar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================== CURSOS PRESENCIAIS ===================== -->
+    <section id="presenciais" class="section-pad greek-border-top" aria-labelledby="presenciais-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Aula de lousa, dentro do museu</span>
+          <h2 class="section-title u-reveal u-sweep" id="presenciais-title">Os cursos presenciais</h2>
+          <p class="section-desc u-reveal" style="--u-delay:120ms">
+            S&atilde;o cinco, todos dados pelo Prof. Ricieri na Vila Mariana, com o acervo
+            &agrave; m&atilde;o e o material de aula incluso.
+          </p>
+        </div>
+
+        <div class="alas u-stagger">
+          <a class="ala u-reveal" data-reveal="scale" href="matematica.html">
+            <span class="ala-capa">
+              <img src="assets/img/ricieri-experimento-turbina.jpg" loading="lazy" decoding="async" alt="Prof. Ricieri conduzindo um experimento com turbina diante de alunos">
+              <span class="ala-conta">Palestra gr&aacute;tis</span>
+            </span>
+            <span class="ala-corpo">
+              <h3>Matem&aacute;tica Aplicada &agrave; Vida</h3>
+              <p>Logaritmo, fun&ccedil;&atilde;o, limite, derivada, integral, vetor, matriz, trigonometria, fractais, big data &mdash; e, o mais importante, para que serve isso tudo.</p>
+              <span class="ala-ir">Ver o curso <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </span>
+          </a>
+          <a class="ala u-reveal" data-reveal="scale" href="estatistica.html">
+            <span class="ala-capa">
+              <img src="assets/img/cartaz-inteligencia-estatistica.jpg" loading="lazy" decoding="async" alt="Cartaz do curso Intelig&ecirc;ncia Estat&iacute;stica de Lousa">
+              <span class="ala-conta">14 m&oacute;dulos</span>
+            </span>
+            <span class="ala-corpo">
+              <h3>Intelig&ecirc;ncia Estat&iacute;stica</h3>
+              <p>C&oacute;pulas, SMOTE, kernels, redu&ccedil;&atilde;o de dimens&atilde;o, clusteriza&ccedil;&atilde;o espectral e redes neurais &mdash; a base estat&iacute;stica de que a intelig&ecirc;ncia artificial vive.</p>
+              <span class="ala-ir">Ver o curso <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </span>
+          </a>
+          <a class="ala u-reveal" data-reveal="scale" href="bigdata.html">
+            <span class="ala-capa">
+              <img src="assets/acervo/mini/bigdata/bigdata-01-panfleto-curso-de-big-data-do-museu-da-matematica-pr.jpg" loading="lazy" decoding="async" alt="Panfleto do Curso de Big Data do Museu da Matem&aacute;tica Prandiano">
+              <span class="ala-conta">2 m&oacute;dulos</span>
+            </span>
+            <span class="ala-corpo">
+              <h3>Big Data de Lousa</h3>
+              <p>As regras de coocorr&ecirc;ncia de um banco de dados, deduzidas na lousa. Um curso para quem quer construir a pr&oacute;pria plataforma de an&aacute;lise, n&atilde;o para quem quer apertar bot&otilde;es.</p>
+              <span class="ala-ir">Ver o curso <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </span>
+          </a>
+          <a class="ala u-reveal" data-reveal="scale" href="blockchain.html">
+            <span class="ala-capa">
+              <img src="assets/acervo/mini/blockchain/blockchain-01-curso-blockchain-2026-jpg.jpg" loading="lazy" decoding="async" alt="Cartaz do Curso de Blockchain do Museu da Matem&aacute;tica Prandiano">
+              <span class="ala-conta">17 m&oacute;dulos</span>
+            </span>
+            <span class="ala-corpo">
+              <h3>Blockchain de Lousa</h3>
+              <p>Subfatorial, aritm&eacute;tica modular, &aacute;rvore Merkle, curvas el&iacute;pticas e o SHA-256 montado a m&atilde;o, bloco por bloco.</p>
+              <span class="ala-ir">Ver o curso <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </span>
+          </a>
+          <a class="ala u-reveal" data-reveal="scale" href="signomatema.html">
+            <span class="ala-capa">
+              <img src="assets/acervo/mini/semiotica/semiotica-01-apresentacao-do-curso-de-semiotica-signomatema-da-pr.jpg" loading="lazy" decoding="async" alt="Cartaz do Curso de Semi&oacute;tica SignoMatemA">
+              <span class="ala-conta">Semi&oacute;tica</span>
+            </span>
+            <span class="ala-corpo">
+              <h3>SignoMatemA</h3>
+              <p>A hist&oacute;ria da matem&aacute;tica revista &agrave; luz dos seus signos: significantes, significados e int&eacute;rpretes.</p>
+              <span class="ala-ir">Ver o curso <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </span>
+          </a>
+        </div>
+
+        <div class="u-center u-mt3 u-reveal">
+          <a href="presenciais.html" class="btn-secondary">
+            Ver a p&aacute;gina dos cursos presenciais
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GALERIA DO MUSEU ===================== -->
+    <section id="galeria" class="section-pad u-chalk" aria-labelledby="galeria-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Acervo em imagens</span>
+          <h2 class="section-title u-reveal u-sweep" id="galeria-title">O Museu por dentro</h2>
+          <p class="section-desc u-reveal" style="--u-delay:120ms">
+            Experimentos, modelos e retratos que transformam o verbo <em>matematizar</em> em algo
+            que se vê. Clique em qualquer imagem para ampliar.
+          </p>
+        </div>
+
+        <div class="u-bento u-stagger">
+          <figure class="u-photo u-bento-w2 u-bento-h2 u-reveal" data-reveal="scale"
+                  data-lightbox="assets/img/museu-fachada.jpg"
+                  data-title="Pátio do Museu"
+                  data-desc="A entrada do Museu da Matemática Prandiano, com sólidos geométricos e os retratos do acervo expostos ao ar livre.">
+            <img src="assets/img/museu-fachada.jpg" width="1400" height="935" loading="lazy" decoding="async"
+                 alt="Pátio colorido do Museu da Matemática Prandiano com esferas de concreto verde, azul e amarela, estrutura cônica e quadros de matemáticos nas paredes">
+            <figcaption class="u-photo-cap"><b>Pátio do Museu</b>Sólidos geométricos e acervo ao ar livre</figcaption>
+          </figure>
+
+          <figure class="u-photo u-bento-w2 u-reveal" data-reveal="scale"
+                  data-lightbox="assets/img/palestra-auditorio-lotado.jpg"
+                  data-title="Auditório lotado"
+                  data-desc="Turma reunida no auditório do museu durante uma aula do Curso Prandiano.">
+            <img src="assets/img/palestra-auditorio-lotado.jpg" width="1600" height="1200" loading="lazy" decoding="async"
+                 alt="Auditório do Museu da Matemática Prandiano lotado de alunos assistindo a uma aula">
+            <figcaption class="u-photo-cap"><b>Auditório</b>Turmas de fim de semana</figcaption>
+          </figure>
+
+          <figure class="u-photo u-reveal" data-reveal="scale"
+                  data-lightbox="assets/img/acervo-mural.jpg"
+                  data-title="Mural do acervo"
+                  data-desc="Painel pintado que integra o acervo artístico do museu, dedicado à história do pensamento matemático.">
+            <img src="assets/img/acervo-mural.jpg" width="1033" height="846" loading="lazy" decoding="async"
+                 alt="Mural pintado do acervo do museu retratando estudiosos reunidos em torno de cálculos">
+            <figcaption class="u-photo-cap"><b>Mural</b>História do pensamento</figcaption>
+          </figure>
+
+          <figure class="u-photo u-reveal" data-reveal="scale"
+                  data-lightbox="assets/img/ricieri-ita-lousa.jpg"
+                  data-title="Prof. Ricieri no ITA"
+                  data-desc="O professor diante da lousa coberta de cálculo vetorial durante a pós-graduação em Engenharia Espacial no ITA.">
+            <img src="assets/img/ricieri-ita-lousa.jpg" width="632" height="747" loading="lazy" decoding="async"
+                 alt="Prof. Ricieri jovem sentado diante de uma lousa coberta de equações de cálculo vetorial no ITA">
+            <figcaption class="u-photo-cap"><b>No ITA</b>Cálculo vetorial</figcaption>
+          </figure>
+
+          <figure class="u-photo u-bento-w2 u-reveal" data-reveal="scale"
+                  data-lightbox="assets/img/experimento-balanca-algebra.jpg"
+                  data-title="A balança da equação"
+                  data-desc="Experimento do acervo que materializa o princípio da equivalência: o que se faz de um lado da igualdade faz-se do outro.">
+            <img src="assets/img/experimento-balanca-algebra.jpg" width="1400" height="1133" loading="lazy" decoding="async"
+                 alt="Experimento de balança de dois pratos equilibrando um peso marcado com x diante da equação x mais 2 igual a 5 escrita na lousa">
+            <figcaption class="u-photo-cap"><b>Balança da equação</b>x + 2 = 5, visto e não decorado</figcaption>
+          </figure>
+
+          <figure class="u-photo u-bento-w2 u-reveal" data-reveal="scale"
+                  data-lightbox="assets/img/acervo-galeria-retratos.jpg"
+                  data-title="Galeria de retratos"
+                  data-desc="Série de retratos pintados de matemáticos e estatísticos, cada um acompanhado da fórmula que o consagrou.">
+            <img src="assets/img/acervo-galeria-retratos.jpg" width="688" height="448" loading="lazy" decoding="async"
+                 alt="Conjunto de retratos pintados de matemáticos expostos em molduras douradas">
+            <figcaption class="u-photo-cap"><b>Galeria de retratos</b>Cada quadro, uma fórmula</figcaption>
+          </figure>
+        </div>
+
+        <div class="u-center u-mt3 u-reveal">
+          <a href="museu.html" class="btn-primary btn-on-dark u-glow">
+            <i class="fas fa-landmark" aria-hidden="true"></i> Conhecer o Museu
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACERVO · RETRATOS ===================== -->
+    <section id="acervo" class="section-pad u-chalk u-chalk--night" aria-labelledby="acervo-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Pinacoteca das exatas</span>
+          <h2 class="section-title u-reveal u-sweep" id="acervo-title">Quem escreveu as fórmulas</h2>
+          <p class="section-desc u-reveal" style="--u-delay:120ms">
+            O acervo do Museu Prandiano guarda retratos pintados dos autores das ideias que os
+            cursos ensinam — cada um ao lado do resultado que leva seu nome.
+          </p>
+        </div>
+
+        <div class="acervo-grid u-stagger">
+          <div class="acervo-item u-reveal" data-reveal="scale">
+            <figure class="u-frame" data-lightbox="assets/img/acervo-brouwer.jpg"
+                    data-title="Luitzen E. J. Brouwer"
+                    data-desc="Teorema do ponto fixo: toda função contínua de um disco em si mesmo deixa ao menos um ponto onde estava.">
+              <div class="u-photo"><img src="assets/img/acervo-brouwer.jpg" width="726" height="1000" loading="lazy" decoding="async"
+                   alt="Retrato pintado do matemático Luitzen Brouwer com o diagrama do teorema do ponto fixo"></div>
+            </figure>
+            <div class="u-plaque">
+              <strong>L. E. J. Brouwer</strong>
+              <span data-tex="\exists\, x^* : f(x^*) = x^*">∃ x* : f(x*) = x*</span>
+              <span>Teorema do ponto fixo</span>
+            </div>
+          </div>
+
+          <div class="acervo-item u-reveal" data-reveal="scale">
+            <figure class="u-frame" data-lightbox="assets/img/acervo-fisher.jpg"
+                    data-title="Ronald A. Fisher"
+                    data-desc="Fundador da estatística moderna: delineamento de experimentos, análise de variância e o teste de hipóteses.">
+              <div class="u-photo"><img src="assets/img/acervo-fisher.jpg" width="724" height="1000" loading="lazy" decoding="async"
+                   alt="Retrato pintado do estatístico Ronald Fisher ao lado de um quadro com sua fórmula"></div>
+            </figure>
+            <div class="u-plaque">
+              <strong>Ronald A. Fisher</strong>
+              <span data-tex="F=\frac{\sigma_1^2}{\sigma_2^2}">F = s1² / s2²</span>
+              <span>Análise de variância</span>
+            </div>
+          </div>
+
+          <div class="acervo-item u-reveal" data-reveal="scale">
+            <figure class="u-frame" data-lightbox="assets/img/acervo-mahalanobis.jpg"
+                    data-title="Prasanta C. Mahalanobis"
+                    data-desc="A distância que mede quantos desvios padrão separam um ponto do centro de uma nuvem de dados — base de classificadores.">
+              <div class="u-photo"><img src="assets/img/acervo-mahalanobis.jpg" width="722" height="1000" loading="lazy" decoding="async"
+                   alt="Retrato pintado do estatístico Prasanta Mahalanobis segurando um quadro com a fórmula da distância de Mahalanobis"></div>
+            </figure>
+            <div class="u-plaque">
+              <strong>P. C. Mahalanobis</strong>
+              <span data-tex="D^2=(x-\mu)^{\!\top}\Sigma^{-1}(x-\mu)">D² = (x−µ)ᵀ Σ⁻¹ (x−µ)</span>
+              <span>Distância estatística</span>
+            </div>
+          </div>
+
+          <div class="acervo-item u-reveal" data-reveal="scale">
+            <figure class="u-frame" data-lightbox="assets/img/acervo-pitts-mcculloch.jpg"
+                    data-title="Pitts & McCulloch"
+                    data-desc="O primeiro modelo matemático de neurônio, de 1943 — a semente de toda a inteligência artificial que veio depois.">
+              <div class="u-photo"><img src="assets/img/acervo-pitts-mcculloch.jpg" width="843" height="1000" loading="lazy" decoding="async"
+                   alt="Retrato pintado de Walter Pitts e Warren McCulloch com as palavras neurônio, matemática e memória"></div>
+            </figure>
+            <div class="u-plaque">
+              <strong>Pitts &amp; McCulloch</strong>
+              <span data-tex="y=\varphi\!\left(\textstyle\sum_i w_i x_i + b\right)">y = φ(Σ wᵢxᵢ + b)</span>
+              <span>Neurônio artificial</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CURSOS ONLINE ===================== -->
+    <section id="online" class="section-pad greek-border-top">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Plataforma digital</span>
+          <h2 class="section-title">Cursos online Prandiano</h2>
+          <p class="section-desc">
+            Estude, pratique, discuta e se aprofunde em uma plataforma que respira matemática.
+            Matrículas abertas em três cursos.
+          </p>
+        </div>
+
+        <div class="online-cards-grid u-stagger">
+          <article class="course-card u-reveal u-tilt" data-tilt="3">
+            <div class="course-cover course-cover--navy">
+              <img src="assets/img/experimento-balanca-algebra.jpg" width="1400" height="1133" loading="lazy" decoding="async"
+                   alt="Balança de dois pratos equilibrando a equação x mais 2 igual a 5">
+              <span class="course-cover-formula" data-tex="(a+b)^2=a^2+2ab+b^2">(a+b)² = a²+2ab+b²</span>
+              <span class="course-cover-tag">PRAXIS</span>
+            </div>
+            <div class="course-body">
+              <span class="course-badge badge-praxis">Matemática básica</span>
+              <p>
+                Curso de Matemática Básica da Prandiano. Reconstrua a base e o raciocínio lógico
+                com profundidade — o alicerce de tudo que vem depois.
+              </p>
+              <div class="course-meta">
+                <span><i class="fas fa-pen-ruler" aria-hidden="true"></i>+70 exercícios resolvidos</span>
+                <span><i class="fas fa-certificate" aria-hidden="true"></i>Certificado de 35h</span>
+              </div>
+              <div class="course-spacer"></div>
+              <a href="praxis.html" class="course-link-btn">
+                Conhecer o PRAXIS <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="course-card u-reveal u-tilt" data-tilt="3">
+            <div class="course-cover course-cover--green">
+              <img src="assets/img/ricieri-ita-lousa.jpg" width="632" height="747" loading="lazy" decoding="async"
+                   alt="Lousa coberta de equações de cálculo vetorial">
+              <span class="course-cover-formula" data-tex="\int_a^b f(x)\,dx = F(b)-F(a)">∫ₐᵇ f(x)dx = F(b) − F(a)</span>
+              <span class="course-cover-tag">P(−1)</span>
+            </div>
+            <div class="course-body">
+              <span class="course-badge badge-p1">Cálculo diferencial</span>
+              <p>
+                Curso de exercícios de limites, derivadas e integrais. Prática focada na resolução
+                rigorosa de problemas — cálculo compreendido, não decorado.
+              </p>
+              <div class="course-meta">
+                <span><i class="fas fa-pen-ruler" aria-hidden="true"></i>+100 exercícios resolvidos</span>
+                <span><i class="fas fa-calendar-check" aria-hidden="true"></i>1 ano de acesso</span>
+              </div>
+              <div class="course-spacer"></div>
+              <a href="p-1.html" class="course-link-btn">
+                Conhecer o P(−1) <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="course-card u-reveal u-tilt" data-tilt="3">
+            <div class="course-cover course-cover--crimson">
+              <img src="assets/img/ricieri-turbina-chama.jpg" width="1400" height="1050" loading="lazy" decoding="async"
+                   alt="Prof. Ricieri diante de uma turbina em funcionamento com chama">
+              <span class="course-cover-formula" data-tex="\sin^2\theta+\cos^2\theta=1">sin²θ + cos²θ = 1</span>
+              <span class="course-cover-tag">Trigolog</span>
+            </div>
+            <div class="course-body">
+              <span class="course-badge badge-trigolog">Trigonometria &amp; logaritmo</span>
+              <p>
+                Curso de Trigonometria e Logaritmo. Compreenda relações circulares, funções
+                periódicas e escalas exponenciais — a geometria das ondas e das espirais.
+              </p>
+              <div class="course-meta">
+                <span><i class="fas fa-pen-ruler" aria-hidden="true"></i>+80 exercícios resolvidos</span>
+                <span><i class="fas fa-calendar-check" aria-hidden="true"></i>1 ano de acesso</span>
+              </div>
+              <div class="course-spacer"></div>
+              <a href="trigolog.html" class="course-link-btn">
+                Conhecer o Trigolog <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="u-center u-mt4 u-reveal">
+          <img src="assets/img/selo-100-aulas.png" width="500" height="500" loading="lazy" decoding="async"
+               alt="Selo de curso com mais de 100 aulas" style="width:88px;height:88px;margin:0 auto 0.75rem;">
+          <p style="font-size:0.9rem;color:var(--text-muted);font-weight:600;">
+            Curso Prandiano — excelência no ensino de exatas
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LABORATÓRIO DE CURVAS ===================== -->
+    <section id="laboratorio" class="section-pad u-chalk" aria-labelledby="lab-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Laboratório geométrico</span>
+          <h2 class="section-title u-reveal u-sweep" id="lab-title">As curvas que sintetizam a natureza</h2>
+          <p class="section-desc u-reveal" style="--u-delay:120ms">
+            Espirais, catenárias, ciclóides e a curva do desvio padrão. Escolha uma curva e veja
+            a equação que a governa sendo traçada.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="canvas-container u-reveal" data-reveal="scale">
+            <canvas id="mathCanvas" role="img"
+                    aria-label="Visualização animada da curva matemática selecionada"></canvas>
+          </div>
+
+          <aside class="lab-panel u-reveal" data-reveal="right" style="--u-delay:120ms">
+            <h3><i class="fas fa-square-root-variable" style="color:var(--accent-saffron);" aria-hidden="true"></i> Equação</h3>
+            <div class="lab-equation" id="labEquation" aria-live="polite"></div>
+            <p class="lab-note" id="labNote"></p>
+            <a href="matematica.html" class="btn-primary btn-on-dark btn-wide u-glow">
+              <i class="fas fa-book-open" aria-hidden="true"></i> Ver o curso presencial
+            </a>
+          </aside>
+        </div>
+
+        <div class="canvas-controls" role="group" aria-label="Escolha da curva">
+          <button class="btn-canvas active" data-mode="spiral" aria-pressed="true">Espiral de Arquimedes</button>
+          <button class="btn-canvas" data-mode="golden" aria-pressed="false">Espiral áurea Φ</button>
+          <button class="btn-canvas" data-mode="cycloid" aria-pressed="false">Ciclóide</button>
+          <button class="btn-canvas" data-mode="catenary" aria-pressed="false">Catenária</button>
+          <button class="btn-canvas" data-mode="lissajous" aria-pressed="false">Lissajous</button>
+          <button class="btn-canvas" data-mode="gauss" aria-pressed="false">Distribuição normal</button>
+          <button class="btn-canvas" data-mode="fibonacci" aria-pressed="false">Fibonacci</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DEPOIMENTOS ===================== -->
+    <section class="section-pad-sm greek-border-top">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Quem já fez o curso</span>
+          <h2 class="section-title">O que dizem os alunos</h2>
+        </div>
+        <figure class="testimonial-shot u-reveal" data-reveal="scale"
+                data-lightbox="assets/img/depoimentos-alunos.jpg"
+                data-title="Depoimentos de alunos"
+                data-desc="Painel de depoimentos publicado pelo Curso Prandiano com relatos de alunos que concluíram os cursos.">
+          <div class="u-photo" style="border:1px solid var(--glass-border);">
+            <img src="assets/img/depoimentos-alunos.jpg" width="1500" height="842" loading="lazy" decoding="async"
+                 alt="Painel com depoimentos de cinco alunos que concluíram os cursos da Prandiano">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== MANIFESTO ===================== -->
+    <section id="matematica-texto" class="content-section greek-border-top">
+      <div class="container">
+        <div class="content-block u-reveal">
+          <div class="split-block">
+            <div>
+              <span class="greek-subtitle">Acervo e filosofia</span>
+              <h2>Matemática Aplicada</h2>
+
+              <p>
+                Espirais, catenárias, hélices cilíndricas, ciclóides, cardióides, pentágonos,
+                hexágonos etc. que sintetizam a natureza constituem a matéria-prima transformada
+                em produtos e ideias pelos profissionais das Exatas.
+              </p>
+              <p>
+                Inúmeros resultados relativos à aplicação da Matemática podem ser verificados com o
+                acervo do <strong>Museu Prandiano</strong>, permitindo que o aluno-visitante veja o
+                significado maior do verbo “matematizar” ligado diretamente à economia do país e ao
+                seu cotidiano. O visitante do <strong>Museu</strong> e o aluno do
+                <strong>Curso Prandiano</strong> entendem, por meio das consultorias feitas pelo
+                professor Ricieri que viraram experimentos, para que serve esta coisa toda ensinada
+                nas escolas e universidades.
+              </p>
+              <p>
+                Tempo houve na Matemática em que seu ensino dispensava a equipolência entre seus
+                textos e o cotidiano do aprendiz, resultando, quase sempre, em um fracasso
+                educacional resumido em alunos desmotivados e professores frustrados. Esse tipo de
+                ensino, alicerçado em currículos retrógrados impostos por burocratas, engessou a
+                criatividade do professor e arruinou as Exatas.
+              </p>
+              <p>
+                Associar matrizes à minimização de retalhos no corte de tecidos ou relacionar a
+                sequência de Fibonacci à maximização no número de caixas paletizadas, seguidos das
+                aplicações dos polinômios coloridos no plantio das lavouras, é entender que é
+                chegada a hora do professor de Geografia discutir política, do professor de
+                Português relacionar a língua ao mecanismo de dominação, do professor de Biologia
+                associar esquistossomose ao saneamento básico — ou seja, de aplicarmos o
+                conhecimento à vida.
+              </p>
+              <p>
+                A geometria do corte transversal de uma carambola ou de um mamão teria algo a ver
+                com a forma da estrela-do-mar? Entender o porquê do formato do ovo, da carapaça da
+                tartaruga ou da casa do João-de-barro permite projetar com inteligência, por
+                exemplo, iogurtes, capacetes, bombons, recipientes tipo spray e garrafas de vinho.
+                As perguntas feitas para se compreender a mecânica do mundo são reveladas nas leis
+                da natureza e podem ser transformadas em aplicações úteis. Não seria interessante
+                que a Matemática servisse ao projeto de camisas, sapatos, joias, ração de custo
+                mínimo, absorventes eficientes, remédios, aerodinâmica de carros? E mais, que se
+                debruçasse sobre o problema do trânsito nas grandes cidades, na economia de
+                matéria-prima, na preservação (eficiente) do nosso meio ambiente?
+              </p>
+              <p>
+                Todos esses são elementos que, para serem finalizados com inteligência, carecem de
+                funções, limites, logaritmos, derivadas, integrais, matrizes, vetores,
+                trigonometria, desvio padrão…
+              </p>
+
+              <blockquote class="manifesto-quote">
+                Essas e outras respostas, que estão nas ruas, nos produtos industrializados, nos
+                papiros egípcios, nas pedras maias, nos centros de pesquisa, nas universidades, na
+                espiral do náutilo, no cacho de uva, no voo de um pássaro, em nosso cérebro…
+                estão também no Curso Prandiano, e conhecê-las é entender a Matemática,
+                aplicá-la à vida e tomar gosto por ela.
+              </blockquote>
+            </div>
+
+            <div class="split-block-media">
+              <figure class="u-frame u-frame--mat u-mb2" data-lightbox="assets/img/cartaz-matematica-aplicada-vida.jpg"
+                      data-title="Matemática Aplicada à Vida"
+                      data-desc="Capa do material oficial do curso do Prof. Aguinaldo Prandini Ricieri.">
+                <img src="assets/img/cartaz-matematica-aplicada-vida.jpg" width="684" height="1000" loading="lazy" decoding="async"
+                     alt="Capa do material do curso Prandiano Matemática Aplicada à Vida, do Prof. Aguinaldo Prandini Ricieri">
+              </figure>
+
+              <figure class="u-frame u-frame--mat" data-lightbox="assets/img/texto-sobre-matematica-aplicada.jpg"
+                      data-title="Sobre Matemática Aplicada"
+                      data-desc="Página do folheto institucional em que o Prof. Ricieri apresenta a proposta do curso.">
+                <img src="assets/img/texto-sobre-matematica-aplicada.jpg" width="792" height="1100" loading="lazy" decoding="async"
+                     alt="Página impressa do folheto institucional com o texto Sobre Matemática Aplicada">
+              </figure>
+              <div class="u-plaque">
+                <strong>Material original</strong>
+                <span>Clique para ler ampliado</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-logo">
+            <img src="assets/img/logo-prandiano.jpg" width="262" height="259" loading="lazy"
+                 alt="Logomarca do Prandiano Museu da Matemática">
+            <h2>PRANDIANO<span>Museu da Matemática</span></h2>
+          </div>
+          <p>
+            Primeiro Museu de Matemática da América Latina. Instituição de ensino e pesquisa em
+            Matemática Aplicada e Estatística, fundada pelo Prof. Aguinaldo Prandini Ricieri.
+          </p>
+          <div class="social-links">
+            <a href="http://www.facebook.com/prandiano" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Facebook do Prandiano">
+              <i class="fab fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.youtube.com/prandianomuseudamatematica" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="YouTube do Prandiano">
+              <i class="fab fa-youtube" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.instagram.com/prandiano/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram do Prandiano">
+              <i class="fab fa-instagram" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <nav class="footer-nav" aria-label="Navegação do rodapé">
+          <h4>Navegação</h4>
+          <ul class="footer-nav-list">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="matematica.html">Matemática Aplicada</a></li>
+            <li><a href="estatistica.html">Estatística</a></li>
+            <li><a href="presenciais.html">Cursos presenciais</a></li>
+            <li><a href="online.html">Cursos Online</a></li>
+            <li><a href="ricieri.html">Prof. Ricieri</a></li>
+            <li><a href="museu.html">O Museu</a></li>
+            <li><a href="acervo.html">O Acervo</a></li>
+            <li><a href="midia.html">Na Mídia</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-contact">
+          <h4>Contato &amp; localização</h4>
+          <div class="contact-detail-item">
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <div>
+              <a href="https://www.google.com.br/maps/place/Prandiano+Museu+da+Matemática/@-23.5806057,-46.6375892,17z/data=!3m1!4b1!4m5!3m4!1s0x94ce5983eaab4b25:0xd0c5beaef1ada09d!8m2!3d-23.5806057!4d-46.6354005" target="_blank" rel="noopener noreferrer">
+                Rua Gaspar Lourenço, 64 — Vila Mariana
+              </a>
+              <br><small>Próximo ao Metrô Ana Rosa · São Paulo (SP)</small>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <div><a href="mailto:contato@prandiano.com.br">contato@prandiano.com.br</a></div>
+          </div>
+          <div class="contact-detail-item">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            <div>
+              <a href="https://wa.me/5511963354224" target="_blank" rel="noopener noreferrer" class="is-gold">(11) 96335-4224</a>
+              <br><small>Agendamento das palestras</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span data-year>2026</span> Prandiano Museu da Matemática. Todos os direitos reservados.</p>
+        <p><span data-tex="\varphi=\frac{1+\sqrt5}{2}\approx 1{,}618">φ = (1+√5)/2 ≈ 1,618</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5511963354224" target="_blank" rel="noopener noreferrer"
+     class="floating-whatsapp" aria-label="Falar pelo WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+  </a>
+
+</body>
+</html>

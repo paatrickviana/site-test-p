@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blockchain de Lousa | Curso presencial no Museu da Matemática Prandiano</title>
+  <meta name="description" content="Curso presencial de Blockchain do Prof. Ricieri (ITA): a matemática do subfatorial, da aritmética modular, das curvas elípticas e do SHA-256, deduzida na lousa.">
+  <meta name="theme-color" content="#F2ECDD">
+  <meta name="author" content="Prandiano Museu da Matemática">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Prandiano Museu da Matemática">
+  <meta property="og:title" content="Blockchain de Lousa | Curso presencial no Museu da Matemática Prandiano">
+  <meta property="og:description" content="Curso presencial de Blockchain do Prof. Ricieri (ITA): a matemática do subfatorial, da aritmética modular, das curvas elípticas e do SHA-256, deduzida na lousa.">
+  <meta property="og:image" content="assets/acervo/grande/blockchain/blockchain-01-curso-blockchain-2026-jpg.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/logo-prandiano.jpg">
+  <link rel="apple-touch-icon" href="assets/img/logo-prandiano.jpg">
+
+  <script>document.documentElement.classList.add('u-js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/css/unlumen.css">
+  <link rel="stylesheet" href="assets/css/acervo.css">
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+  <script defer src="assets/js/agenda.js"></script>
+  <script defer src="assets/js/acervo.js"></script>
+  <script defer src="assets/js/unlumen.js"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <div class="u-progress" aria-hidden="true"><i></i></div>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Prandiano Museu da Matemática — página inicial">
+        <img src="assets/img/logo-prandiano.jpg" width="262" height="259" alt="Logomarca do Prandiano Museu da Matemática">
+        <div class="brand-text">
+          <h1>PRANDIANO</h1>
+          <span>Museu da Matemática</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="matematica.html">Matemática Aplicada</a></li>
+          <li><a href="estatistica.html">Estatística</a></li>
+          <li><a href="online.html">Online</a></li>
+          <li><a href="ricieri.html">Prof. Ricieri</a></li>
+          <li><a href="museu.html">Museu</a></li>
+          <li><a href="midia.html">Na Mídia</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/5511963354224" target="_blank" rel="noopener noreferrer" class="btn-contact-header u-glow">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> <span>Fale Conosco</span>
+        </a>
+        <button class="nav-toggle" aria-label="Abrir menu de navegação">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <section class="page-hero page-hero--photo" style="--hero-photo:url('assets/acervo/grande/blockchain/blockchain-01-curso-blockchain-2026-jpg.jpg')">
+      <div class="container">
+        <nav class="crumbs" aria-label="Trilha de navega&ccedil;&atilde;o">
+          <a href="index.html">In&iacute;cio</a>
+          <span aria-hidden="true">/</span>
+          <a href="presenciais.html">Presenciais</a>
+          <span aria-hidden="true">/</span>
+          <span>Blockchain</span>
+        </nav>
+        <span class="greek-subtitle">Curso presencial de lousa &middot; S&atilde;o Paulo</span>
+        <h1 class="u-reveal">Blockchain de Lousa</h1>
+        <p class="u-reveal" style="--u-delay:120ms">
+          Explore a matem&aacute;tica especial do Blockchain &mdash; do subfatorial ao SHA-256,
+          deduzidos passo a passo.
+        </p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <div class="content-block u-reveal">
+          <div class="split-block">
+            <div>
+              <span class="greek-subtitle">Prof. Ricieri (ITA)</span>
+              <h2>Sobre o curso</h2>
+              <p>O Curso Blockchain (de lousa) do Museu da Matemática Prandiano, desenvolvido pelo professor Ricieri (ITA), reúne os diversos blocos de Matemática inerentes ao tema, dando forma a um conteúdo entrelaçado, didaticamente único, aplicado à descentralização, rastreabilidade, transparência, imutabilidade e segurança de registros comerciais, industriais, bancários, governamentais, científicos e pessoais.</p>
+              <h3>Para quem &eacute;</h3>
+              <p>Formados, professores e alunos de Engenharia, Física, Matemática, Computação, Administração, Tecnologia, Medicina, Técnico, Economia e profissionais interessados.</p>
+            </div>
+
+            <div class="split-block-media">
+              <figure class="u-frame u-frame--mat u-mb2"
+                      data-lightbox="assets/acervo/grande/blockchain/blockchain-01-curso-blockchain-2026-jpg.jpg"
+                      data-title="Curso Blockchain de Lousa"
+                      data-desc="Cartaz do Curso Prandiano de Blockchain (de lousa).">
+                <img src="assets/acervo/mini/blockchain/blockchain-01-curso-blockchain-2026-jpg.jpg" loading="lazy" decoding="async"
+                     alt="Cartaz do Curso de Blockchain do Museu da Matem&aacute;tica Prandiano">
+              </figure>
+              <div class="u-plaque">
+                <strong>Curso de lousa</strong>
+                <span>Dezessete m&oacute;dulos encadeados</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad u-chalk" aria-labelledby="bc-aplic">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Para que serve</span>
+          <h2 class="section-title u-reveal u-sweep" id="bc-aplic">Algumas aplica&ccedil;&otilde;es do Blockchain</h2>
+        </div>
+        <div class="ementa u-stagger">
+        <article class="ementa-modulo ementa-modulo--larga u-reveal">
+          <ul class="ementa-colunas">
+            <li>Produção de criptomoedas como Bitcoin, Iota, Ethereum, Cardano...</li>
+            <li>Movimentação de criptoativos entre pessoas, empresas, instituições sem a intermediação de terceiros e também sem o pagamento de tributos.</li>
+            <li>Eliminação do sistema bancário mundial privado ou governamental.</li>
+            <li>Registro imprescindível de documentos gerais como propriedades, títulos...</li>
+            <li>Sistema de pagamentos e recebimentos monetários incorruptíveis.</li>
+            <li>Cibersegurança ou proteção de dados contra ciberpiratas ou equívocos.</li>
+            <li>Copyright ou direitos autorais de livros, textos, discursos, perfumes...</li>
+            <li>Banco de dados de veículos autônomos protegido por criptografia.</li>
+            <li>Tokens não Fungíveis, Coisas Únicas ou NFTs; registro, venda e compra de obra de arte concebidas em ambientes virtuais para inúmeras aplicações.</li>
+            <li>Memoriais descritivos da execução de projetos de edifícios, usinas nucleares, submarinos, aviões, redes de computação, satélites, máquinas...</li>
+            <li>Registros trabalhistas distribuídos entre todos os colaboradores de uma empresa com as devidas validações e remunerações com criptomoedas.</li>
+            <li>Urnas de votações relacionadas a países democráticos, empresas...</li>
+            <li>Balanços honestos on-line de companhias da classe S. A, disponibilizados segundo a segundo para todos os sócios da empresa ou interessados.</li>
+            <li>Certificação infinita e confiável de Informações distribuídas P2P.</li>
+            <li>Rastreamento de produtos, serviços, movimentos e de ordens ponto a ponto.</li>
+            <li>Uso militar associado ao clássico: “não ser abatido pelo fogo amigo”.</li>
+            <li>Aplicação em games ou controle fino dos seus elementos iterativos.</li>
+            <li>Contrato Inteligente (Smart Contract) com execução automática, verificação computacional on-line dos termos previamente acordados entre as partes.</li>
+            <li>Entrada de avatares nos multiversos sem nenhuma identificação ou referência com o universo físico; navegação ou movimentação dita anônima.</li>
+            <li>Rede de produtos/software/otimizadores ou legos computacionais avulsos gerados como Proof of Work e repassados para os usuários do Blockchain.</li>
+            <li>Eliminação de bandeiras, governos, geografias, autoridades, ideologias...</li>
+          </ul>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad u-chalk u-chalk--navy" aria-labelledby="bc-ementa">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Conte&uacute;do</span>
+          <h2 class="section-title u-reveal u-sweep" id="bc-ementa">A ementa inteira</h2>
+          <p class="section-desc u-reveal" style="--u-delay:120ms">
+            Dezessete m&oacute;dulos, como publicados pelo museu.
+          </p>
+        </div>
+        <div class="ementa u-stagger">
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">01</span>
+          <h3>Immutable Data</h3>
+          <ul>
+            <li>Data Peer-to-Peer</li>
+            <li>Protocolo Ubíquo</li>
+            <li>Ligações Empoderadas de Blocos</li>
+            <li>Teorema da Integridade de Blocos</li>
+            <li>Retângulo Verificador de Caracteres</li>
+            <li>Soma Boosting</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">02</span>
+          <h3>Número de Desarranjos</h3>
+          <ul>
+            <li>Subfatorial</li>
+            <li>Arranjos × Desarranjos</li>
+            <li>Coalescência simbólica</li>
+            <li>Porcentagens subfatoriais</li>
+            <li>Limite do subfatorial</li>
+            <li>Hash função resumo</li>
+            <li>Adjuntório do blockchain</li>
+            <li>Linked data</li>
+            <li>Montagem da Tree</li>
+            <li>Árvore Hashiada</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">03</span>
+          <h3>Duplo Fatorial</h3>
+          <ul>
+            <li>Função Integral Alfa</li>
+            <li>Valência Alfa</li>
+            <li>Deixis am Phantasma</li>
+            <li>Deixis ad Oculus</li>
+            <li>Combinatória Enumerativa</li>
+            <li>Decomposição dos Alfas em Primos</li>
+            <li>Fundamentação do NONCE</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">04</span>
+          <h3>Hash-HEX</h3>
+          <ul>
+            <li>Quintessência de Bases</li>
+            <li>Conversões de Sistemas de Numeração</li>
+            <li>Sistema Hexadecimal</li>
+            <li>Basis Veritas Rei</li>
+            <li>Basis Veritas Intellectus</li>
+            <li>Computação ab Ubíqua</li>
+            <li>Hash of Current Block</li>
+            <li>Blocos Interligados por Hash</li>
+            <li>Wallets</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">05</span>
+          <h3>Árvore Merkle</h3>
+          <ul>
+
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">06</span>
+          <h3>Aritmética Modular</h3>
+          <ul>
+            <li>Digital Signature</li>
+            <li>Tráfego de Informações MOD</li>
+            <li>Res a quo, operador MOD</li>
+            <li>Res ad Quem, operador MOD</li>
+            <li>Perceptos modulares</li>
+            <li>De multiplicatio Proprietate</li>
+            <li>De Exponenti Proprietate</li>
+            <li>De Summa Proprietate</li>
+            <li>De Subtractio Proprietate</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">07</span>
+          <h3>Document Blocks</h3>
+          <ul>
+            <li>Operador Divisivo mod 11</li>
+            <li>Algoritmo de Luhn</li>
+            <li>Public key, mod</li>
+            <li>Diffie-Hellman</li>
+            <li>Troca de Informações</li>
+            <li>Circularidade Modular</li>
+            <li>Rolling Hash, hiperfatorial</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">08</span>
+          <h3>Coprimos</h3>
+          <ul>
+            <li>Função Totiente</li>
+            <li>Função Fracional</li>
+            <li>Teoremas Associados</li>
+            <li>Propriedades Associadas</li>
+            <li>Construção Fracional de Farey</li>
+            <li>Função Piso</li>
+            <li>Função Teto</li>
+            <li>Cadeia de Blocos de Dados</li>
+            <li>Inversos Modulares</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">09</span>
+          <h3>Criptografia RSA</h3>
+          <ul>
+            <li>Modular Congruence</li>
+            <li>Mensagens Criptografadas</li>
+            <li>Limitações do RSA</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">10</span>
+          <h3>Função Divisor</h3>
+          <ul>
+            <li>Teorema Particional</li>
+            <li>Ramanujan Function</li>
+            <li>Tabela dos Alfas</li>
+            <li>Divisores de Números</li>
+            <li>Decomposição de Números em Primos</li>
+            <li>Limite da Soma dos primos</li>
+            <li>Crivo de Eratóstenes</li>
+            <li>Fatoração de Shor</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">11</span>
+          <h3>Primalidades</h3>
+          <ul>
+            <li>Diagonal de Euler</li>
+            <li>Espiral de Ulam</li>
+            <li>Teorema de Emmanuel</li>
+            <li>Produtória dos Mods</li>
+            <li>Numeropsia</li>
+            <li>Emmanuel com Ramanujan</li>
+            <li>Irredutibilidade do Teorema E</li>
+            <li>Polinômios Ciclotônicos</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">12</span>
+          <h3>Criptografia ECDH</h3>
+          <ul>
+            <li>Curva Elíptica</li>
+            <li>Percepto de Diffie-Hellman</li>
+            <li>Point Addition (P ≠ Q)</li>
+            <li>Point Doubling (P = Q)</li>
+            <li>Algebrização dos Pontos Elípticos</li>
+            <li>Reta Secante / Addition</li>
+            <li>Reta Tangente / Doubling</li>
+            <li>Função Elíptica Geradora</li>
+            <li>Troca de Chaves</li>
+            <li>Public Key</li>
+            <li>Protocolo Bitcoin</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">13</span>
+          <h3>Blum–Blum–Shub</h3>
+          <ul>
+            <li>Pseudo Random Numbers</li>
+            <li>B, X, MOD, Generator</li>
+            <li>Iterações de classe BBS</li>
+            <li>Valores Pseudoaleatórios</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">14</span>
+          <h3>Fundamentos do SHA-256</h3>
+          <ul>
+            <li>Hash Bijetora</li>
+            <li>Latência da Mineração</li>
+            <li>AND, OR, XOR, RR, RS</li>
+            <li>Operadores e Operações</li>
+            <li>Right and Shift</li>
+            <li>Livro - Razão</li>
+            <li>Tabela ASCII</li>
+            <li>Percepto Hash</li>
+            <li>Frações das Raízes Cúbicas</li>
+            <li>Frações das Raízes Quadradas</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">15</span>
+          <h3>Elementos do SHA-256</h3>
+          <ul>
+            <li>Working Variables - W</li>
+            <li>Temporary Words - temp</li>
+            <li>Choice of Compression - Ch</li>
+            <li>Major / leading - Maj</li>
+            <li>Infiltration – S</li>
+            <li>Summation Function Operation</li>
+            <li>Choice Function Operation</li>
+            <li>Major Function Operation</li>
+            <li>Seep Function Operation</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">16</span>
+          <h3>Função Esponja</h3>
+          <ul>
+            <li>Fase: Hello Museu</li>
+            <li>Etapa de Absorção</li>
+            <li>Etapa de Esmagamento</li>
+            <li>Massage Padding</li>
+            <li>Preenchendo o bloco de 512 bits</li>
+            <li>Sawtooth Function</li>
+            <li>Constantes de Esmagamento</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">17</span>
+          <h3>Rotina Blockchain</h3>
+          <ul>
+            <li>Mineração Manual</li>
+            <li>Texto codificado com o SHA-256</li>
+            <li>Parte por Parte</li>
+            <li>Bloco por Bloco</li>
+            <li>Etapa por Etapa</li>
+          </ul>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section greek-border-top" aria-labelledby="curso-turma">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Pr&oacute;xima turma</span>
+          <h2 class="section-title u-reveal u-sweep" id="curso-turma">Datas, pre&ccedil;o e matr&iacute;cula</h2>
+          <p class="section-desc u-reveal" style="--u-delay:120ms" data-agenda="curso-aulas" data-curso="blockchain"></p>
+        </div>
+
+        <div class="split-block">
+          <div>
+            <h3>Calend&aacute;rio das aulas</h3>
+            <div data-agenda="curso-datas" data-curso="blockchain"></div>
+            <noscript>
+              <p>Confirme as datas da pr&oacute;xima turma pelo WhatsApp (11) 96335-4224.</p>
+            </noscript>
+          </div>
+
+          <div class="curso-preco">
+            <h3>Investimento</h3>
+            <p class="curso-preco-valor" data-agenda="curso-preco" data-curso="blockchain"></p>
+            <p class="curso-preco-nota" data-agenda="curso-parcelas" data-curso="blockchain"></p>
+            <p class="curso-preco-onde">
+              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+              No pr&oacute;prio museu &mdash; Rua Gaspar Louren&ccedil;o, 64, Vila Mariana,
+              a poucos minutos do Metr&ocirc; Ana Rosa.
+            </p>
+            <a href="https://wa.me/5511963354224?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20Curso%20Prandiano%20de%20Blockchain%20(de%20lousa)."
+               target="_blank" rel="noopener noreferrer" class="btn-primary btn-wide u-glow u-mt2">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> Falar sobre o Blockchain
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section-pad" aria-labelledby="curso-material" data-acervo-sala>
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Amostras do acervo</span>
+          <h2 class="section-title u-reveal u-sweep" id="curso-material">O material das aulas</h2>
+          <p class="section-desc u-reveal" style="--u-delay:120ms">Amostras do conteúdo do Curso Prandiano de Blockchain, incluindo os matemáticos homenageados no curso. Clique em qualquer imagem para ampliar.</p>
+        </div>
+
+        <div class="sala-barra">
+          <p class="sala-conta" data-acervo-conta><b>25</b>peças</p>
+          <label class="sala-busca">
+            <span class="sala-busca-rotulo">Buscar no material deste curso</span>
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <input type="search" data-acervo-busca placeholder="Buscar&hellip;"
+                   autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+
+        <div class="parede u-stagger">
+          <figure class="peca u-reveal" data-nome="Curso blockchain 2026.JPG">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-01-curso-blockchain-2026-jpg.jpg"
+                  data-title="Curso blockchain 2026.JPG" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-01-curso-blockchain-2026-jpg.jpg" loading="lazy" decoding="async"
+                   alt="Curso blockchain 2026.JPG">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 001</span>
+              <span class="peca-nome">Curso blockchain 2026.JPG</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Lousa 2">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-02.png"
+                  data-title="Lousa 2" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-02.png" loading="lazy" decoding="async"
+                   alt="Lousa 2">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 002</span>
+              <span class="peca-nome">Lousa 2</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Lousa 3">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-03.png"
+                  data-title="Lousa 3" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-03.png" loading="lazy" decoding="async"
+                   alt="Lousa 3">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 003</span>
+              <span class="peca-nome">Lousa 3</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Lousa 4">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-04.png"
+                  data-title="Lousa 4" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-04.png" loading="lazy" decoding="async"
+                   alt="Lousa 4">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 004</span>
+              <span class="peca-nome">Lousa 4</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-05-material-do-curso-de-blockchain-do-museu-da-matemati.jpg"
+                  data-title="Material do Curso de Blockchain do Museu da Matemática Prandiano" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-05-material-do-curso-de-blockchain-do-museu-da-matemati.jpg" loading="lazy" decoding="async"
+                   alt="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 005</span>
+              <span class="peca-nome">Material do Curso de Blockchain do Museu da Matemática Prandiano</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-06-material-do-curso-de-blockchain-do-museu-da-matemati.jpg"
+                  data-title="Material do Curso de Blockchain do Museu da Matemática Prandiano" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-06-material-do-curso-de-blockchain-do-museu-da-matemati.jpg" loading="lazy" decoding="async"
+                   alt="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 006</span>
+              <span class="peca-nome">Material do Curso de Blockchain do Museu da Matemática Prandiano</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Material do Curso de Blockchain do Museu da Matemática Prandiano: Função Hash">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-07-material-do-curso-de-blockchain-do-museu-da-matemati.jpg"
+                  data-title="Material do Curso de Blockchain do Museu da Matemática Prandiano: Função Hash" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-07-material-do-curso-de-blockchain-do-museu-da-matemati.jpg" loading="lazy" decoding="async"
+                   alt="Material do Curso de Blockchain do Museu da Matemática Prandiano: Função Hash">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 007</span>
+              <span class="peca-nome">Material do Curso de Blockchain do Museu da Matemática Prandiano: Função Hash</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-08-material-do-curso-de-blockchain-do-museu-da-matemati.jpg"
+                  data-title="Material do Curso de Blockchain do Museu da Matemática Prandiano" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-08-material-do-curso-de-blockchain-do-museu-da-matemati.jpg" loading="lazy" decoding="async"
+                   alt="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 008</span>
+              <span class="peca-nome">Material do Curso de Blockchain do Museu da Matemática Prandiano</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-09-material-do-curso-de-blockchain-do-museu-da-matemati.jpg"
+                  data-title="Material do Curso de Blockchain do Museu da Matemática Prandiano" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-09-material-do-curso-de-blockchain-do-museu-da-matemati.jpg" loading="lazy" decoding="async"
+                   alt="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 009</span>
+              <span class="peca-nome">Material do Curso de Blockchain do Museu da Matemática Prandiano</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-10-material-do-curso-de-blockchain-do-museu-da-matemati.jpg"
+                  data-title="Material do Curso de Blockchain do Museu da Matemática Prandiano" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-10-material-do-curso-de-blockchain-do-museu-da-matemati.jpg" loading="lazy" decoding="async"
+                   alt="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 010</span>
+              <span class="peca-nome">Material do Curso de Blockchain do Museu da Matemática Prandiano</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-11-material-do-curso-de-blockchain-do-museu-da-matemati.jpg"
+                  data-title="Material do Curso de Blockchain do Museu da Matemática Prandiano" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-11-material-do-curso-de-blockchain-do-museu-da-matemati.jpg" loading="lazy" decoding="async"
+                   alt="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 011</span>
+              <span class="peca-nome">Material do Curso de Blockchain do Museu da Matemática Prandiano</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-12-material-do-curso-de-blockchain-do-museu-da-matemati.jpg"
+                  data-title="Material do Curso de Blockchain do Museu da Matemática Prandiano" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-12-material-do-curso-de-blockchain-do-museu-da-matemati.jpg" loading="lazy" decoding="async"
+                   alt="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 012</span>
+              <span class="peca-nome">Material do Curso de Blockchain do Museu da Matemática Prandiano</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-13-material-do-curso-de-blockchain-do-museu-da-matemati.jpg"
+                  data-title="Material do Curso de Blockchain do Museu da Matemática Prandiano" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-13-material-do-curso-de-blockchain-do-museu-da-matemati.jpg" loading="lazy" decoding="async"
+                   alt="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 013</span>
+              <span class="peca-nome">Material do Curso de Blockchain do Museu da Matemática Prandiano</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-14-material-do-curso-de-blockchain-do-museu-da-matemati.jpg"
+                  data-title="Material do Curso de Blockchain do Museu da Matemática Prandiano" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-14-material-do-curso-de-blockchain-do-museu-da-matemati.jpg" loading="lazy" decoding="async"
+                   alt="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 014</span>
+              <span class="peca-nome">Material do Curso de Blockchain do Museu da Matemática Prandiano</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Material do Curso de Blockchain do Museu da Matemática Prandiano: Função Sigma">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-15-material-do-curso-de-blockchain-do-museu-da-matemati.jpg"
+                  data-title="Material do Curso de Blockchain do Museu da Matemática Prandiano: Função Sigma" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-15-material-do-curso-de-blockchain-do-museu-da-matemati.jpg" loading="lazy" decoding="async"
+                   alt="Material do Curso de Blockchain do Museu da Matemática Prandiano: Função Sigma">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 015</span>
+              <span class="peca-nome">Material do Curso de Blockchain do Museu da Matemática Prandiano: Função Sigma</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-16-material-do-curso-de-blockchain-do-museu-da-matemati.jpg"
+                  data-title="Material do Curso de Blockchain do Museu da Matemática Prandiano" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-16-material-do-curso-de-blockchain-do-museu-da-matemati.jpg" loading="lazy" decoding="async"
+                   alt="Material do Curso de Blockchain do Museu da Matemática Prandiano">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 016</span>
+              <span class="peca-nome">Material do Curso de Blockchain do Museu da Matemática Prandiano</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Lousa 17">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-17.jpg"
+                  data-title="Lousa 17" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-17.jpg" loading="lazy" decoding="async"
+                   alt="Lousa 17">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 017</span>
+              <span class="peca-nome">Lousa 17</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Lousa 18">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-18.jpg"
+                  data-title="Lousa 18" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-18.jpg" loading="lazy" decoding="async"
+                   alt="Lousa 18">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 018</span>
+              <span class="peca-nome">Lousa 18</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Lousa 19">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-19.jpg"
+                  data-title="Lousa 19" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-19.jpg" loading="lazy" decoding="async"
+                   alt="Lousa 19">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 019</span>
+              <span class="peca-nome">Lousa 19</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Lousa 20">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-20.jpg"
+                  data-title="Lousa 20" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-20.jpg" loading="lazy" decoding="async"
+                   alt="Lousa 20">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 020</span>
+              <span class="peca-nome">Lousa 20</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Lousa 21">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-21.jpg"
+                  data-title="Lousa 21" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-21.jpg" loading="lazy" decoding="async"
+                   alt="Lousa 21">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 021</span>
+              <span class="peca-nome">Lousa 21</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Lousa 22">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-22.jpg"
+                  data-title="Lousa 22" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-22.jpg" loading="lazy" decoding="async"
+                   alt="Lousa 22">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 022</span>
+              <span class="peca-nome">Lousa 22</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Lousa 23">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-23.jpg"
+                  data-title="Lousa 23" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-23.jpg" loading="lazy" decoding="async"
+                   alt="Lousa 23">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 023</span>
+              <span class="peca-nome">Lousa 23</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Lousa 24">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-24.jpg"
+                  data-title="Lousa 24" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-24.jpg" loading="lazy" decoding="async"
+                   alt="Lousa 24">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 024</span>
+              <span class="peca-nome">Lousa 24</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-nome="Lousa 25">
+            <span class="peca-moldura" data-lightbox="assets/acervo/grande/blockchain/blockchain-25.jpg"
+                  data-title="Lousa 25" data-desc="Material de aula do acervo do Museu da Matemática Prandiano.">
+              <img class="peca-tela" src="assets/acervo/mini/blockchain/blockchain-25.jpg" loading="lazy" decoding="async"
+                   alt="Lousa 25">
+            </span>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">BC &middot; 025</span>
+              <span class="peca-nome">Lousa 25</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="sala-vazio" data-acervo-vazio>
+          Nenhuma peça com esse nome. Apague a busca para ver tudo de novo.
+        </p>
+      </div>
+    </section>
+
+
+    <section class="section-pad-sm u-chalk" aria-labelledby="curso-outros">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">No museu</span>
+          <h2 class="section-title u-reveal u-sweep" id="curso-outros">Os outros cursos presenciais</h2>
+        </div>
+        <div class="u-eq-row">
+          <a href="matematica.html" class="btn-secondary btn-on-dark">Matem&aacute;tica Aplicada</a>
+          <a href="estatistica.html" class="btn-secondary btn-on-dark">Intelig&ecirc;ncia Estat&iacute;stica</a>
+          <a href="bigdata.html" class="btn-secondary btn-on-dark">Big Data</a>
+          <a href="signomatema.html" class="btn-secondary btn-on-dark">SignoMatemA</a>
+          <a href="presenciais.html" class="btn-primary btn-on-dark u-glow">Ver todos <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-logo">
+            <img src="assets/img/logo-prandiano.jpg" width="262" height="259" loading="lazy"
+                 alt="Logomarca do Prandiano Museu da Matemática">
+            <h2>PRANDIANO<span>Museu da Matemática</span></h2>
+          </div>
+          <p>
+            Primeiro Museu de Matemática da América Latina. Instituição de ensino e pesquisa em
+            Matemática Aplicada e Estatística, fundada pelo Prof. Aguinaldo Prandini Ricieri.
+          </p>
+          <div class="social-links">
+            <a href="http://www.facebook.com/prandiano" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Facebook do Prandiano">
+              <i class="fab fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.youtube.com/prandianomuseudamatematica" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="YouTube do Prandiano">
+              <i class="fab fa-youtube" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.instagram.com/prandiano/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram do Prandiano">
+              <i class="fab fa-instagram" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <nav class="footer-nav" aria-label="Navegação do rodapé">
+          <h4>Navegação</h4>
+          <ul class="footer-nav-list">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="matematica.html">Matemática Aplicada</a></li>
+            <li><a href="estatistica.html">Estatística</a></li>
+            <li><a href="presenciais.html">Cursos presenciais</a></li>
+            <li><a href="online.html">Cursos Online</a></li>
+            <li><a href="ricieri.html">Prof. Ricieri</a></li>
+            <li><a href="museu.html">O Museu</a></li>
+            <li><a href="acervo.html">O Acervo</a></li>
+            <li><a href="midia.html">Na Mídia</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-contact">
+          <h4>Contato &amp; localização</h4>
+          <div class="contact-detail-item">
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <div>
+              <a href="https://www.google.com.br/maps/place/Prandiano+Museu+da+Matemática/@-23.5806057,-46.6375892,17z/data=!3m1!4b1!4m5!3m4!1s0x94ce5983eaab4b25:0xd0c5beaef1ada09d!8m2!3d-23.5806057!4d-46.6354005" target="_blank" rel="noopener noreferrer">
+                Rua Gaspar Lourenço, 64 — Vila Mariana
+              </a>
+              <br><small>Próximo ao Metrô Ana Rosa · São Paulo (SP)</small>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <div><a href="mailto:contato@prandiano.com.br">contato@prandiano.com.br</a></div>
+          </div>
+          <div class="contact-detail-item">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            <div>
+              <a href="https://wa.me/5511963354224" target="_blank" rel="noopener noreferrer" class="is-gold">(11) 96335-4224</a>
+              <br><small>Agendamento das palestras</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span data-year>2026</span> Prandiano Museu da Matemática. Todos os direitos reservados.</p>
+        <p><span data-tex="\\varphi=\\frac{1+\\sqrt5}{2}\\approx 1{,}618">φ = (1+√5)/2 ≈ 1,618</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5511963354224" target="_blank" rel="noopener noreferrer"
+     class="floating-whatsapp" aria-label="Falar pelo WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+  </a>
+
+</body>
+</html>

@@ -1,0 +1,1253 @@
+/* ==========================================================================
+   PRANDIANO · CAMADA DAS PÁGINAS DE CURSO ONLINE  ("cursos layer")
+   --------------------------------------------------------------------------
+   Carregada DEPOIS de styles.css e unlumen.css, apenas nas páginas dos
+   cursos online (praxis.html, p-1.html, trigolog.html).
+
+   A base estética do site é mantida integralmente: marfim grego, ouro,
+   Cinzel + Plus Jakarta Sans, molduras de museu, lousa milimetrada e os
+   utilitários .u-*. O que esta camada acrescenta é a IDENTIDADE PRÓPRIA de
+   cada curso online, porque cada um deles tem um objeto matemático central:
+
+     · PRAXIS   -> a balança: a equação em equilíbrio, a base remontada
+     · P(-1)    -> o operador inverso: limite, derivada e integral
+     · Trigolog -> o círculo e a escala: a onda e a compressão logarítmica
+
+   Cada página declara seu tema em <body class="cp cp--praxis"> e o restante
+   da folha lê as variáveis --cp-*.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TEMAS POR CURSO
+   O ouro da marca permanece em títulos e botões (coesão com o site); a cor
+   secundária de cada curso aparece nos números, diagramas e traços — é ela
+   que dá o toque único de cada página.
+   -------------------------------------------------------------------------- */
+.cp {
+  --cp-accent: var(--accent-saffron);
+  --cp-accent-soft: #F7DE9B;
+  --cp-surf: #141F38;
+  --cp-surf-2: #0B1223;
+  --cp-glyph: "\2211";
+}
+.cp--praxis {
+  --cp-accent: #E5B422;
+  --cp-accent-soft: #F7DE9B;
+  --cp-surf: #141F38;
+  --cp-surf-2: #0B1223;
+  --cp-glyph: "\003D";
+}
+.cp--p1 {
+  --cp-accent: #E8766F;
+  --cp-accent-soft: #F6BDB7;
+  --cp-surf: #143529;
+  --cp-surf-2: #0D241B;
+  --cp-glyph: "\222B";
+}
+.cp--trigolog {
+  --cp-accent: #56A8DC;
+  --cp-accent-soft: #A9D7F2;
+  --cp-surf: #132A3F;
+  --cp-surf-2: #0A1826;
+  --cp-glyph: "\03B8";
+}
+
+/* --------------------------------------------------------------------------
+   1b. TÍTULOS DE SEÇÃO EM OURO (.u-sweep sobre superfície escura)
+   Nas páginas de curso, todo título .u-sweep cai sobre lousa ou sobre o bloco
+   de matrícula — nunca sobre o marfim. Por isso aqui ele é dourado, e não o
+   quase-branco padrão: o ouro da paleta tem ótimo contraste sobre a lousa
+   (~8,5:1) e amarra o título ao olho-de-texto que vem logo acima.
+
+   O brilho do sweep continua existindo: a faixa clara que atravessa o texto
+   agora é um reflexo sobre o ouro, em vez de ouro sobre o branco.
+
+   O segundo seletor também corrige um defeito: .cp-enroll é escuro mas NÃO é
+   .u-chalk, então o .u-sweep base aplicava var(--text-main) — texto quase
+   preto sobre fundo escuro. Um color: aqui não resolveria, porque .u-sweep
+   define -webkit-text-fill-color: transparent e pinta via background-clip.
+   -------------------------------------------------------------------------- */
+.cp .u-chalk .u-sweep,
+.cp .cp-enroll .u-sweep {
+  background-image: linear-gradient(
+    100deg,
+    var(--accent-saffron) 0%, var(--accent-saffron) calc(var(--u-sweep) - 8%),
+    #FFF6DD var(--u-sweep),
+    var(--frame-gold-1) calc(var(--u-sweep) + 6%),
+    var(--accent-saffron) calc(var(--u-sweep) + 16%), var(--accent-saffron) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   2. HERO DO CURSO
+   Variação do .page-hero do site: mesma métrica vertical, mas em duas
+   colunas e sobre a lousa do curso, com a marca tipográfica em destaque.
+   -------------------------------------------------------------------------- */
+.cp-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #EDE7D6;
+  padding-top: calc(var(--nav-h) + 76px);
+  padding-bottom: 84px;
+  background:
+    radial-gradient(ellipse 72% 58% at 18% 8%, rgba(255,255,255,0.06), transparent 60%),
+    radial-gradient(ellipse 64% 52% at 88% 92%, rgba(255,255,255,0.035), transparent 62%),
+    linear-gradient(162deg, var(--cp-surf) 0%, var(--cp-surf-2) 100%);
+}
+/* papel milimetrado da lousa */
+.cp-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(to right, var(--chalk-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--chalk-line) 1px, transparent 1px);
+  background-size: 54px 54px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+          mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+}
+/* glifo gigante do curso, em marca de fundo */
+.cp-hero::after {
+  content: var(--cp-glyph);
+  position: absolute;
+  right: -2vw;
+  bottom: -14vh;
+  z-index: -1;
+  font-family: var(--font-serif-greek);
+  font-size: clamp(16rem, 34vw, 34rem);
+  line-height: 0.8;
+  font-weight: 700;
+  color: var(--cp-accent);
+  opacity: 0.07;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.cp-hero .crumbs { color: rgba(242, 236, 221, 0.62); }
+.cp-hero .crumbs a { color: rgba(242, 236, 221, 0.62); }
+.cp-hero .crumbs a:hover { color: var(--cp-accent); }
+.cp-hero .greek-subtitle { color: var(--cp-accent); }
+.cp-hero .greek-subtitle::before,
+.cp-hero .greek-subtitle::after { background: var(--cp-accent); }
+
+.cp-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+/* Marca tipográfica do curso */
+.cp-wordmark {
+  font-family: var(--font-serif-greek);
+  font-size: clamp(3rem, 7.4vw, 5.6rem);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.35rem;
+  color: #F6F1E3;
+}
+.cp-wordmark em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--cp-accent-soft) 0%, var(--cp-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.cp-hero-sub {
+  font-family: var(--font-serif-greek);
+  font-size: clamp(1.05rem, 1.9vw, 1.4rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cp-accent-soft);
+  margin: 0 0 1.4rem;
+}
+.cp-lede {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #C8CFC4;
+  max-width: 56ch;
+  margin: 0 0 1.75rem;
+}
+
+/* Linha de atributos do curso */
+.cp-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+.cp-facts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #E7E0CE;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(232, 200, 119, 0.24);
+}
+.cp-facts i { color: var(--cp-accent); }
+
+.cp-hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+/* Botão de matrícula: herda a geometria do .btn-primary, cor do curso */
+.cp-btn-enroll {
+  padding: 1rem 2.2rem;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  text-align: center;
+  color: #16190F;
+  background: linear-gradient(135deg, var(--cp-accent-soft) 0%, var(--cp-accent) 100%);
+  border: 1px solid var(--cp-accent-soft);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+              filter var(--transition-fast);
+}
+.cp-btn-enroll:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.07);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+}
+.cp-btn-ghost {
+  padding: 1rem 2.1rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: #F2ECDD;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(232, 200, 119, 0.35);
+  transition: all var(--transition-fast);
+}
+.cp-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--cp-accent);
+  color: var(--cp-accent-soft);
+  transform: translateY(-3px);
+}
+
+/* Ficha técnica ao lado do hero */
+.cp-ficha {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(232, 200, 119, 0.26);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.7);
+}
+.cp-ficha-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.cp-ficha-media img { width: 100%; height: 100%; object-fit: cover; }
+.cp-ficha-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    var(--cp-surf-2) 0%,
+    rgba(11, 11, 11, 0.42) 58%,
+    rgba(11, 11, 11, 0.14) 100%);
+  opacity: 0.92;
+  mix-blend-mode: multiply;
+}
+.cp-ficha-eq {
+  position: absolute;
+  z-index: 2;
+  left: 1.1rem;
+  right: 1.1rem;
+  bottom: 1rem;
+  font-size: 0.9rem;
+  color: rgba(242, 236, 221, 0.9);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.cp-ficha-eq .katex { color: var(--cp-accent-soft); }
+.cp-ficha-list { list-style: none; margin: 0; padding: 1.5rem 1.6rem; }
+.cp-ficha-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.62rem 0;
+  font-size: 0.9rem;
+  color: #D5DAD0;
+  border-bottom: 1px dashed rgba(232, 200, 119, 0.16);
+}
+.cp-ficha-list li:last-child { border-bottom: 0; }
+.cp-ficha-list i { color: var(--cp-accent); margin-top: 0.22em; }
+.cp-ficha-list b { color: #F6F1E3; font-weight: 700; }
+
+/* --------------------------------------------------------------------------
+   3. FAIXA DE FÓRMULAS DO CURSO
+   -------------------------------------------------------------------------- */
+.cp-strip {
+  padding: 1.5rem 0;
+  background: var(--cp-surf-2);
+  border-block: 1px solid rgba(232, 200, 119, 0.18);
+}
+.cp-strip .u-marquee-item {
+  font-size: 1rem;
+  color: rgba(242, 236, 221, 0.55);
+}
+.cp-strip .u-marquee-item .katex { color: rgba(242, 236, 221, 0.6); }
+.cp-strip .cp-strip-sep { color: var(--cp-accent); opacity: 0.75; }
+
+/* --------------------------------------------------------------------------
+   4. CARTÕES DE PÚBLICO ("para quem é")
+   -------------------------------------------------------------------------- */
+.cp-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.cp-who-card {
+  background: var(--grad-marble-card);
+  border: 1px solid var(--glass-border);
+  border-top: 3px solid var(--cp-accent);
+  border-radius: var(--radius-md);
+  padding: 1.9rem 1.7rem;
+  box-shadow: var(--shadow-soda);
+  transition: transform 0.4s var(--ease-soda), box-shadow 0.4s var(--ease-soda);
+}
+.cp-who-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-soda-hover); }
+.cp-who-ico {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+  color: #1C1E1B;
+  background: linear-gradient(135deg, var(--cp-accent-soft), var(--cp-accent));
+}
+/* Cor declarada sempre, nos dois contextos: sem isso, .u-chalk h3 (unlumen)
+   pintaria o título de quase-branco também sobre o cartão claro. */
+.cp-who-card h3 { font-size: 1.22rem; margin-bottom: 0.5rem; color: var(--text-main); }
+.cp-who-card p { font-size: 0.93rem; color: var(--text-muted); margin: 0; }
+
+/* Sobre lousa, o cartão acompanha a superfície escura — mesmo tratamento
+   de .cp-module, que é o cartão padrão desta camada em fundo escuro. */
+.u-chalk .cp-who-card {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(232, 200, 119, 0.2);
+  border-top-color: var(--cp-accent);
+  box-shadow: none;
+}
+.u-chalk .cp-who-card:hover {
+  background: rgba(255, 255, 255, 0.075);
+  border-color: var(--cp-accent);
+  border-top-color: var(--cp-accent);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.6);
+}
+.u-chalk .cp-who-card h3 { color: #F6F1E3; }
+.u-chalk .cp-who-card p  { color: #B9C0B5; }
+
+/* --------------------------------------------------------------------------
+   5. PROGRAMA — MÓDULOS NUMERADOS (sobre lousa)
+   -------------------------------------------------------------------------- */
+.cp-modules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+.cp-module {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 1.2rem;
+  align-items: start;
+  padding: 1.5rem 1.6rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(232, 200, 119, 0.2);
+  transition: border-color 0.4s var(--ease-soda), background 0.4s var(--ease-soda);
+}
+.cp-module:hover {
+  border-color: var(--cp-accent);
+  background: rgba(255, 255, 255, 0.075);
+}
+.cp-module-n {
+  font-family: var(--font-serif-greek);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, var(--cp-accent-soft) 0%, var(--cp-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.cp-module h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.4rem;
+  color: #F6F1E3;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.cp-module p { font-size: 0.89rem; color: #B9C0B5; margin: 0; }
+.cp-module-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+.cp-module-tags span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--radius-pill);
+  color: var(--cp-accent-soft);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(232, 200, 119, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   6. TOQUE ÚNICO · PRAXIS — A ESCADA DA RECONSTRUÇÃO
+   Degraus que sobem: a base remontada do zero até a porta do Cálculo.
+   -------------------------------------------------------------------------- */
+.cp-ladder {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.9rem;
+  align-items: end;
+  margin-top: 2.5rem;
+}
+.cp-step {
+  position: relative;
+  padding: 1.3rem 1.1rem 1.4rem;
+  border-radius: var(--radius-md) var(--radius-md) 6px 6px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.085) 0%, rgba(255,255,255,0.03) 100%);
+  border: 1px solid rgba(232, 200, 119, 0.2);
+  border-bottom: 3px solid var(--cp-accent);
+  min-height: calc(132px + var(--cp-rise, 0) * 26px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: background 0.4s var(--ease-soda), border-color 0.4s var(--ease-soda),
+              transform 0.4s var(--ease-soda);
+}
+.cp-step:hover {
+  transform: translateY(-5px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.05) 100%);
+}
+.cp-step b {
+  display: block;
+  font-family: var(--font-serif-greek);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--cp-accent);
+  margin-bottom: 0.45rem;
+}
+.cp-step > span { font-size: 0.88rem; font-weight: 600; color: #E3E8DF; line-height: 1.4; }
+.cp-step small { display: block; margin-top: 0.4rem; font-size: 0.78rem; color: #9FA89B; }
+
+/* A balança do PRAXIS: a equação em equilíbrio */
+.cp-balance {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(232, 200, 119, 0.22);
+}
+.cp-pan {
+  text-align: center;
+  padding: 1.2rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(232, 200, 119, 0.18);
+  font-size: 1.15rem;
+  color: var(--cp-accent-soft);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.cp-pan .katex { color: var(--cp-accent-soft); }
+.cp-fulcrum {
+  font-family: var(--font-serif-greek);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--cp-accent);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   7. TOQUE ÚNICO · P(-1) — O TRÍPTICO DO OPERADOR
+   Limite, derivada e integral desenhados lado a lado em SVG.
+   -------------------------------------------------------------------------- */
+.cp-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 2.5rem; }
+.cp-flow-card {
+  padding: 1.6rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(232, 200, 119, 0.2);
+  transition: border-color 0.4s var(--ease-soda), transform 0.4s var(--ease-soda);
+}
+.cp-flow-card:hover { border-color: var(--cp-accent); transform: translateY(-5px); }
+.cp-flow-card h3 {
+  font-family: var(--font-serif-greek);
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cp-accent);
+  margin: 0 0 0.3rem;
+}
+.cp-flow-eq { font-size: 0.95rem; margin-bottom: 1rem; overflow-x: auto; overflow-y: hidden; }
+.cp-flow-eq .katex { color: #E6DFCB; }
+.cp-flow-card p { font-size: 0.89rem; color: #B9C0B5; margin: 0.9rem 0 0; }
+.cp-plot {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+  height: auto;
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.26);
+  border: 1px solid rgba(232, 200, 119, 0.14);
+}
+.cp-plot .cp-grid-line { stroke: rgba(242, 236, 221, 0.1); stroke-width: 1; }
+.cp-plot .cp-axis { stroke: rgba(242, 236, 221, 0.4); stroke-width: 1.2; }
+.cp-plot .cp-curve { fill: none; stroke: var(--cp-accent-soft); stroke-width: 2.4; }
+.cp-plot .cp-aux { fill: none; stroke: var(--cp-accent); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.cp-plot .cp-solid { fill: none; stroke: var(--cp-accent); stroke-width: 2.2; }
+.cp-plot .cp-fill { fill: var(--cp-accent); opacity: 0.22; }
+.cp-plot .cp-bar { fill: var(--cp-accent); opacity: 0.28; stroke: var(--cp-accent); stroke-width: 1; }
+.cp-plot .cp-dot { fill: var(--cp-accent-soft); }
+/* O texto do SVG e medido em unidades do viewBox: encolhe junto com o
+   desenho. O clamp com coeficiente NEGATIVO de vw faz o contrapeso, e o
+   rotulo se mantem entre ~10 e ~13px reais de 320px ate o desktop. */
+.cp-plot .cp-label { fill: rgba(242, 236, 221, 0.68); font-size: clamp(11px, calc(18px - 1.6vw), 14px); font-family: 'Plus Jakarta Sans', sans-serif; }
+
+/* Resolução passo a passo — a marca do P(-1) é o exercício resolvido */
+.cp-solve {
+  counter-reset: cp-step;
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+}
+.cp-solve li {
+  counter-increment: cp-step;
+  list-style: none;
+  position: relative;
+  padding: 1.1rem 1.3rem 1.1rem 3.6rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(232, 200, 119, 0.18);
+  border-left: 3px solid var(--cp-accent);
+}
+.cp-solve li::before {
+  content: counter(cp-step);
+  position: absolute;
+  left: 1.1rem;
+  top: 1.05rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif-greek);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #16190F;
+  background: linear-gradient(135deg, var(--cp-accent-soft), var(--cp-accent));
+}
+.cp-solve b { display: block; font-size: 0.85rem; color: #E3E8DF; margin-bottom: 0.45rem; }
+.cp-solve .cp-math { font-size: 1rem; overflow-x: auto; overflow-y: hidden; }
+.cp-solve .cp-math .katex { color: var(--cp-accent-soft); }
+
+/* Os três verbos do limite indeterminado — exclusivo do P(-1) */
+.cp-verbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2rem; }
+.cp-verb {
+  position: relative;
+  padding: 1.8rem 1.4rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(232, 200, 119, 0.18);
+  transition: border-color 0.4s var(--ease-soda), transform 0.4s var(--ease-soda);
+}
+.cp-verb:hover { border-color: var(--cp-accent); transform: translateY(-5px); }
+.cp-verb b {
+  display: block;
+  font-family: var(--font-serif-greek);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  margin-bottom: 0.6rem;
+  background: linear-gradient(135deg, var(--cp-accent-soft) 0%, var(--cp-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.cp-verb small { display: block; font-size: 0.86rem; color: #B9C0B5; line-height: 1.55; }
+
+/* Linha do tempo dos documentos originais — exclusivo do P(-1) */
+.cp-origins {
+  position: relative;
+  margin: 2.5rem 0 0;
+  padding: 0 0 0 2.2rem;
+  list-style: none;
+}
+.cp-origins::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--cp-accent) 0%, rgba(232, 200, 119, 0.12) 100%);
+}
+.cp-origins li {
+  position: relative;
+  padding: 0.85rem 0 0.85rem 0;
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 1.2rem;
+  align-items: baseline;
+}
+.cp-origins li::before {
+  content: '';
+  position: absolute;
+  left: -2.2rem;
+  top: 1.35rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cp-surf-2);
+  border: 2px solid var(--cp-accent);
+}
+.cp-origins time {
+  font-family: var(--font-serif-greek);
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--cp-accent-soft);
+}
+.cp-origins li > span { font-size: 0.93rem; color: #C4CBC0; }
+.cp-origins b { color: #F6F1E3; font-weight: 700; }
+.cp-origins em { color: var(--cp-accent-soft); font-style: italic; }
+
+/* --------------------------------------------------------------------------
+   8. TOQUE ÚNICO · TRIGOLOG — O CÍRCULO E A ESCALA
+   O círculo trigonométrico desenrolando-se em senoide, e a régua logarítmica
+   que comprime décadas inteiras em passos iguais.
+   -------------------------------------------------------------------------- */
+.cp-dial {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(232, 200, 119, 0.22);
+  margin-top: 2.5rem;
+}
+.cp-dial svg { display: block; width: 100%; max-width: 620px; margin-inline: auto; height: auto; }
+.cp-dial .cp-ring { fill: none; stroke: rgba(242, 236, 221, 0.26); stroke-width: 1.4; }
+.cp-dial .cp-axis { stroke: rgba(242, 236, 221, 0.34); stroke-width: 1.1; }
+.cp-dial .cp-grid-line { stroke: rgba(242, 236, 221, 0.1); stroke-width: 1; }
+.cp-dial .cp-radius { stroke: var(--cp-accent); stroke-width: 2.4; }
+.cp-dial .cp-proj { stroke: var(--cp-accent-soft); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.cp-dial .cp-wave { fill: none; stroke: var(--cp-accent-soft); stroke-width: 2.4; }
+.cp-dial .cp-arc { fill: none; stroke: var(--cp-accent-soft); stroke-width: 2; }
+.cp-dial .cp-dot { fill: var(--cp-accent); }
+.cp-dial .cp-label { fill: rgba(242, 236, 221, 0.7); font-size: clamp(11px, calc(32px - 3.5vw), 23px); font-family: 'Plus Jakarta Sans', sans-serif; }
+.cp-dial-text h3 { color: #F6F1E3; font-size: 1.35rem; margin-bottom: 0.7rem; }
+.cp-dial-text p { color: #B9C0B5; font-size: 0.94rem; }
+
+/* Régua logarítmica */
+.cp-logruler {
+  margin-top: 1.4rem;
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(232, 200, 119, 0.18);
+}
+.cp-logruler svg { display: block; width: 100%; max-width: 760px; margin-inline: auto; height: auto; }
+.cp-logruler .cp-rule { stroke: rgba(242, 236, 221, 0.4); stroke-width: 1.4; }
+.cp-logruler .cp-tick { stroke: rgba(242, 236, 221, 0.26); stroke-width: 1; }
+.cp-logruler .cp-tick-major { stroke: var(--cp-accent); stroke-width: 2; }
+.cp-logruler .cp-label { fill: rgba(242, 236, 221, 0.74); font-size: clamp(12px, calc(39px - 4.6vw), 25px); font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif; }
+.cp-logruler .cp-label-dim { fill: rgba(242, 236, 221, 0.38); font-size: clamp(10px, calc(33px - 3.9vw), 21px); font-family: 'Plus Jakarta Sans', sans-serif; }
+.cp-logruler figcaption { margin-top: 1rem; font-size: 0.86rem; color: #9FA89B; }
+
+/* Trio de identidades em destaque */
+.cp-ident { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2rem; }
+.cp-ident--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1024px) { .cp-ident--4 { grid-template-columns: repeat(2, 1fr); } }
+.cp-ident div {
+  padding: 1.4rem 1.2rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(232, 200, 119, 0.18);
+}
+/* Filho direto, e nunca descendente: o KaTeX monta a fórmula com dezenas de
+   <span> aninhados e depende do display próprio de cada um. Um seletor de
+   descendente aqui (.cp-ident span) aplicaria display:block a todos eles e
+   desmontaria a renderização. */
+.cp-ident > div > span { display: block; font-size: 1.05rem; overflow-x: auto; overflow-y: hidden; }
+.cp-ident .katex { color: var(--cp-accent-soft); }
+.cp-ident small {
+  display: block;
+  margin-top: 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9FA89B;
+}
+
+/* --------------------------------------------------------------------------
+   8b. A PRIMEIRA AULA (vídeo)
+   Reproduz a seção "Assista a Primeira Aula do Curso" das páginas oficiais.
+   O player usa "facade": a capa é estática e o iframe do YouTube só é
+   inserido quando o aluno clica — nada do YouTube carrega antes disso.
+   A URL fica num único atributo, data-yt, no elemento .cp-player.
+   -------------------------------------------------------------------------- */
+.cp-video-wrap { max-width: 980px; margin: 0 auto; }
+/* Video secundario (a chamada do curso) ao lado da aula inteira: mesmo
+   componente, menor, para nao disputar atencao com a aula de abertura. */
+.cp-video-wrap--mini { max-width: 520px; margin-top: 2.4rem; }
+.cp-player {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #0A0C0A;
+  border: 1px solid rgba(232, 200, 119, 0.3);
+  box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.75);
+}
+.cp-player > img,
+.cp-player > video,
+.cp-player > iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.cp-player > img { object-fit: cover; }
+.cp-player > video { object-fit: contain; background: #000; }
+.cp-player-btn {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  border: 0;
+  color: #F6F1E3;
+  font-family: var(--font-sans);
+  background: linear-gradient(to top, rgba(8,12,10,0.88) 0%, rgba(8,12,10,0.42) 55%, rgba(8,12,10,0.3) 100%);
+  transition: background 0.4s var(--ease-soda);
+}
+.cp-player-btn:hover { background: linear-gradient(to top, rgba(8,12,10,0.8) 0%, rgba(8,12,10,0.3) 55%, rgba(8,12,10,0.2) 100%); }
+.cp-player-btn > i {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.9rem;
+  padding-left: 5px;
+  color: #16190F;
+  background: linear-gradient(135deg, var(--cp-accent-soft), var(--cp-accent));
+  box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.7);
+  transition: transform 0.4s var(--ease-soda);
+}
+.cp-player-btn:hover > i { transform: scale(1.08); }
+.cp-player-btn > span {
+  font-family: var(--font-serif-greek);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+/* Enquanto nenhuma URL foi informada, o botão fica inerte e avisa */
+.cp-player:not([data-yt]) .cp-player-btn,
+.cp-player[data-yt=""] .cp-player-btn { cursor: default; }
+.cp-player.is-playing .cp-player-btn { display: none; }
+.cp-video-note {
+  margin-top: 1.1rem;
+  text-align: center;
+  font-size: 0.86rem;
+  color: #9FA89B;
+}
+
+/* --------------------------------------------------------------------------
+   8c. O QUE VOCÊ RECEBE  +  AULAS DE BÔNUS  +  EMENTA
+   -------------------------------------------------------------------------- */
+.cp-deliver { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.1rem; }
+.cp-deliver-item {
+  padding: 1.6rem 1.2rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(232, 200, 119, 0.22);
+  transition: border-color 0.4s var(--ease-soda), transform 0.4s var(--ease-soda);
+}
+.cp-deliver-item:hover { border-color: var(--cp-accent); transform: translateY(-5px); }
+.cp-deliver-item i {
+  display: block;
+  font-size: 1.55rem;
+  margin-bottom: 0.9rem;
+  color: var(--cp-accent);
+}
+.cp-deliver-item b { display: block; font-size: 0.98rem; color: #F6F1E3; margin-bottom: 0.3rem; }
+.cp-deliver-item small { display: block; font-size: 0.8rem; color: #A8B0A4; line-height: 1.5; }
+
+/* Mesma grade sobre o fundo claro (marfim), fora da lousa */
+.cp-deliver--light .cp-deliver-item {
+  background: var(--grad-marble-card);
+  border-color: var(--glass-border);
+  box-shadow: var(--shadow-soda);
+}
+.cp-deliver--light .cp-deliver-item:hover { border-color: var(--accent-gold); }
+.cp-deliver--light .cp-deliver-item i { color: var(--accent-gold); }
+.cp-deliver--light .cp-deliver-item b { color: var(--text-main); }
+.cp-deliver--light .cp-deliver-item small { color: var(--text-muted); }
+
+.cp-bonus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-top: 2rem; }
+.cp-bonus li {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: #D5DAD0;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(232, 200, 119, 0.16);
+}
+.cp-bonus li i { color: var(--cp-accent); font-size: 0.8rem; }
+
+.cp-ementa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.9rem 1.6rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #F2ECDD;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed rgba(232, 200, 119, 0.45);
+  transition: all var(--transition-fast);
+}
+.cp-ementa:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-style: solid;
+  border-color: var(--cp-accent);
+  color: var(--cp-accent-soft);
+}
+
+/* --------------------------------------------------------------------------
+   8d. DEPOIMENTOS EM CITAÇÃO
+   -------------------------------------------------------------------------- */
+.cp-quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.cp-quotes--2 { grid-template-columns: repeat(2, 1fr); max-width: 860px; margin-inline: auto; }
+.cp-quote {
+  position: relative;
+  margin: 0;
+  padding: 2.4rem 1.8rem 1.8rem;
+  border-radius: var(--radius-md);
+  background: var(--grad-marble-card);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soda);
+}
+.cp-quote::before {
+  content: "\201C";
+  position: absolute;
+  top: 0.35rem;
+  left: 1.1rem;
+  font-family: var(--font-serif-greek);
+  font-size: 3.6rem;
+  line-height: 1;
+  color: var(--accent-gold);
+  opacity: 0.45;
+}
+.cp-quote blockquote { margin: 0; font-size: 0.96rem; line-height: 1.65; color: var(--text-main); }
+.cp-quote figcaption {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   8e. O PROFESSOR
+   -------------------------------------------------------------------------- */
+.cp-prof {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+.cp-prof-photo {
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border: 3px solid var(--cp-accent);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+}
+.cp-prof-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cp-prof-txt h3 { color: #F6F1E3; font-size: 1.6rem; margin-bottom: 0.3rem; }
+.cp-prof-role {
+  font-family: var(--font-serif-greek);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cp-accent);
+  margin-bottom: 1rem;
+}
+.cp-prof-txt p { color: #C4CBC0; font-size: 0.96rem; }
+
+
+/* As vinte e uma Sectios do Trigolog, em latim — exclusivo do Trigolog */
+.cp-canon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin-top: 2.5rem; }
+.cp-canon-item {
+  display: grid;
+  grid-template-columns: 2.1rem 1fr;
+  gap: 0.85rem;
+  align-items: baseline;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(232, 200, 119, 0.16);
+  transition: border-color 0.35s var(--ease-soda), background 0.35s var(--ease-soda);
+}
+.cp-canon-item:hover { border-color: var(--cp-accent); background: rgba(255, 255, 255, 0.06); }
+.cp-canon-n {
+  font-family: var(--font-serif-greek);
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--cp-accent);
+}
+.cp-canon-item i {
+  display: block;
+  font-style: italic;
+  font-family: var(--font-serif-greek);
+  font-size: 0.97rem;
+  color: #F6F1E3;
+  letter-spacing: 0.02em;
+}
+.cp-canon-item small { display: block; margin-top: 0.22rem; font-size: 0.8rem; color: #A8B0A4; }
+
+@media (max-width: 1024px) { .cp-canon { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 680px)  { .cp-canon { grid-template-columns: 1fr; } .cp-verbs { grid-template-columns: 1fr; } .cp-origins li { grid-template-columns: 1fr; gap: 0.2rem; } }
+
+/* --------------------------------------------------------------------------
+   9. COMO FUNCIONA A PLATAFORMA
+   -------------------------------------------------------------------------- */
+.cp-how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.3rem; }
+.cp-how-item {
+  padding: 1.6rem 1.4rem;
+  border-radius: var(--radius-md);
+  background: var(--grad-marble-card);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soda);
+}
+.cp-how-item i {
+  font-size: 1.4rem;
+  color: var(--accent-gold);
+  margin-bottom: 0.85rem;
+  display: block;
+}
+.cp-how-item h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--text-main);
+}
+.cp-how-item p { font-size: 0.88rem; color: var(--text-muted); margin: 0; }
+
+/* --------------------------------------------------------------------------
+   10. PERGUNTAS FREQUENTES (accordion nativo, sem JavaScript)
+   -------------------------------------------------------------------------- */
+.cp-faq { display: grid; gap: 0.8rem; max-width: 860px; margin: 0 auto; }
+.cp-faq details {
+  border-radius: var(--radius-md);
+  background: var(--grad-marble-card);
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+  transition: border-color 0.3s var(--ease-soda), box-shadow 0.3s var(--ease-soda);
+}
+.cp-faq details[open] { border-color: var(--accent-gold); box-shadow: var(--shadow-soda); }
+.cp-faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1.15rem 3.2rem 1.15rem 1.5rem;
+  position: relative;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--text-main);
+}
+.cp-faq summary::-webkit-details-marker { display: none; }
+.cp-faq summary::after {
+  content: '+';
+  position: absolute;
+  right: 1.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-serif-greek);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-gold);
+}
+.cp-faq details[open] summary::after { content: "\2212"; }
+.cp-faq summary:hover { color: var(--accent-gold); }
+.cp-faq .cp-faq-body { padding: 0 1.5rem 1.4rem; }
+.cp-faq .cp-faq-body p { font-size: 0.93rem; color: var(--text-muted); margin: 0; }
+
+/* --------------------------------------------------------------------------
+   11. CHAMADA DE MATRÍCULA
+   -------------------------------------------------------------------------- */
+.cp-enroll {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 92px 0;
+  color: #EDE7D6;
+  background:
+    radial-gradient(ellipse 80% 62% at 50% 0%, rgba(205, 156, 32, 0.12), transparent 65%),
+    linear-gradient(170deg, var(--cp-surf) 0%, var(--cp-surf-2) 100%);
+  border-top: 1px solid rgba(232, 200, 119, 0.2);
+}
+.cp-enroll h2 { color: #F6F1E3; }
+.cp-enroll p { color: #C4CBC0; }
+.cp-enroll .greek-subtitle { color: var(--cp-accent); }
+.cp-enroll .greek-subtitle::before,
+.cp-enroll .greek-subtitle::after { background: var(--cp-accent); }
+.cp-guarantee {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--cp-accent-soft);
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(232, 200, 119, 0.26);
+}
+
+/* --------------------------------------------------------------------------
+   12. OS OUTROS CURSOS (navegação entre as três páginas)
+   -------------------------------------------------------------------------- */
+.cp-siblings { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.cp-sibling {
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+  padding: 1.6rem 1.8rem;
+  border-radius: var(--radius-lg);
+  background: var(--grad-marble-card);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soda);
+  transition: transform 0.4s var(--ease-soda), box-shadow 0.4s var(--ease-soda),
+              border-color 0.4s var(--ease-soda);
+}
+.cp-sibling:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-soda-hover);
+}
+.cp-sibling-glyph {
+  flex: 0 0 auto;
+  width: 62px;
+  height: 62px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif-greek);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #F7DE9B;
+  border: 1px solid rgba(232, 200, 119, 0.3);
+}
+.cp-sibling--praxis   .cp-sibling-glyph { background: linear-gradient(145deg, #141F38, #0B1223); }
+.cp-sibling--p1       .cp-sibling-glyph { background: linear-gradient(145deg, #143529, #0D241B); }
+.cp-sibling--trigolog .cp-sibling-glyph { background: linear-gradient(145deg, #132A3F, #0A1826); }
+.cp-sibling-txt b {
+  display: block;
+  font-family: var(--font-serif-greek);
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  color: var(--text-main);
+}
+.cp-sibling-txt small { display: block; margin-top: 0.25rem; font-size: 0.86rem; color: var(--text-muted); }
+.cp-sibling-go { margin-left: auto; color: var(--accent-gold); font-size: 1rem; }
+
+/* --------------------------------------------------------------------------
+   13. RESPONSIVO
+   Pontos de quebra do site: 1024 (colapso das grades), 880 (menu hambúrguer,
+   definido em styles.css), 680 (telefone). Acrescentei 600 e 420, que o site
+   não tinha, por dois motivos concretos:
+
+     · 600 — os rótulos dentro dos SVG são medidos em unidades do viewBox e
+       encolhem JUNTO com o desenho. No círculo trigonométrico e na régua
+       logarítmica eles chegavam a ~5px num telefone de 360px: ilegíveis.
+       Aqui eles são recalibrados para voltar a render ~10-11px reais.
+
+     · 420 — aparelhos de 320-400px, onde cartões e cabeçalhos precisam de
+       um último aperto para não estourar a largura.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  /* Hero passa a coluna única e a ficha técnica centraliza sob o texto */
+  .cp-hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .cp-ficha { max-width: 540px; margin-inline: auto; }
+
+  .cp-who { grid-template-columns: 1fr; }
+  .cp-modules { grid-template-columns: 1fr; }
+  .cp-flow { grid-template-columns: 1fr; }
+  .cp-dial { grid-template-columns: 1fr; }
+  .cp-siblings { grid-template-columns: 1fr; }
+  .cp-how { grid-template-columns: repeat(2, 1fr); }
+
+  /* Faltavam cobertura mobile por completo */
+  .cp-deliver { grid-template-columns: repeat(3, 1fr); }
+  .cp-bonus { grid-template-columns: repeat(2, 1fr); }
+  .cp-quotes { grid-template-columns: repeat(2, 1fr); }
+  .cp-prof { grid-template-columns: 180px 1fr; gap: 2rem; }
+
+  /* A escada vira 3 degraus por linha; a altura crescente deixa de fazer
+     sentido quando há quebra de linha, então o degrau quase nivela. */
+  .cp-ladder { grid-template-columns: repeat(3, 1fr); }
+  .cp-step { min-height: calc(120px + var(--cp-rise, 0) * 8px); }
+}
+
+@media (max-width: 680px) {
+  /* ---- Hero ---- */
+  .cp-hero { padding-top: calc(var(--nav-h) + 40px); padding-bottom: 56px; }
+  .cp-hero::after { font-size: 15rem; bottom: -6vh; right: -6vw; }
+  .cp-hero-actions { flex-direction: column; align-items: stretch; }
+  .cp-btn-enroll, .cp-btn-ghost { width: 100%; }
+  .cp-lede { font-size: 1.02rem; }
+  .cp-facts { gap: 0.45rem; }
+  .cp-facts span { font-size: 0.76rem; padding: 0.42rem 0.8rem; }
+  .cp-ficha-list { padding: 1.2rem 1.25rem; }
+
+  /* ---- Player ---- */
+  .cp-player-btn { gap: 0.7rem; }
+  .cp-player-btn > i { width: 62px; height: 62px; font-size: 1.35rem; }
+  .cp-player-btn > span { font-size: 0.74rem; letter-spacing: 0.14em; }
+  .cp-video-note { font-size: 0.8rem; }
+
+  /* ---- Grades que ainda não eram de coluna única ---- */
+  .cp-how { grid-template-columns: 1fr; }
+  .cp-ident { grid-template-columns: 1fr; }
+  .cp-bonus { grid-template-columns: 1fr; }
+  .cp-quotes, .cp-quotes--2 { grid-template-columns: 1fr; }
+  .cp-deliver { grid-template-columns: repeat(2, 1fr); }
+  .cp-deliver-item { padding: 1.25rem 0.85rem; }
+  .cp-deliver-item i { font-size: 1.3rem; margin-bottom: 0.65rem; }
+  .cp-deliver-item b { font-size: 0.9rem; }
+
+  /* ---- Escada: empilha e troca o degrau pelo filete lateral ---- */
+  .cp-ladder { grid-template-columns: 1fr; gap: 0.7rem; }
+  .cp-step {
+    min-height: 0;
+    border-radius: var(--radius-md);
+    border-bottom-width: 1px;
+    border-left: 3px solid var(--cp-accent);
+    padding: 1.1rem 1.15rem;
+  }
+
+  /* ---- Demais blocos ---- */
+  .cp-balance { grid-template-columns: 1fr; text-align: center; padding: 1.4rem; }
+  .cp-module { grid-template-columns: 40px 1fr; gap: 0.9rem; padding: 1.3rem 1.2rem; }
+  .cp-module-n { font-size: 1.5rem; }
+  .cp-flow-card { padding: 1.3rem; }
+  .cp-dial, .cp-logruler { padding: 1.3rem; }
+  .cp-solve li { padding: 1rem 1.1rem 1rem 3.3rem; }
+  .cp-quote { padding: 2.1rem 1.4rem 1.5rem; }
+  .cp-faq summary { padding: 1.05rem 2.8rem 1.05rem 1.2rem; font-size: 0.94rem; }
+  .cp-faq .cp-faq-body { padding: 0 1.2rem 1.2rem; }
+  .cp-enroll { padding: 68px 0; }
+  .cp-sibling { flex-wrap: wrap; padding: 1.4rem 1.3rem; gap: 1rem; }
+  .cp-sibling-glyph { width: 52px; height: 52px; font-size: 1.5rem; }
+
+  /* Professor: retrato centralizado acima, texto corrido abaixo */
+  .cp-prof { grid-template-columns: 1fr; gap: 1.5rem; }
+  .cp-prof-photo { width: 148px; margin-inline: auto; }
+  .cp-prof-txt h3 { font-size: 1.4rem; }
+}
+
+/* --------------------------------------------------------------------------
+   Rótulos dos diagramas: o texto dentro de um SVG é medido em unidades do
+   viewBox, então encolhe na mesma proporção do desenho. Num telefone de
+   360px o círculo trigonométrico renderiza a ~0,54x e a régua a ~0,47x —
+   os rótulos de 11px e 12px viravam 6px e 5,6px. Os valores abaixo os
+   devolvem para a casa dos 10-11px reais.
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+
+  /* Na régua, some com 3, 5, 6, 7 e 9: o logaritmo comprime a metade direita
+     e esses números se sobrepõem. Ficam 1, 2, 4, 8 e 10 — justamente a
+     sequência de dobras que a seção quer demonstrar. As marcas continuam. */
+  .cp-logruler .cp-label-dim { display: none; }
+}
+
+@media (max-width: 420px) {
+  .cp-hero::after { font-size: 12rem; }
+  .cp-wordmark { font-size: clamp(2.5rem, 13vw, 3.4rem); }
+  .cp-hero-sub { font-size: 0.95rem; letter-spacing: 0.1em; }
+  .cp-deliver { grid-template-columns: 1fr; }
+  .cp-canon-item { grid-template-columns: 1.8rem 1fr; padding: 0.85rem 1rem; }
+  .cp-module { grid-template-columns: 1fr; gap: 0.5rem; }
+  .cp-solve li { padding: 1rem 1rem 1rem 1rem; }
+  .cp-solve li::before { position: static; margin-bottom: 0.6rem; }
+  .cp-prof-photo { width: 124px; }
+  .cp-sibling-txt b { font-size: 1.08rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-step:hover,
+  .cp-flow-card:hover,
+  .cp-who-card:hover,
+  .cp-sibling:hover,
+  .cp-deliver-item:hover,
+  .cp-verb:hover,
+  .cp-btn-enroll:hover,
+  .cp-btn-ghost:hover { transform: none; }
+}
+
+@media print {
+  .cp-hero, .cp-enroll, .cp-strip { background: none !important; color: #000 !important; }
+  .cp-hero::after { display: none; }
+  .cp-hero h1, .cp-wordmark, .cp-enroll h2 { color: #000 !important; }
+}

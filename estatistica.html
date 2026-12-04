@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curso de Estatística e Inteligência Estatística | Prandiano</title>
+  <meta name="description" content="Curso presencial de Estatística e Ciência de Dados no Museu da Matemática Prandiano, em São Paulo. Probabilidade, regressão, testes de hipóteses e modelos estocásticos.">
+  <meta name="theme-color" content="#F2ECDD">
+  <meta name="author" content="Prandiano Museu da Matemática">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Prandiano Museu da Matemática">
+  <meta property="og:title" content="Curso de Estatística e Inteligência Estatística | Prandiano">
+  <meta property="og:description" content="Curso presencial de Estatística e Ciência de Dados no Museu da Matemática Prandiano, em São Paulo. Probabilidade, regressão, testes de hipóteses e modelos estocásticos.">
+  <meta property="og:image" content="assets/img/acervo-fisher.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/logo-prandiano.jpg">
+  <link rel="apple-touch-icon" href="assets/img/logo-prandiano.jpg">
+
+  <script>document.documentElement.classList.add('u-js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/css/unlumen.css">
+  <link rel="stylesheet" href="assets/css/acervo.css">
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+  <script defer src="assets/js/agenda.js"></script>
+  <script defer src="assets/js/unlumen.js"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <div class="u-progress" aria-hidden="true"><i></i></div>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Prandiano Museu da Matemática — página inicial">
+        <img src="assets/img/logo-prandiano.jpg" width="262" height="259" alt="Logomarca do Prandiano Museu da Matemática">
+        <div class="brand-text">
+          <h1>PRANDIANO</h1>
+          <span>Museu da Matemática</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="matematica.html">Matemática Aplicada</a></li>
+          <li><a href="estatistica.html" class="active" aria-current="page">Estatística</a></li>
+          <li><a href="online.html">Online</a></li>
+          <li><a href="ricieri.html">Prof. Ricieri</a></li>
+          <li><a href="museu.html">Museu</a></li>
+          <li><a href="midia.html">Na Mídia</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/5511963354224" target="_blank" rel="noopener noreferrer" class="btn-contact-header u-glow">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> <span>Fale Conosco</span>
+        </a>
+        <button class="nav-toggle" aria-label="Abrir menu de navegação">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <section class="page-hero page-hero--photo" style="--hero-photo:url('assets/img/palestra-auditorio-lotado.jpg')">
+      <div class="container">
+        <nav class="crumbs" aria-label="Trilha de navegação">
+          <a href="index.html">Início</a>
+          <span aria-hidden="true">/</span>
+          <span>Estatística</span>
+        </nav>
+        <span class="greek-subtitle">Ciência de dados &amp; inteligência</span>
+        <h1 class="u-reveal">Inteligência Estatística</h1>
+        <p class="u-reveal" style="--u-delay:120ms">Torne-se um cientista de dados. Desenvolva sua própria plataforma de análise com rigor estatístico — sem depender de ferramentas caixa-preta.</p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+        <div class="content-block u-reveal">
+          <div class="split-block">
+            <div>
+              <span class="greek-subtitle">Presencial em São Paulo</span>
+              <h2>Inteligência Estatística de Lousa</h2>
+              <p>
+                Domine os fundamentos da <strong>Inteligência Estatística</strong> e da Ciência de
+                Dados em um curso de imersão presencial no Museu da Matemática Prandiano.
+              </p>
+              <p>
+                Desenvolvido pelo <strong>Prof. Ricieri</strong>, o programa vai das cópulas e do
+                SMOTE à teoria das matrizes aleatórias, passando por kernels, redução de dimensão,
+                clusterização espectral, máquinas de fatoração e redes neurais — cada módulo
+                amarrado à consultoria real que o originou.
+              </p>
+
+              <h3>Destaques do curso</h3>
+              <ul>
+                <li>Quatorze módulos, com a ementa inteira publicada aqui embaixo;</li>
+                <li>Aula de lousa: você deduz o método em vez de chamar uma função pronta;</li>
+                <li>Aplicações que vieram de consultorias — agricultura de precisão, usina
+                    fotovoltaica, pronto-socorro, manutenção de motores, câmara frigorífica;</li>
+                <li>Material de aula incluso no valor da matrícula.</li>
+              </ul>
+
+              <h3>O vocabulário do curso</h3>
+              <div class="u-eq-row u-mt2" style="justify-content:flex-start;">
+                <span class="u-formula" data-tex="\mu=\frac{1}{N}\textstyle\sum_i x_i">média</span>
+                <span class="u-formula" data-tex="\sigma=\sqrt{\tfrac{1}{N}\textstyle\sum_i (x_i-\mu)^2}">desvio padrão</span>
+                <span class="u-formula" data-tex="f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}">normal</span>
+                <span class="u-formula" data-tex="P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}">Bayes</span>
+                <span class="u-formula" data-tex="\hat\beta=(X^{\!\top}X)^{-1}X^{\!\top}y">regressão</span>
+              </div>
+            </div>
+
+            <div class="split-block-media">
+              <figure class="u-frame u-frame--mat u-mb2" data-agenda="estatistica-cartaz"
+                      data-lightbox="assets/img/cartaz-inteligencia-estatistica.jpg"
+                      data-title="Inteligência Estatística de Lousa 2026–2027"
+                      data-desc="Calendário oficial das dez aulas do curso, aos domingos às 16h.">
+                <img src="assets/img/cartaz-inteligencia-estatistica.jpg" width="715" height="1000" loading="lazy" decoding="async"
+                     alt="Cartaz com o calendário das dez aulas do curso Inteligência Estatística de Lousa 2026-2027">
+              </figure>
+              <div class="u-plaque">
+                <strong data-agenda="estatistica-placa">Calendário 2026 – 2027</strong>
+                <span data-agenda="estatistica-legenda">Dez aulas · domingos, 16h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+    <!-- Chamada da Inteligencia Estatistica, gravada pelo museu. -->
+    <section class="section-pad-sm" aria-labelledby="est-chamada">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">O convite</span>
+          <h2 class="section-title u-reveal u-sweep" id="est-chamada">O professor explicando o curso</h2>
+        </div>
+        <div class="projecao projecao--retrato u-reveal" data-reveal="scale">
+          <figure>
+            <video controls preload="none" playsinline poster="https://static.wixstatic.com/media/ee058c_99b3ef827fb44449b237cd08a7705ac1f000.jpg"
+                   aria-label="Chamada da Intelig&ecirc;ncia Estat&iacute;stica">
+              <source src="https://video.wixstatic.com/video/ee058c_99b3ef827fb44449b237cd08a7705ac1/480p/mp4/file.mp4" type="video/mp4">
+              Seu navegador n&atilde;o reproduz v&iacute;deo embutido.
+              <a href="https://video.wixstatic.com/video/ee058c_99b3ef827fb44449b237cd08a7705ac1/480p/mp4/file.mp4">Abrir o v&iacute;deo</a>.
+            </video>
+          </figure>
+          <p class="projecao-legenda">
+            <i class="fas fa-circle-play" aria-hidden="true"></i>
+            <b>Chamada da Intelig&ecirc;ncia Estat&iacute;stica</b> &middot; Prof. Ricieri, na lousa do Museu
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ementa publicada pelo proprio museu para a turma de Inteligencia
+         Estatistica. Nada aqui foi reescrito. -->
+    <section class="section-pad" aria-labelledby="est-ementa">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Conte&uacute;do</span>
+          <h2 class="section-title u-reveal u-sweep" id="est-ementa">A ementa inteira</h2>
+          <p class="section-desc u-reveal" style="--u-delay:120ms">
+            Quatorze m&oacute;dulos, do SMOTE &agrave; teoria das matrizes aleat&oacute;rias,
+            cada um com a aplica&ccedil;&atilde;o pr&aacute;tica que o originou.
+          </p>
+        </div>
+        <div class="ementa u-stagger">
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">01</span>
+          <h3>CÓPULAS E SMOTE</h3>
+          <ul>
+            <li>Probabilidade de Cópulas</li>
+            <li>Synthetic Minority Over-sampling T</li>
+            <li>Dados Sintéticos X Dados Reais</li>
+            <li>IA Computacional / HomoComputisS</li>
+            <li>IA Estatística / HomoEstatísticuM</li>
+            <li>IA Generativa / HomoGenerativuS</li>
+            <li>IA Agêntica / HomoAgentiS</li>
+            <li>Produção de Dados Sintéticos</li>
+            <li>Método Generativo Aleatório</li>
+            <li>Bombas de Irrigação / Aplicação</li>
+            <li>(Auto)Bendição dos Valores</li>
+            <li>Maldição Dimensional dos Valores</li>
+            <li>Inteligência Estatística Generativa</li>
+            <li>Raiz Quadrada dos Autovalores</li>
+            <li>Base Rarefeita de Dados</li>
+            <li>Datasets Equilibrados</li>
+            <li>Aplicações Diversas</li>
+            <li>Início da Inteligência Estatística</li>
+            <li>f1-Score de Rijsbergen</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">02</span>
+          <h3>KERNEL BASIS FUNCTION</h3>
+          <ul>
+            <li>Multi-Scale Regression</li>
+            <li>Accurate Interpolation</li>
+            <li>Previsão de Dado Faltoso</li>
+            <li>TopoEstatística</li>
+            <li>Correlação de 2 Dados</li>
+            <li>Agricultura de Precisão (milho)</li>
+            <li>Usina Fotovoltaica (energia)</li>
+            <li>Consumo de Energia (custo)</li>
+            <li>Pronto-Socorro (atendimento)</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">03</span>
+          <h3>ALGORITMO DIMENSIO</h3>
+          <ul>
+            <li>Dimensionality Reduction</li>
+            <li>Lower-Dimensional</li>
+            <li>Preserving Data Information</li>
+            <li>Redução 5D para 2D</li>
+            <li>Redução 3D para 1D</li>
+            <li>Núcleo Gaussiano</li>
+            <li>Preditores de Informações</li>
+            <li>Ajuste com Pseudoinversa</li>
+            <li>Estufas Agrícolas / Flores</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">04</span>
+          <h3>BEST MATCHING UNIT</h3>
+          <ul>
+            <li>BMU - SOM</li>
+            <li>Aprendizado Competitivo</li>
+            <li>Self-Organizing Maps</li>
+            <li>Redução de Dimensão BMU</li>
+            <li>Comparação com PCA</li>
+            <li>Classificação de Clusters</li>
+            <li>Estruturação Best</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">05</span>
+          <h3>REGRESSÃO ISOTÔNICA</h3>
+          <ul>
+            <li>Solução em Degraus</li>
+            <li>Pool Adjacent Violators</li>
+            <li>Serrilhamento de Dados</li>
+            <li>Escadificação de Datasets</li>
+            <li>Manutenção de Motores</li>
+            <li>Sensores de Registro ISO</li>
+            <li>Correções em Degraus</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">06</span>
+          <h3>SPECTRAL - CLUSTERING</h3>
+          <ul>
+            <li>Recurrent Neural Networks</li>
+            <li>Graphos Conectados</li>
+            <li>Graphos Desconectados</li>
+            <li>Linkage e Autovalores</li>
+            <li>Linkage e Autovetores</li>
+            <li>Motores de Esteira</li>
+            <li>Aplicações Gerais</li>
+            <li>Monitoramento de Motores</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">07</span>
+          <h3>MRA</h3>
+          <ul>
+            <li>Método Responsável de Agrupamento</li>
+            <li>Clusterização Multi-Objetivo</li>
+            <li>Responsabilidade Probabilística</li>
+            <li>Função Atrativa</li>
+            <li>Germinação de Plantas</li>
+            <li>Estatística de Ajuntamento</li>
+            <li>Produção de Amendoim</li>
+            <li>Climatologia Estatística</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">08</span>
+          <h3>ELM COM RIDGE</h3>
+          <ul>
+            <li>Extreme Learning Machine</li>
+            <li>Artificial Neural Networks</li>
+            <li>Inteligência Estatística Ridge</li>
+            <li>Sigmoide do ELM</li>
+            <li>Previsão com Ridge</li>
+            <li>Produção de Milho</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">09</span>
+          <h3>FACTORIZATION MACHINE (1)</h3>
+          <ul>
+            <li>Scalar-Hot Encoding</li>
+            <li>Putting the Circumflex on Y</li>
+            <li>Matrix Factorization</li>
+            <li>Pesos de Ajuste</li>
+            <li>Fatores Latentes</li>
+            <li>Ajustes com Gradiente</li>
+            <li>Machine para Banho/Tosa</li>
+            <li>Segurança Cibernética</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">10</span>
+          <h3>FACTORIZATION MACHINE (2)</h3>
+          <ul>
+            <li>One-Hot Encoding</li>
+            <li>Probabilidade Logística</li>
+            <li>Preparação de Dados One-Hot</li>
+            <li>Verossimilhança para L(y,p)</li>
+            <li>Função Logística</li>
+            <li>Classificador de Dados</li>
+            <li>Aplicações em Consultorias</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">11</span>
+          <h3>KERNEL REGRESSION</h3>
+          <ul>
+            <li>Bandwidth Method</li>
+            <li>Machine Learning</li>
+            <li>Kernel - Pseudoinversa</li>
+            <li>Ajuste Leave-one-Out</li>
+            <li>KR na Redução de Dimensão</li>
+            <li>Consultorias Diversas</li>
+            <li>Sensores Térmicos / Kernel</li>
+            <li>Sensores de Peso / Kernel</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">12</span>
+          <h3>RNN</h3>
+          <ul>
+            <li>Output Layer</li>
+            <li>Input Layer</li>
+            <li>Hidden Layer</li>
+            <li>Previsões de Informações</li>
+            <li>Aplicação na Agricultura</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">13</span>
+          <h3>MEAN SHIFT CLUSTERING</h3>
+          <ul>
+            <li>Pesos de Gauss</li>
+            <li>Centros Ponderados</li>
+            <li>Unsupervised Machine</li>
+            <li>Iterações de Centróides</li>
+            <li>Clusterização de Datasets</li>
+            <li>Inteligência Mean Shift</li>
+          </ul>
+        </article>
+        <article class="ementa-modulo u-reveal">
+          <span class="ementa-n">14</span>
+          <h3>RANDOM MATRIX THEORY</h3>
+          <ul>
+            <li>Removendo Variáveis</li>
+            <li>Matriz Centrada e Possibilidades</li>
+            <li>Correlação Centrada e Extensões</li>
+            <li>Eliminação por Autovalores</li>
+            <li>Câmara Frigorífica / Monitoramento</li>
+          </ul>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section greek-border-top" aria-labelledby="est-turma">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Pr&oacute;xima turma</span>
+          <h2 class="section-title u-reveal u-sweep" id="est-turma">Datas, pre&ccedil;o e matr&iacute;cula</h2>
+          <p class="section-desc u-reveal" style="--u-delay:120ms"
+             data-agenda="curso-aulas" data-curso="inteligencia-estatistica"></p>
+        </div>
+
+        <div class="split-block u-reveal">
+          <div>
+            <h3>Calend&aacute;rio das aulas</h3>
+            <div data-agenda="curso-datas" data-curso="inteligencia-estatistica"></div>
+            <noscript>
+              <p>Confirme as datas da pr&oacute;xima turma pelo WhatsApp (11) 96335-4224.</p>
+            </noscript>
+          </div>
+
+          <div class="curso-preco">
+            <h3>Investimento</h3>
+            <p class="curso-preco-valor" data-agenda="curso-preco" data-curso="inteligencia-estatistica"></p>
+            <p class="curso-preco-nota" data-agenda="curso-parcelas" data-curso="inteligencia-estatistica"></p>
+            <p class="curso-preco-onde">
+              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+              No pr&oacute;prio museu &mdash; Rua Gaspar Louren&ccedil;o, 64, Vila Mariana,
+              a poucos minutos do Metr&ocirc; Ana Rosa.
+            </p>
+            <a href="https://wa.me/5511963354224?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20Curso%20de%20Intelig%C3%AAncia%20Estat%C3%ADstica%20(de%20lousa)."
+               target="_blank" rel="noopener noreferrer" class="btn-primary btn-wide u-glow u-mt2">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> Falar sobre a Intelig&ecirc;ncia Estat&iacute;stica
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- O outro curso presencial de Estatistica do museu. Texto, video e
+         capas do material sao os que o proprio museu publica. -->
+    <section class="section-pad greek-border-top" aria-labelledby="est-experimentando">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">O outro curso de estat&iacute;stica</span>
+          <h2 class="section-title u-reveal u-sweep" id="est-experimentando">Experimentando a Estat&iacute;stica</h2>
+          <p class="section-desc u-reveal" style="--u-delay:120ms">
+            M&oacute;dulos independentes, aos domingos, com cinco horas de aula.
+            N&atilde;o &eacute; preciso ter cursado os anteriores.
+          </p>
+        </div>
+
+        <div class="projecao u-reveal u-mb3" data-reveal="scale">
+          <figure>
+            <video controls preload="none" playsinline poster="https://static.wixstatic.com/media/ee058c_8d2c14cb94eb4951a451f1488cd79beaf000.jpg"
+                   aria-label="Abertura do curso Experimentando a Estat&iacute;stica">
+              <source src="https://video.wixstatic.com/video/ee058c_8d2c14cb94eb4951a451f1488cd79bea/720p/mp4/file.mp4" type="video/mp4">
+              Seu navegador n&atilde;o reproduz v&iacute;deo embutido.
+              <a href="https://video.wixstatic.com/video/ee058c_8d2c14cb94eb4951a451f1488cd79bea/720p/mp4/file.mp4">Abrir o v&iacute;deo</a>.
+            </video>
+          </figure>
+          <p class="projecao-legenda">
+            <i class="fas fa-circle-play" aria-hidden="true"></i>
+            <b>Experimentando a Estat&iacute;stica, m&oacute;dulos I e II</b> &middot; Prof. Ricieri, na lousa do Museu
+          </p>
+        </div>
+
+        <blockquote class="sala-cartela">
+          <p>Um Curso de Estatística presencial diferente e único que aborda alguns dos principais tópicos teóricos desdobrados nas diversas áreas do conhecimento exigidos pela sociedade que se transforma, a passos largos, todos os dias. Assim sendo, sob o efeito dessa incessante onda de informações que modifica o mundo corporativo e científico, é pertinente a todos os profissionais mergulhados nesta sociedade tecnologicamente líquida: coletar, filtrar e experimentar dados para a tomada de decisões assertivas que nos permitirão flutuar e sobreviver a este dilúvio que profissionalmente nos desafia.</p>
+          <p>O Curso Experimentando Estatística potencializará você a colocar em prática as suas melhores ideias, apresentando-as de forma convincente através de modelos estatísticos previamente testados e validados pelo Professor Ricieri.</p>
+          <p>Junte-se a nós no Museu da Matemática Prandiano e divirta-se com mais esse Curso que une Matemática, Estatística e outros bichos!</p>
+          <span class="sala-cartela-fonte">Texto publicado pelo pr&oacute;prio Museu da Matem&aacute;tica Prandiano</span>
+        </blockquote>
+
+        <div class="content-block u-reveal">
+          <h3>Para quem &eacute;</h3>
+          <p>Formados, professores e alunos de Estatística, Engenharia, Física, Matemática,Computação, Administração, Tecnologia, Medicina,Técnico, Economia e profissionais interessados</p>
+          <p class="curso-preco-valor">R$ 5.000,00 &agrave; vista</p>
+          <p class="curso-preco-nota">
+            At&eacute; 10x em cheque pr&eacute;-datado (o primeiro no ato da inscri&ccedil;&atilde;o,
+            os demais a cada 30 dias) ou at&eacute; 5x no cart&atilde;o, com corre&ccedil;&atilde;o de 5%.
+            Material j&aacute; incluso.
+          </p>
+          <p class="agenda-vazia">
+            As datas da pr&oacute;xima turma ainda n&atilde;o foram anunciadas.
+            Confirme pelo WhatsApp (11) 96335-4224.
+          </p>
+          <a href="https://wa.me/5511963354224?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20curso%20Experimentando%20a%20Estat%C3%ADstica."
+             target="_blank" rel="noopener noreferrer" class="btn-primary btn-wide u-glow u-mt2">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> Falar sobre o Experimentando a Estat&iacute;stica
+          </a>
+        </div>
+
+        <h3 class="u-mt3">Amostras do material</h3>
+        <div class="parede u-stagger">
+          <figure class="peca u-reveal" data-reveal="scale">
+            <div class="peca-moldura" data-lightbox="assets/acervo/grande/curso-estatistica/curso-estatistica-03-capa-estatistica-1-jpg.jpg"
+                 data-title="Experimentando Estat&iacute;stica I"
+                 data-desc="Capa do material do curso Experimentando a Estat&iacute;stica &middot; acervo do Museu">
+              <span class="peca-tela">
+                <img src="assets/acervo/mini/curso-estatistica/curso-estatistica-03-capa-estatistica-1-jpg.jpg" width="480" height="678" loading="lazy" decoding="async"
+                     alt="Capa do material do curso Experimentando Estat&iacute;stica I">
+              </span>
+            </div>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">EST &middot; I</span>
+              <span class="peca-nome">Experimentando Estat&iacute;stica I</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-reveal="scale">
+            <div class="peca-moldura" data-lightbox="assets/acervo/grande/curso-estatistica/curso-estatistica-04-capas-estatistica-2-page-0001-jpg.jpg"
+                 data-title="Experimentando Estat&iacute;stica II"
+                 data-desc="Capa do material do curso Experimentando a Estat&iacute;stica &middot; acervo do Museu">
+              <span class="peca-tela">
+                <img src="assets/acervo/mini/curso-estatistica/curso-estatistica-04-capas-estatistica-2-page-0001-jpg.jpg" width="480" height="678" loading="lazy" decoding="async"
+                     alt="Capa do material do curso Experimentando Estat&iacute;stica II">
+              </span>
+            </div>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">EST &middot; II</span>
+              <span class="peca-nome">Experimentando Estat&iacute;stica II</span>
+            </figcaption>
+          </figure>
+          <figure class="peca u-reveal" data-reveal="scale">
+            <div class="peca-moldura" data-lightbox="assets/acervo/grande/curso-estatistica/curso-estatistica-02-capa-material-estatistica-3-jpg.jpg"
+                 data-title="Experimentando Estat&iacute;stica III"
+                 data-desc="Capa do material do curso Experimentando a Estat&iacute;stica &middot; acervo do Museu">
+              <span class="peca-tela">
+                <img src="assets/acervo/mini/curso-estatistica/curso-estatistica-02-capa-material-estatistica-3-jpg.jpg" width="480" height="678" loading="lazy" decoding="async"
+                     alt="Capa do material do curso Experimentando Estat&iacute;stica III">
+              </span>
+            </div>
+            <figcaption class="peca-etiqueta">
+              <span class="peca-tombo">EST &middot; III</span>
+              <span class="peca-nome">Experimentando Estat&iacute;stica III</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad u-chalk u-chalk--navy" aria-labelledby="est-ia">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Da estatística à IA</span>
+          <h2 class="section-title u-reveal u-sweep" id="est-ia">Quatro inteligências, uma base</h2>
+          <p class="section-desc u-reveal" style="--u-delay:120ms">
+            IA computacional, estatística, generativa e agêntica partem todas do mesmo lugar:
+            probabilidade, álgebra linear e cálculo.
+          </p>
+        </div>
+
+        <div class="split-block split-block--left" style="align-items:center;">
+          <figure class="u-frame u-reveal" data-reveal="left"
+                  data-lightbox="assets/img/diagrama-inteligencia-artificial.jpg"
+                  data-title="As quatro faces da inteligência artificial"
+                  data-desc="Diagrama do acervo Prandiano relacionando IA computacional, estatística, generativa e agêntica.">
+            <div class="u-photo u-photo--ar1">
+              <img src="assets/img/diagrama-inteligencia-artificial.jpg" width="1100" height="1100" loading="lazy" decoding="async"
+                   alt="Diagrama circular relacionando inteligência artificial computacional, estatística, generativa e agêntica">
+            </div>
+          </figure>
+
+          <div class="chalk-card u-reveal" data-reveal="right">
+            <h3>Por que estatística antes de IA?</h3>
+            <p>
+              Todo modelo preditivo é, no fundo, uma afirmação sobre uma distribuição. Sem entender
+              variância, viés e intervalo de confiança, o resultado de um algoritmo é apenas um
+              número sem crédito.
+            </p>
+            <p>
+              O curso parte da lousa — média, desvio, correlação, regressão — e só então mostra
+              como esses mesmos objetos aparecem dentro de um classificador ou de uma rede neural.
+            </p>
+            <div class="u-metrics u-mt2">
+              <div class="u-metric">
+                <span class="u-count" data-count="10">10</span>
+                <small>Aulas presenciais</small>
+                <div class="u-metric-eq"><span data-tex="\sigma^2">variância</span></div>
+              </div>
+              <div class="u-metric">
+                <span class="u-count" data-count="68.27" data-decimals="2" data-suffix="%">68,27%</span>
+                <small>Dentro de 1σ</small>
+                <div class="u-metric-eq"><span data-tex="\mu\pm\sigma">µ ± σ</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad u-chalk u-chalk--night" aria-labelledby="est-acervo">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">Pinacoteca das exatas</span>
+          <h2 class="section-title u-reveal u-sweep" id="est-acervo">Os fundadores da estatística</h2>
+          <p class="section-desc u-reveal" style="--u-delay:120ms">
+            Retratos do acervo do museu dedicados a quem construiu as ferramentas que o curso ensina.
+          </p>
+        </div>
+        <div class="acervo-grid u-stagger">
+          <div class="acervo-item u-reveal" data-reveal="scale">
+            <figure class="u-frame" data-lightbox="assets/img/acervo-fisher.jpg"
+                    data-title="Ronald A. Fisher" data-desc="Fundador da estatística moderna: delineamento de experimentos, análise de variância e teste de hipóteses.">
+              <div class="u-photo"><img src="assets/img/acervo-fisher.jpg" width="724" height="1000" loading="lazy" decoding="async"
+                   alt="Retrato pintado do estatístico Ronald Fisher ao lado de um quadro com sua fórmula"></div>
+            </figure>
+            <div class="u-plaque">
+              <strong>Ronald A. Fisher</strong>
+              <span data-tex="F=\frac{\sigma_1^2}{\sigma_2^2}">F = s1² / s2²</span>
+              <span>Análise de variância</span>
+            </div>
+          </div>
+          <div class="acervo-item u-reveal" data-reveal="scale">
+            <figure class="u-frame" data-lightbox="assets/img/acervo-mahalanobis.jpg"
+                    data-title="Prasanta C. Mahalanobis" data-desc="A distância que mede quantos desvios padrão separam um ponto do centro de uma nuvem de dados.">
+              <div class="u-photo"><img src="assets/img/acervo-mahalanobis.jpg" width="722" height="1000" loading="lazy" decoding="async"
+                   alt="Retrato pintado do estatístico Prasanta Mahalanobis segurando um quadro com a fórmula da distância de Mahalanobis"></div>
+            </figure>
+            <div class="u-plaque">
+              <strong>P. C. Mahalanobis</strong>
+              <span data-tex="D^2=(x-\mu)^{\!\top}\Sigma^{-1}(x-\mu)">D² = (x−µ)ᵀ Σ⁻¹ (x−µ)</span>
+              <span>Distância estatística</span>
+            </div>
+          </div>
+          <div class="acervo-item u-reveal" data-reveal="scale">
+            <figure class="u-frame" data-lightbox="assets/img/acervo-pitts-mcculloch.jpg"
+                    data-title="Pitts &amp; McCulloch" data-desc="O primeiro modelo matemático de neurônio, de 1943 — a semente de toda a inteligência artificial.">
+              <div class="u-photo"><img src="assets/img/acervo-pitts-mcculloch.jpg" width="843" height="1000" loading="lazy" decoding="async"
+                   alt="Retrato pintado de Walter Pitts e Warren McCulloch com as palavras neurônio, matemática e memória"></div>
+            </figure>
+            <div class="u-plaque">
+              <strong>Pitts &amp; McCulloch</strong>
+              <span data-tex="y=\varphi\!\left(\textstyle\sum_i w_i x_i + b\right)">y = φ(Σ wᵢxᵢ + b)</span>
+              <span>Neurônio artificial</span>
+            </div>
+          </div>
+          <div class="acervo-item u-reveal" data-reveal="scale">
+            <figure class="u-frame" data-lightbox="assets/img/acervo-brouwer.jpg"
+                    data-title="Luitzen E. J. Brouwer" data-desc="Teorema do ponto fixo: toda função contínua de um disco em si mesmo deixa ao menos um ponto onde estava.">
+              <div class="u-photo"><img src="assets/img/acervo-brouwer.jpg" width="726" height="1000" loading="lazy" decoding="async"
+                   alt="Retrato pintado do matemático Luitzen Brouwer com o diagrama do teorema do ponto fixo"></div>
+            </figure>
+            <div class="u-plaque">
+              <strong>L. E. J. Brouwer</strong>
+              <span data-tex="\exists\, x^* : f(x^*) = x^*">∃ x* : f(x*) = x*</span>
+              <span>Teorema do ponto fixo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section greek-border-top">
+      <div class="container">
+        <div class="content-block u-center u-reveal">
+          <h2>Matrículas abertas</h2>
+          <p class="u-narrow">
+            Fale com a equipe para conhecer o programa completo, valores e formas de pagamento do
+            curso de Inteligência Estatística.
+          </p>
+          <div class="u-eq-row u-mt2">
+            <a href="https://wa.me/5511963354224?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20e%20matr%C3%ADcula%20no%20Curso%20de%20Estat%C3%ADstica."
+               target="_blank" rel="noopener noreferrer" class="btn-primary u-glow">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> Falar com a equipe
+            </a>
+            <a href="museu.html" class="btn-secondary">
+              <i class="fas fa-landmark" aria-hidden="true"></i> Ver o museu
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad-sm u-chalk" aria-labelledby="curso-outros">
+      <div class="container">
+        <div class="section-header">
+          <span class="greek-subtitle">No museu</span>
+          <h2 class="section-title u-reveal u-sweep" id="curso-outros">Os outros cursos presenciais</h2>
+        </div>
+        <div class="u-eq-row">
+          <a href="matematica.html" class="btn-secondary btn-on-dark">Matem&aacute;tica Aplicada</a>
+          <a href="bigdata.html" class="btn-secondary btn-on-dark">Big Data</a>
+          <a href="blockchain.html" class="btn-secondary btn-on-dark">Blockchain</a>
+          <a href="signomatema.html" class="btn-secondary btn-on-dark">SignoMatemA</a>
+          <a href="presenciais.html" class="btn-primary btn-on-dark u-glow">Ver todos <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-logo">
+            <img src="assets/img/logo-prandiano.jpg" width="262" height="259" loading="lazy"
+                 alt="Logomarca do Prandiano Museu da Matemática">
+            <h2>PRANDIANO<span>Museu da Matemática</span></h2>
+          </div>
+          <p>
+            Primeiro Museu de Matemática da América Latina. Instituição de ensino e pesquisa em
+            Matemática Aplicada e Estatística, fundada pelo Prof. Aguinaldo Prandini Ricieri.
+          </p>
+          <div class="social-links">
+            <a href="http://www.facebook.com/prandiano" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Facebook do Prandiano">
+              <i class="fab fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.youtube.com/prandianomuseudamatematica" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="YouTube do Prandiano">
+              <i class="fab fa-youtube" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.instagram.com/prandiano/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram do Prandiano">
+              <i class="fab fa-instagram" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <nav class="footer-nav" aria-label="Navegação do rodapé">
+          <h4>Navegação</h4>
+          <ul class="footer-nav-list">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="matematica.html">Matemática Aplicada</a></li>
+            <li><a href="estatistica.html">Estatística</a></li>
+            <li><a href="presenciais.html">Cursos presenciais</a></li>
+            <li><a href="online.html">Cursos Online</a></li>
+            <li><a href="ricieri.html">Prof. Ricieri</a></li>
+            <li><a href="museu.html">O Museu</a></li>
+            <li><a href="acervo.html">O Acervo</a></li>
+            <li><a href="midia.html">Na Mídia</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-contact">
+          <h4>Contato &amp; localização</h4>
+          <div class="contact-detail-item">
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <div>
+              <a href="https://www.google.com.br/maps/place/Prandiano+Museu+da+Matemática/@-23.5806057,-46.6375892,17z/data=!3m1!4b1!4m5!3m4!1s0x94ce5983eaab4b25:0xd0c5beaef1ada09d!8m2!3d-23.5806057!4d-46.6354005" target="_blank" rel="noopener noreferrer">
+                Rua Gaspar Lourenço, 64 — Vila Mariana
+              </a>
+              <br><small>Próximo ao Metrô Ana Rosa · São Paulo (SP)</small>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <div><a href="mailto:contato@prandiano.com.br">contato@prandiano.com.br</a></div>
+          </div>
+          <div class="contact-detail-item">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            <div>
+              <a href="https://wa.me/5511963354224" target="_blank" rel="noopener noreferrer" class="is-gold">(11) 96335-4224</a>
+              <br><small>Agendamento das palestras</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span data-year>2026</span> Prandiano Museu da Matemática. Todos os direitos reservados.</p>
+        <p><span data-tex="\varphi=\frac{1+\sqrt5}{2}\approx 1{,}618">φ = (1+√5)/2 ≈ 1,618</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5511963354224" target="_blank" rel="noopener noreferrer"
+     class="floating-whatsapp" aria-label="Falar pelo WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+  </a>
+
+</body>
+</html>
