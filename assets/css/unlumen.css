@@ -660,6 +660,37 @@
   transition: width 0.12s linear;
 }
 
+/* O botao de pausar a curva do laboratorio. A curva anda para todo mundo,
+   inclusive para quem pediu menos movimento ao sistema - e este botao e o
+   jeito de desligar, que e o que a acessibilidade exige de um movimento que
+   nao termina sozinho. */
+.lab-pausa {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-saffron);
+  background: rgba(14, 18, 15, 0.82);
+  border: 1px solid rgba(232, 200, 119, 0.4);
+  border-radius: var(--radius-pill, 99px);
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.lab-pausa:hover { background: var(--accent-gold); color: #11140F; }
+.lab-pausa:focus-visible { outline: 2px solid var(--accent-saffron); outline-offset: 3px; }
+@media (max-width: 680px) {
+  .lab-pausa { top: 8px; right: 8px; padding: 0.55rem 0.8rem; font-size: 0.68rem; }
+}
+
 /* --------------------------------------------------------------------------
    15. LIGHTBOX
    -------------------------------------------------------------------------- */

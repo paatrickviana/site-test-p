@@ -412,17 +412,15 @@
       if (virando && virando.aceno) termina(false);
     }
 
+    /* A folha vira mesmo com "reduzir movimento" ligado. São 760 ms, sempre
+       a pedido de quem clicou ou arrastou, e é a virada que faz disto um
+       álbum e não uma grade — sem ela a seção perde o sentido.
+
+       O que respeita o pedido do sistema é o aceno lá embaixo: aquele, sim,
+       acontece sozinho, e quem não quer movimento não o vê. */
     function vai(dir) {
       paraAceno();
       if (virando) return;
-      if (calmo()) {
-        /* Sem animação: troca a vista na hora. */
-        var d = v + dir;
-        if (d < 0 || d > nVistas() - 1) return;
-        v = d;
-        assenta();
-        return;
-      }
       comeca(dir, false);
     }
 

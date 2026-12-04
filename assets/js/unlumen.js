@@ -436,7 +436,11 @@
     resize();
     window.addEventListener('resize', function () { resize(); if (!raf && running) draw(); });
 
-    if (reduceMotion) { draw(); running = false; return; }
+    /* O fundo do hero continua se movendo mesmo com "reduzir movimento"
+       ligado. Sao senoides amortecidas, lentas e de baixo contraste: nao e o
+       tipo de movimento que incomoda, e um hero parado faz a pagina inteira
+       parecer quebrada. O que respeita o pedido do sistema sao as entradas
+       de secao - ali o conteudo simplesmente aparece. */
 
     // Pausa quando o hero sai da tela — movimento que responde à página.
     if ('IntersectionObserver' in window) {
@@ -695,6 +699,16 @@
     var mode = 'spiral';
     var t = 0, w = 0, h = 0, dpr = 1, running = true, raf = null;
 
+    /* A curva sendo tracada e o conteudo desta secao, nao um enfeite: a
+       propria chamada promete "veja a equacao sendo tracada". Por isso ela
+       anda mesmo com "reduzir movimento" ligado - antes ela congelava, e a
+       secao parecia quebrada, sobretudo no celular.
+
+       Em troca, quem quiser parar tem como: e o botao aqui embaixo. E essa a
+       exigencia de acessibilidade para movimento que dura mais de cinco
+       segundos - um jeito de desligar, nao a ausencia do movimento. */
+    var pausado = false;
+
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = host.clientWidth;
@@ -720,7 +734,7 @@
       grid();
       var curve = CURVES[mode];
       if (curve) curve.draw(ctx, { w: w, h: h, t: t, s: Math.min(w, h) / 100 * 4 });
-      if (!reduceMotion) t += 0.016;
+      if (!pausado) t += 0.016;
       if (running) raf = requestAnimationFrame(frame);
     }
 
@@ -742,6 +756,26 @@
       if (noteEl) noteEl.textContent = c.note;
       if (!raf && running) frame();
     }
+
+    var pausa = document.createElement('button');
+    pausa.type = 'button';
+    pausa.className = 'lab-pausa';
+    pausa.setAttribute('aria-pressed', 'false');
+    function pintaPausa() {
+      pausa.innerHTML = '<i class="fas fa-' + (pausado ? 'play' : 'pause') +
+        '" aria-hidden="true"></i>' +
+        '<span>' + (pausado ? 'Retomar' : 'Pausar') + '</span>';
+      pausa.setAttribute('aria-pressed', pausado ? 'true' : 'false');
+      pausa.setAttribute('aria-label',
+        (pausado ? 'Retomar' : 'Pausar') + ' a animação da curva');
+    }
+    pausa.addEventListener('click', function () {
+      pausado = !pausado;
+      pintaPausa();
+      if (!pausado && !raf && running) frame();
+    });
+    pintaPausa();
+    host.appendChild(pausa);
 
     var btns = document.querySelectorAll('.btn-canvas');
     btns.forEach(function (btn) {
@@ -901,7 +935,62 @@
   }
 
   /* ------------------------------------------------------------------
-     15. ANO NO RODAPÉ
+     15. SANFONAS DE CONTEÚDO LONGO
+     ------------------------------------------------------------------
+     As ementas e os módulos dos cursos vêm abertos no HTML: sem JavaScript,
+     e para qualquer buscador, a página continua inteira. Numa tela estreita,
+     onde a grade de cartões vira uma coluna só e a seção fica quilométrica,
+     eles se fecham — e o que sobra é a lista de títulos, que é o que
+     interessa a quem está passando o olho.
+
+     Quem abre ou fecha um à mão passa a mandar nele: daí em diante o
+     tamanho da tela não mexe mais naquele módulo.
+     ------------------------------------------------------------------ */
+  function initSanfonas() {
+    var itens = document.querySelectorAll('details[data-sanfona]');
+    if (!itens.length) return;
+
+    var estreito = window.matchMedia('(max-width: 860px)');
+
+    /* O evento `toggle` do <details> chega depois, fora do nosso passo. Por
+       isso não dá para usar uma bandeira ligada e desligada na hora: em vez
+       disso guardamos o estado que nós mesmos pedimos, e só consideramos
+       "mão humana" quando o que chega é diferente dele. */
+    itens.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (d.__auto === d.open) return;
+        d.dataset.sanfonaMao = '1';
+      });
+    });
+
+    function ajusta() {
+      var aberto = !estreito.matches;
+      itens.forEach(function (d) {
+        if (d.dataset.sanfonaMao) return;
+        d.__auto = aberto;
+        d.open = aberto;
+      });
+    }
+
+    ajusta();
+    if (estreito.addEventListener) estreito.addEventListener('change', ajusta);
+    else if (estreito.addListener) estreito.addListener(ajusta);
+
+    /* Na impressão ninguém pode perder conteúdo por estar recolhido. */
+    if (window.matchMedia) {
+      var papel = window.matchMedia('print');
+      var abreTudo = function (e) {
+        if (e.matches) itens.forEach(function (d) { d.open = true; });
+      };
+      if (papel.addEventListener) papel.addEventListener('change', abreTudo);
+    }
+    window.addEventListener('beforeprint', function () {
+      itens.forEach(function (d) { d.open = true; });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     16. ANO NO RODAPÉ
      ------------------------------------------------------------------ */
   function initYear() {
     var y = new Date().getFullYear();
@@ -926,6 +1015,7 @@
     initMathLab();
     initDatePicker();
     initCursor();
+    initSanfonas();
     initYear();
   });
 })();

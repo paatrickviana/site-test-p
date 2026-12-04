@@ -378,6 +378,41 @@
   border-color: var(--cp-accent);
   background: rgba(255, 255, 255, 0.075);
 }
+
+/* O modulo como sanfona: numero e titulo no cabecalho, texto e etiquetas no
+   miolo que recolhe. Ver a nota equivalente em acervo.css. */
+.cp-module { display: block; padding: 0; }
+.cp-module > summary {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 1.2rem;
+  align-items: center;
+  padding: 1.5rem 1.6rem;
+  cursor: pointer;
+  list-style: none;
+}
+.cp-module > summary::-webkit-details-marker { display: none; }
+.cp-module > summary::after {
+  content: '+';
+  font-family: var(--font-serif-greek);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--cp-accent);
+}
+.cp-module[open] > summary::after { content: "−"; }
+.cp-module > summary:focus-visible {
+  outline: 2px solid var(--cp-accent);
+  outline-offset: -3px;
+}
+.cp-module > summary > h3 { margin: 0; }
+.cp-module-corpo { padding: 0 1.6rem 1.5rem calc(56px + 1.2rem + 1.6rem); }
+.cp-module-corpo .cp-module-tags { margin-top: 0.6rem; }
+
+.cp-module:not([open]) > summary { padding-top: 1.1rem; padding-bottom: 1.1rem; }
+.cp-module > summary::after { font-size: 1.7rem; opacity: 0.85; }
+.cp-module > summary:hover::after { opacity: 1; }
+
 .cp-module-n {
   font-family: var(--font-serif-greek);
   font-size: 1.9rem;
@@ -1133,6 +1168,10 @@
 
   .cp-who { grid-template-columns: 1fr; }
   .cp-modules { grid-template-columns: 1fr; }
+  .cp-module > summary { grid-template-columns: 42px 1fr auto; gap: 0.9rem;
+                         padding: 1.1rem 1.2rem; }
+  .cp-module-n { font-size: 1.5rem; }
+  .cp-module-corpo { padding: 0 1.2rem 1.2rem calc(42px + 0.9rem + 1.2rem); }
   .cp-flow { grid-template-columns: 1fr; }
   .cp-dial { grid-template-columns: 1fr; }
   .cp-siblings { grid-template-columns: 1fr; }
